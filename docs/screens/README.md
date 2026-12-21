@@ -332,6 +332,19 @@ A completed party (2026-10-28, the same last night: Priya won the tiebreaker, he
 | `lock-guest-prize-add.jpg` | Sam adding to his presented prize: "Prize task · presented", "Add to your prize"; the goat and jerky flowers already sent (no ✕, no ≡, the ★ stays), the sock puppet new with ✕; "🔒 The party is completed. New photos join the end of your prize, and can't be taken off once they're sent.", gold "Add 1 photo" |
 | `lock-guest-join.jpg` | A new phone on the party's code: "Christmas party is over, so nobody new can join.", "Here on another phone? Tap your name tag." and only the checked-in guests' faded tags |
 
+Snowflake (task 6 in the ABCD party; drawn with `docs/guest-shots` from `snowflakes.ts`, 2026-12-21). Greg cut down one fold, so his falls into three; Alex cut the most away and wins:
+
+| File | What it shows |
+|---|---|
+| `snowflake-guest-cutting.jpg` | Sam's phone mid-cut: "Task 6 of 8 · Paper", "It's task time. 1:51 left.", the folded wedge in white paper with the folds dashed and the sheet's outline faint where paper was, a triangle just cut out of it, "✂ Drag to cut. Bits you cut off fall away." with ↶ Undo, gold "Send my snowflake" (party ABCD, 2026-12-21) |
+| `snowflake-guest-sent.jpg` | The receipt: the wedge small, "✓ Submitted", "🔒 Your snowflake is locked in. You'll see it unfold on the big screen.", "Snowflake sent. 1 thing left to do." (party ABCD, 2026-12-21) |
+| `snowflake-host-clock.jpg` | The host's task page while the clock runs: the show's clock at 1:52, "End now: send everyone's", Alex "✓ Submitted" and the rest waiting (party ABCD, 2026-12-21) |
+| `snowflake-host-unfold.jpg` | The host's task page during the unfold: gold "▶ Unfold Tom's", the list in the TV's order (Greg "Fell apart: 3 pieces" · DQ first, then most paper to least, Alex "least paper · 5" last), the ones still to unfold dimmed, and Points below with Greg's DQ already ticked and "Least paper wins · measured from the cuts" (party ABCD, 2026-12-21) |
+| `snowflake-host-locked.jpg` | The same page the morning after, the party locked: "❄ Hang them all", and Points greyed with "🔒 locked" (party ABCD, 2026-12-21) |
+| `snowflake-main-unfold.jpg` | The TV, Priya's unfolded: the wedge six times round its point, alternate ones flipped, on the curtain with a soft glow, "Priya" and "44.1 sq in" on paper labels, "SNOWFLAKE · 3 of 6" (party ABCD, 2026-12-21) |
+| `snowflake-main-apart.jpg` | The TV, Greg's first: unfolded, then drifted into its three pieces, "DQ · fell apart" (party ABCD, 2026-12-21) |
+| `snowflake-main-hanging.jpg` | "❄ Hang them all": all six in the unfold order, each with its name and paper, Alex's with the gold 5 and his name ringed in gold, "SNOWFLAKE · least paper wins" (party ABCD, 2026-12-21) |
+
 Ring the bells (task 6 on the run of show, `docs/guest-shots`: `bells-*`): Sam at the bells, ringing Jingle Bells, after Alex and Greg have had their goes (party ABCD, 2026-12-21):
 
 | File | What it shows |
@@ -364,6 +377,25 @@ Gingerbread (holiday task 5), from the ABCD party's Christmas night with Gingerb
 | `gingerbread-host-tray-2.jpg` | The second tray up: gold "Show the icing" (party ABCD, 2026-12-21) |
 | `gingerbread-host-icing.jpg` | "Show the icing" pressed in, the same list, and Greg's +1 for best biscuit tapped on Points (party ABCD, 2026-12-21) |
 | `gingerbread-host-locked.jpg` | The same page on the completed party: "· 🔒 locked" after the list's line and on Points; Out of the oven enters nothing while locked (party ABCD, 2026-12-21) |
+
+Christmas cracker (2026-12-21, task 7 of the ABCD Christmas party: Mei beat Priya earlier and wears the gold hat; now Alex holds the left end and Greg the right; `node docs/guest-shots/shoot.mjs cracker-…`):
+
+| File | What it shows |
+|---|---|
+| `cracker-main-hold.jpg` | Main screen: the cracker handed over, "Hands on your ends", ALEX and GREG on paper labels under its ends (party ABCD, 2026-12-21) |
+| `cracker-main-wait.jpg` | Main screen: the host has said Pull!, "Wait for it…" in cream while the cracker strains (party ABCD, 2026-12-21) |
+| `cracker-main-pull.jpg` | Main screen: the surprise moment, a huge "PULL!" (party ABCD, 2026-12-21) |
+| `cracker-main-won.jpg` | Main screen, settled: "Greg got the bigger half!", the halves apart with the body on Greg's, the red paper hat on his end, the joke slip "Who hides in the bakery at Christmas? A mince spy." and "Inside: a fortune-telling fish"; Alex's label faded (party ABCD, 2026-12-21) |
+| `cracker-main-early.jpg` | Main screen: the same cracker won because Alex moved first, "Too soon, Alex." under the headline (party ABCD, 2026-12-21) |
+| `cracker-main-scores.jpg` | The scoreboard afterwards: Greg's red hat and Mei's gold one sitting on their frames, swaying with them (party ABCD, 2026-12-21) |
+| `cracker-guest-hold.jpg` | Alex's phone: "You're pulling a cracker with Greg. Hold your end.", his end on the card ("Task 7 of 8 · Christmas cracker", "Your end of the cracker"), "Don't move it till the TV says Pull! Then drag it to the left, fast and far. Too soon and you lose it." (party ABCD, 2026-12-21) |
+| `cracker-guest-pull.jpg` | Alex's phone at Pull!: the gold "PULL!" over his end, "← Drag your end this way" (party ABCD, 2026-12-21) |
+| `cracker-guest-won.jpg` | Greg's phone once he's won: "You got the bigger half! Your hat's on the scoreboard.", the red hat on his end (party ABCD, 2026-12-21) |
+| `cracker-guest-watch.jpg` | Sam's phone while the two pull: "Alex and Greg are pulling a cracker. Watch the big screen." and no card (party ABCD, 2026-12-21) |
+| `cracker-host-pick.jpg` | The task's page between crackers: "Who's pulling?", Alex then Greg picked, "Pick two who've pulled least", gold "🎄 Hand Alex and Greg the cracker"; "Crackers so far" (Mei 1 won of 1, Priya 0 won of 1) and the points, "Most crackers wins · counted from the pulls" (party ABCD, 2026-12-21) |
+| `cracker-host-hold.jpg` | The cracker handed over: "Alex × Greg", "Hands on their ends. Say Pull! when you're ready: the TV says it a moment later.", gold "Pull!" beside paper "Next two →" (party ABCD, 2026-12-21) |
+| `cracker-host-won.jpg` | Greg's win: "Greg got the bigger half!", each pull ("Alex 71% of the way, 0.64 s after Pull!", "Greg 96% of the way, 0.48 s after Pull!"), "Greg has won 1 cracker, and wears the hat on the scoreboard. Most crackers wins.", gold "Next two →"; Greg on 1, 1st, in the points (party ABCD, 2026-12-21) |
+| `cracker-host-locked.jpg` | The locked party: the hand-over tapped, paper instead of gold, "🔒 The party is completed, so Christmas cracker stays as it ended. Unlock Christmas cracker to pull another." (party ABCD, 2026-12-21) |
 
 The twelve days (holiday task 1), from the ABCD party's Christmas night with The twelve days as task 6 of 8, drawn by `docs/guest-shots/twelve-days.ts` (a day each, then the other six as second days; Greg's seven swans are six mugs; Tom never sent his lords). The photos are drawn stand-ins (`docs/guest-shots/twelve-days/draw.py`), not real ones:
 

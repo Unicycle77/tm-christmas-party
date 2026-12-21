@@ -14,6 +14,8 @@ import { MODES } from "../../src/light/triggers";
 import { lightNow } from "../../src/light/data";
 import { registerStingPicture } from "../../src/stingPictures";
 import { StageGate } from "../../src/StageGate";
+import { seedSnowflake } from "./snowflakes";
+import { SNOWFLAKE_WORDS } from "../../src/games/snowflake/data";
 import { gingerbreadShot } from "./gingerbread";
 import { twelveDaysShot } from "./twelve-days";
 
@@ -388,6 +390,46 @@ function build() {
         },
       });
       break;
+    // Snowflake as task 6: see snowflakes.ts.
+    case "sf-cutting": case "sf-sent": case "tv-sf-unfold": case "tv-sf-apart": case "tv-sf-hang": case "host-sf-clock": case "host-sf-unfold": case "host-sf-locked":
+      picked(); seedSnowflake(shot, session, tasks, SNOWFLAKE_WORDS); break;
+    // Christmas cracker, task 7: Mei beat Priya earlier (Mei wears the gold hat); now Alex (left end) and Greg (right end) pull.
+    // Handed over, Pull! said and waiting, PULL!, and Greg's bigger half; Alex too soon; the phones of Alex, Greg and Sam
+    // watching; the host's pick, the pull on, and Greg's win; the scoreboard with the hats on; the locked party's page.
+    case "tv-cracker-hold": case "tv-cracker-wait": case "tv-cracker-pull": case "tv-cracker-won": case "tv-cracker-early":
+    case "cracker-hold": case "cracker-wait": case "cracker-pull": case "cracker-won":
+    case "host-cracker-pick": case "host-cracker-hold": case "host-cracker-won": case "host-cracker-locked": case "tv-cracker-scores": {
+      picked(); set("begun", true);
+      tasks.t7 = { order: 7, game: "cracker", results: { mei: 1, priya: 0 }, scores: { mei: 5, priya: 4 } };
+      const now = Date.now();
+      const cracker: Record<string, unknown> = { won: { mei: 1 }, pulled: { mei: 1, priya: 1 }, hats: { mei: 2 } };
+      g.cracker = cracker;
+      if (shot !== "tv-cracker-scores") task("cracker");
+      const round: Record<string, unknown> = { a: "alex", b: "greg", startedAt: now - 20_000, hat: 0, joke: 2, prize: 0 };
+      const said = (msBeforePull: number) => Object.assign(round, { armedAt: now + msBeforePull - 3000, delay: 3000 });
+      if (shot.endsWith("-wait")) said(60_000);
+      if (shot.endsWith("-pull")) said(0);
+      const won = shot.endsWith("-won") || shot === "tv-cracker-scores";
+      if (won || shot.endsWith("-early")) {
+        said(-4000);
+        const pullAt = now - 4000;
+        round.pulls = shot.endsWith("-early")
+          ? { alex: { at: pullAt - 300, reach: 0.09, peakAt: pullAt - 300, early: true } }
+          : { alex: { at: pullAt + 310, reach: 0.71, peakAt: pullAt + 640 }, greg: { at: pullAt + 220, reach: 0.96, peakAt: pullAt + 480 } };
+        round.result = { winner: "greg", why: shot.endsWith("-early") ? "early" : "stronger" };
+        Object.assign(cracker, { won: { mei: 1, greg: 1 }, pulled: { mei: 1, priya: 1, alex: 1, greg: 1 }, hats: { mei: 2, greg: 0 } });
+        Object.assign(tasks.t7 as object, { results: { mei: 1, priya: 0, alex: 0, greg: 1 }, scores: { mei: 5, greg: 5, priya: 3, alex: 3 } });
+      }
+      if (shot !== "host-cracker-pick" && shot !== "host-cracker-locked" && shot !== "tv-cracker-scores") cracker.round = round;
+      set("display", shot === "tv-cracker-scores" ? { step: "scoreboard" } : cracker.round ? { step: "cracker" } : { step: "list" });
+      if (shot === "tv-cracker-scores") {
+        const t1 = { alex: 4, greg: 2, mei: 3, priya: 5, sam: 3, tom: 1 };
+        Object.assign(tasks.t1 as object, { scores: t1 });
+        (session.scoreboard as { shown?: unknown }).shown = { t1, t7: (tasks.t7 as { scores: unknown }).scores };
+      }
+      if (shot === "host-cracker-locked") Object.assign(session.scoreboard as object, { locked: new Date(2026, 11, 19, 23, 40).getTime() });
+      break;
+    }
     case "checkin-rules": case "checkin-pile": case "checkin-house-rules": break;
     case "checkin-arrival": picked(); break;
     case "checkin-confirm": case "checkin-headshot": case "checkin-list": break;
@@ -422,10 +464,14 @@ if (joined && shot.startsWith("checkin")) {
 }
 if (shot === "checkin-list" || shot === "checkin-confirm") localStorage.setItem("ba.playCode", shot === "checkin-list" ? "" : "");
 if (shot.startsWith("host-")) { localStorage.setItem("ba.remoteCode", CODE); localStorage.setItem("ba.hostTab", JSON.stringify(shot === "host-run" || shot === "host-run-handover" || shot === "host-run-transition" || shot === "host-run-transition-missing" || shot === "host-haul" || shot === "host-arrivals" || shot === "host-reset" || shot === "host-lock-offer" || shot === "host-locked" ? { view: "show" } : shot === "host-locked-points" ? { view: "task", task: "t6" } : shot === "host-locked-plan" ? { view: "plan" } : shot === "host-app-game" ? { view: "task", task: "t2" } : shot === "host-sting" || shot === "host-sting-held" || shot === "host-replay" ? { view: "task", task: "t6" } : shot === "host-edit-transition" || shot === "host-edit-transition-try" ? { view: "edit", task: "t6" } : shot === "host-adhoc" ? { view: "task", task: "adhoc" } : shot === "host-secret" ? { view: "tasks" } : shot === "host-secret-title" ? { view: "task", task: "t4" } : shot === "host-secret-edit" ? { view: "edit", task: "t4" } : shot === "host-parts-edit" ? { view: "edit", task: "t6" } : shot.startsWith("host-parts") ? { view: "task", task: "t6" } : shot.startsWith("host-onepart") ? { view: "task", task: "t7" } : shot === "host-edit-arrival" ? { view: "edit", task: "t0" } : shot === "host-plan-edit" ? { view: "edit", task: "t8" } : shot.startsWith("host-plan") ? { view: "plan" } : shot === "host-crop" ? { view: "crop", contestant: "greg" } : shot === "host-prize" || shot === "host-points" || shot === "host-prize-before" ? { view: "task", task: "t3" } : shot === "host-photos" ? { view: "task", task: "t2" } : shot === "host-headshot" ? { view: "task", task: "t1" } : shot === "host-light-flash" ? { view: "show" } : shot === "host-score-light" ? { view: "task", task: "t8" } : shot.startsWith("host-light") ? { view: "light" } : { view: "task", task: "t5" })); }
+// Snowflake's host shots open on its task page, everyone with their secret task.
+if (shot.startsWith("host-sf-")) { localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" })); Object.assign(secret.assigned as object, SECRETS); secret.seen = Object.fromEntries(Object.keys(people).map((id) => [id, true])); }
 // Ring the bells' shots open on its task page, task 6.
 if (shot.startsWith("host-bells")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
 // Gingerbread's host shots open on its task page.
 if (shot.startsWith("host-gb-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
+// Christmas cracker's shots open on its task page, task 7.
+if (shot.startsWith("host-cracker")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t7" }));
 // The twelve days' host shots too.
 if (shot.startsWith("host-td-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
 // The ⏱ clock's shots open on ⏱ (the task page for one), with the task they came from behind it.

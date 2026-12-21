@@ -8,6 +8,8 @@ import { headshotsGame } from "./headshots";
 import { photos } from "./photos";
 import { prize } from "./prize";
 import { secretTasks } from "./secretTasks";
+import { snowflake } from "./snowflake";
+import { cracker } from "./cracker";
 import { twelveDays } from "./twelveDays";
 
 /**
@@ -86,7 +88,7 @@ export interface Game {
 }
 
 /** In the order the game picker shows them. */
-export const GAMES: Record<GameId, Game> = { photos, secretTasks, headshots: headshotsGame, prize, bells, gingerbread, twelveDays };
+export const GAMES: Record<GameId, Game> = { photos, secretTasks, headshots: headshotsGame, prize, snowflake, bells, gingerbread, cracker, twelveDays };
 
 /** The games on the game picker (the rest only start from the scoreboard's task list). */
 export const PICKER_GAMES = Object.values(GAMES).filter((g) => !g.scoreboardOnly);

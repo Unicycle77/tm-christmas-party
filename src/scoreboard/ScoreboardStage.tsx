@@ -5,6 +5,7 @@ import seal from "../assets/scoreboard/seal.png";
 import type { HeadshotCrop, Player, Scoreboard } from "../types";
 import { cropFill } from "./crop";
 import { Mosaic } from "./Mosaic";
+import { PaperHat } from "../games/cracker/Art";
 import { shownTotals } from "./scoring";
 import "./scoreboard.css";
 
@@ -16,7 +17,11 @@ import "./scoreboard.css";
  * into their new order, just like the original's Play button. Unless the host turned it off, anyone with a
  * headshot who hasn't checked in yet is a 3 by 4 mosaic of it, which sharpens to their face when they do.
  */
-export function ScoreboardStage({ board, players }: { board: Scoreboard | undefined; players: Record<string, Player> | undefined }) {
+export function ScoreboardStage({ board, players, hats }: {
+  board: Scoreboard | undefined; players: Record<string, Player> | undefined;
+  /** Christmas cracker's paper hats, by contestant: each winner wears theirs on their frame for the rest of the night. */
+  hats?: Record<string, number>;
+}) {
   const contestants = Object.entries(board?.contestants ?? {}).sort(([, a], [, b]) => a.order - b.order);
   const target = shownTotals(board);
   const ids = contestants.map(([id]) => id);
@@ -94,6 +99,7 @@ export function ScoreboardStage({ board, players }: { board: Scoreboard | undefi
                 <div className="sb-frame-container" style={{ animationDelay: `${-(ids.indexOf(id) + 1) * 1.25}s` }}>
                   <Face photo={byId[id]!.photo} crop={byId[id]!.crop} fill={fill[id]!} hidden={pixelated(byId[id]!)} />
                   <img className="sb-frame" src={frame} alt="" />
+                  {hats?.[id] !== undefined && <PaperHat hat={hats[id]} className="sb-hat" />}
                 </div>
               </div>
               <div className="sb-score-container">

@@ -8,8 +8,8 @@ const SCORED = ["scores", "given", "results", "dq", "overDq", "bonus"] as const;
 
 /**
  * Host: resets the party's scores, keeping its setup (contestants, tasks, the tiebreaker task, the Secret Tasks pool,
- * the light's trigger). Clears every task's points, the shown totals, the winner, the app games' progress, who got
- * the light, and the dealt secret tasks (back on the pile). With `guests`, every player goes too, with their
+ * the light's trigger). Clears every task's points, the shown totals, the winner, the app games' progress (Christmas
+ * cracker's hats too), who got the light, and the dealt secret tasks (back on the pile). With `guests`, every player goes too, with their
  * check-in, headshot and submissions. The big screen goes back to the curtain. It can't be undone.
  *
  * Each path is written on its own, because the rules give the host phone write access leaf by leaf, not to `games`.
@@ -33,6 +33,11 @@ export async function resetScores(code: string, session: Session, guests: boolea
     "light/wrong": null,
     "games/secretTasks/reveal": null,
     "games/bells/round": null,
+    // Christmas cracker: the pull on now, the counts, and every paper hat comes off the scoreboard.
+    "games/cracker/round": null,
+    "games/cracker/won": null,
+    "games/cracker/pulled": null,
+    "games/cracker/hats": null,
     // The twelve days' song: the photos stay (they're the guests' entries, like Photos'), and can be changed again.
     "games/twelveDays/sing": null,
   };

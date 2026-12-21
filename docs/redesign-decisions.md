@@ -540,6 +540,23 @@ At the first party the clock stayed on the TV: whether it's up is saved on the p
 | At the TV | Esc lowers the curtain from anywhere (the games' key already). Moving the mouse shows the same four chips in the existing backup bar, top centre, at its button size; a game's own controls follow them in the same strip (Jeffrey). | A separate bar at the bottom (the bar already lives at the top); the chips apart from the game's controls. |
 | ⏱'s "Show the clock" | Gone: the Clock chip sits right above it and does the same job (Jeffrey). | Keeping it with an inert second tap (two buttons for one thing); "Hide the clock" (a second way down besides Curtain). |
 
+## Snowflake
+
+Backlog task 2, built 2026-12-21. Built on Claude's proposals so the five holiday tasks could go in parallel; nothing here was agreed moment by moment in Pair Design yet, so every row is "proposed, not objected to" until Jeffrey says otherwise on the PR. The working notes are in the project's shared files, `snowflake/decisions.md`.
+
+| Moment | Decision | Rejected, and why |
+|---|---|---|
+| The paper | An 8-inch circle folded into sixths: a 60° wedge, 4 in from point to rim, point down. The whole sheet is 50.3 sq in. | A4 folded: the corners make a jagged rim nobody cuts that way. |
+| Cutting | The finger is the scissors: a drag is a thin slit. Paper only goes when cuts close it off, so the skill is closing loops. | A fat eraser that removes paper where you drag: easy, but it isn't how snowflakes are cut, and "least paper" would just be scribbling. |
+| Falling away | Folded, every piece cut off from the biggest drops off the phone at once; Undo puts it back. | Letting the guest pick which piece to keep: one more control for a rare case. |
+| One piece | Unfolded, the wedges join along the folds, so it's whole only if the kept piece reaches both folds. One fold: 3 pieces. Neither: 6. Either way, a DQ. | Counting a touch at the point as holding: six tips meeting at a point don't hold paper together. |
+| The phone | Never says whether it will hold. | A warning: it takes away the reveal. |
+| Measuring | Paper left = 6 × the kept piece, to 0.1 sq in. Least wins, by place (5, 4, 3…). The host can correct the number or the DQ on Points. | Whole square inches: too many ties on a 50 sq in sheet. |
+| Clock | 3 minutes, from the words "You have 3 minutes."; the host's ✎ time wins. | |
+| Unfold order | The ones that fell apart first, then most paper to least, so the winner unfolds last. | Running order: no build-up. |
+| The TV | One at a time, big: folded, then the six fan out; a DQ drifts into its pieces. Name and "x sq in" on paper labels, "DQ · fell apart". Then "❄ Hang them all": every snowflake falling slowly into place and swaying, the gold 5 on the winner. | |
+| The host | One gold button: "Your time starts now", then "▶ Unfold Alex's" for each, then "❄ Hang them all". The first unfold puts every size and the fell-apart DQs on Points; on a locked party it unfolds without touching points. | |
+
 ## Ring the bells
 
 The fourth of the first five holiday tasks ([backlog](backlog.md#4-ring-the-bells)): tm-party-games' Noisemaster with handbells. Built from the backlog entry as written (2026-12-21); these moments haven't been through pair design with Jeffrey yet, so each is open to change.
@@ -590,3 +607,21 @@ Holiday backlog task 1, built on 2026-12-21 on Photos' upload and Secret Tasks' 
 - **Check on real phones:** what the iPhone and Android pickers offer for "Choose your video" and "Choose a photo", and keeping the screen awake during uploads.
 - **Check in Chrome:** whether one "Raise the curtain" click can unlock sound, go full screen and reconnect the music folder.
 - **Build priority:** the same-name and "That's me" flows come last, since duplicate first names are rare at Jeffrey's parties.
+
+## Christmas cracker
+
+Backlog idea 3 ("Two guests, one cracker. Pull."). Built straight from the backlog's pitch rather than a full pair-design session, so every line below is a proposal to confirm or change. The screens are `cracker-*` in [docs/screens](screens/README.md).
+
+| Decision | What we built | What we turned down, and why |
+|---|---|---|
+| Who pulls | The host taps two guests on the task's page (the first holds the left end), or "Pick two who've pulled least". Any two, as often as the host likes, so it works as a round-robin, a quick knockout called by the host, or a tiebreaker played ad hoc. | A bracket the app runs: more screens for a five-second task, and the host already calls who's next. |
+| Saying Pull! | The host taps Pull!; the TV and both phones say it 2 to 5 seconds later, at random, on the database's clock, so nobody can count it in. The TV says "Wait for it…" meanwhile. | A 3-2-1 countdown: easy to anticipate, and the jump is the joke. Pull! on the TV only: a slow TV would cost a guest the cracker. |
+| Fair over the network | Each phone times its own pull against the database's clock (its offset) and sends it; the host remote and main screen judge the same numbers, and the first to decide writes the result once (a transaction). | Judging by when the pulls arrive: Wi-Fi decides, not the guests. |
+| What wins | How far the end went (a share of the phone's width) over how long it took from Pull!, so a quick start, a fast swipe and a long one all help. Moving more than 6% before Pull! loses on the spot. A pull counts for 1.5 s; a phone silent 1.5 s after that didn't pull. Nobody pulled, or both too soon: no winner, "Pull it again". | Speed alone: a flick would beat a real pull. Length alone: a slow drag would win. |
+| The reveal | The cracker snaps with a bang (made with Web Audio on the main screen) and a gold burst; the body goes with the winner (the bigger half); a paper hat pops out onto their end, the joke falls on a paper slip and the prize's tag under it ("Inside: a fortune-telling fish"). The loser's label fades. | A bang from the music folder: one more file to remember, and the made one always works. (Easy to add later.) |
+| The hat | The winner's paper hat (one of six colours) sits on their scoreboard frame for the rest of the night, swaying with it; their latest cracker's hat. Reset scores takes them off. | Only on the TV: the backlog wants it all night. |
+| Scoring | Measured, most crackers wins. Each win adds to the winner's count on the task's points (with the loser's count beside it), only for those two, so a number the host changed stays. Played off the run of show, nothing is scored but the hat still goes on. | Points per win: a guest who pulled more often would win on attempts. |
+| Phones | The two pulling get their end on the card, with the body running off the inside edge; it follows the finger, and buzzes at Pull! where the phone can. Everyone else gets a status line only. | Showing everyone the cracker: they should be watching the TV. |
+| Lock | On a completed party the host's buttons explain instead (`LockedLine`), and the rules refuse a guest's pull. | |
+
+Not done yet: the download zip's scoreboard picture doesn't draw the hats.
