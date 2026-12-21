@@ -331,3 +331,23 @@ A completed party (2026-10-28, the same last night: Priya won the tiebreaker, he
 | `lock-guest-home.jpg` | Sam's phone: "The party is over. Thanks for playing!" under his name tag; the to-do list with "Prize photos · presented · + add more" |
 | `lock-guest-prize-add.jpg` | Sam adding to his presented prize: "Prize task · presented", "Add to your prize"; the goat and jerky flowers already sent (no ✕, no ≡, the ★ stays), the sock puppet new with ✕; "🔒 The party is completed. New photos join the end of your prize, and can't be taken off once they're sent.", gold "Add 1 photo" |
 | `lock-guest-join.jpg` | A new phone on the party's code: "Christmas party is over, so nobody new can join.", "Here on another phone? Tap your name tag." and only the checked-in guests' faded tags |
+
+Gingerbread (holiday task 5), from the ABCD party's Christmas night with Gingerbread as task 6 of 8, drawn by `docs/guest-shots/gingerbread.ts` (Priya ices the lot, Alex and Mei most of it, Sam the top half, Greg decorates, Tom spills onto the plate):
+
+| File | What it shows |
+|---|---|
+| `gingerbread-guest-before.jpg` | Sam's phone before the clock: "TASK 6 OF 8 · BISCUIT", "Gingerbread", the biscuit on its plate, "Your time starts when the host says." (party ABCD, 2026-12-21) |
+| `gingerbread-guest-icing.jpg` | 35 seconds in: "It's task time. 0:55 left.", Sam's top half iced, "White icing" and ↶ Undo, gold "Send my biscuit" (party ABCD, 2026-12-21) |
+| `gingerbread-guest-confirm.jpg` | After "Send my biscuit": "Send your biscuit? You can't change it after.", "Keep icing" and gold "Yes, send it" (party ABCD, 2026-12-21) |
+| `gingerbread-guest-sent.jpg` | The receipt: "Biscuit sent. 1 thing left to do.", the biscuit small, "✓ Submitted", "🔒 Your biscuit is in the oven. You'll see it on the big screen." (party ABCD, 2026-12-21) |
+| `gingerbread-main-clock.jpg` | The TV while they ice: the show's clock (party ABCD, 2026-12-21) |
+| `gingerbread-main-tray.jpg` | "▶ Out of the oven": the first tray (Alex, Greg, Mei) on parchment in its steel rim, "Tray 1 of 2" (party ABCD, 2026-12-21) |
+| `gingerbread-main-tray-2.jpg` | "Next tray": Priya, Sam and Tom, Tom's icing over his left hand onto the tray, "Tray 2 of 2" (party ABCD, 2026-12-21) |
+| `gingerbread-main-icing.jpg` | "Show the icing": all six most iced first, "86% iced" to "16% iced", Priya glowing with the gold 5, Greg's +1 for best biscuit, Tom last, "DQ · icing on the plate", his spill ringed red (party ABCD, 2026-12-21) |
+| `gingerbread-host-start.jpg` | The host's task page before the clock: the task's words, the clock at 1:30 and gold "Your time starts now" (party ABCD, 2026-12-21) |
+| `gingerbread-host-running.jpg` | While they ice: "On the big screen: the clock", the clock and "End now: send everyone's" (party ABCD, 2026-12-21) |
+| `gingerbread-host-done.jpg` | Time's up: "the task, 6 of 6 submitted", gold "▶ Out of the oven", Points "0 of 6 measured" (party ABCD, 2026-12-21) |
+| `gingerbread-host-tray.jpg` | After the tap: "Next tray (2 of 2)", "Most iced first · 5, 4, 3, 2, 1 on Points", each biscuit's percent and place, Tom "0.3 sq in on the plate" and DQ; Points filled in (party ABCD, 2026-12-21) |
+| `gingerbread-host-tray-2.jpg` | The second tray up: gold "Show the icing" (party ABCD, 2026-12-21) |
+| `gingerbread-host-icing.jpg` | "Show the icing" pressed in, the same list, and Greg's +1 for best biscuit tapped on Points (party ABCD, 2026-12-21) |
+| `gingerbread-host-locked.jpg` | The same page on the completed party: "· 🔒 locked" after the list's line and on Points; Out of the oven enters nothing while locked (party ABCD, 2026-12-21) |
