@@ -1,5 +1,5 @@
 /** Every game a session can play. The players are shared; each game keeps its own submissions. */
-export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "bells", "cracker"] as const;
+export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "bells", "gingerbread", "cracker"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 /** What can be on the task list as an app game: a game, or the light (which runs all evening, so it's never started). */
 export type TaskGame = GameId | "light";
@@ -7,11 +7,11 @@ export type TaskGame = GameId | "light";
 /**
  * What the main screen is showing. Only host / first-player may write this.
  * "list" = the lobby. "curtain" = the curtain between contestants (with the portrait, if any). The other steps belong to the active game; a step without a uid shows everyone
- * ("grid" = everyone's photo; "envelopes" = Secret Tasks; "bells" = Ring the bells).
+ * ("grid" = everyone's photo; "envelopes" = Secret Tasks; "bells" = Ring the bells; "biscuits" = Gingerbread's trays out of the oven).
  * "scoreboard" belongs to no game: the party's scoreboard, which can go up whatever game is on. Nor does "tasktext":
  * a task's text on the paper task card (`task` says which).
  */
-export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "rules" | "photo" | "grid" | "envelopes" | "bells"
+export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "rules" | "photo" | "grid" | "envelopes" | "bells" | "biscuits"
   /** Christmas cracker: the two guests pulling, on the big screen. */
   | "cracker";
 
@@ -25,6 +25,12 @@ export interface Display {
   task?: string;
   /** The task text step: which part of a multi-part task is up (0 is the first, and what's up when absent). */
   part?: number;
+  /** "biscuits": when the first tray came out (database time), so each tray slides in once. */
+  revealAt?: number;
+  /** "biscuits": how many trays after the first are out. */
+  out?: number;
+  /** "biscuits": the icing is measured on screen, every biscuit together, most iced first. */
+  numbers?: boolean;
   step: Step;
 }
 
@@ -69,6 +75,8 @@ export interface DrawingData {
   unlocked?: Record<string, boolean>;
   /** Contestants the host has put on the big screen, for the running order's "Next". */
   shown?: Record<string, boolean>;
+  /** When the host paused the clock (database time); absent while it runs. */
+  heldAt?: number;
 }
 
 /** Where one sealed envelope lies on the pile players pick from: % across and down, and a tilt in degrees. */
@@ -510,6 +518,8 @@ export interface Session {
     secretTasks?: { pile?: Record<string, PileSpot>; picks?: Record<string, string>; reveal?: SecretReveal };
     /** Ring the bells: the go on now (the board is secret, at bellsSecrets/{code}) and who has had a go. */
     bells?: { round?: BellsRound; played?: Record<string, boolean> };
+    /** Gingerbread: one biscuit each, its icing as page "p1". */
+    gingerbread?: DrawingData;
     /** Christmas cracker: the pull on now, and who has won and worn what all night (see `CrackerData`). */
     cracker?: CrackerData;
   };

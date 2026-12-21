@@ -9,6 +9,7 @@ type Points = Record<string, number>;
  */
 export const scoringOf = (t: ScoreboardTask): "hand" | "highest" | "lowest" | Target =>
   t.game === "light" || t.game === "bells" ? "lowest"
+  : t.game === "gingerbread" ? "highest"
   // Christmas cracker: the crackers each guest won.
   : t.game === "cracker" ? "highest"
   : t.scoring ?? "hand";
