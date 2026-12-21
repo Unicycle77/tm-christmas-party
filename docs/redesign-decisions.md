@@ -540,6 +540,20 @@ At the first party the clock stayed on the TV: whether it's up is saved on the p
 | At the TV | Esc lowers the curtain from anywhere (the games' key already). Moving the mouse shows the same four chips in the existing backup bar, top centre, at its button size; a game's own controls follow them in the same strip (Jeffrey). | A separate bar at the bottom (the bar already lives at the top); the chips apart from the game's controls. |
 | ⏱'s "Show the clock" | Gone: the Clock chip sits right above it and does the same job (Jeffrey). | Keeping it with an inert second tap (two buttons for one thing); "Hide the clock" (a second way down besides Curtain). |
 
+## Ring the bells
+
+The fourth of the first five holiday tasks ([backlog](backlog.md#4-ring-the-bells)): tm-party-games' Noisemaster with handbells. Built from the backlog entry as written (2026-12-21); these moments haven't been through pair design with Jeffrey yet, so each is open to change.
+
+| Moment | Decision | Rejected |
+|---|---|---|
+| The bells' sound | Made by the main screen (Web Audio: the note, a strong twelfth, a few faint partials and the clapper's knock), so there's nothing to set up and nothing to find in the music folder. Bells ring on over each other. Extra screens ring them too. | A sound file per note, like Noisemaster's words (the backlog's first idea): a folder of 25 recordings to make or find before the party. |
+| The carols | The host picks one of four: Jingle Bells (11 notes, 4 bells), Silent Night (14, 6), Deck the Halls with its fa-la-las (17, 6) and We Wish You a Merry Christmas (8, 5). The last one picked stays picked, with a line saying to give everyone the same, so the times compare. | Typing your own notes (the host would need to know them); a carol per guest (unfair times). |
+| The table | 16 bells: the line's notes, one bell each however often they're rung, and decoys from A3 to A5 by semitones, shuffled. A fresh table every go, so watching doesn't give the next guest the map. Which note is where is secret (host and main screen only), as Noisemaster's board is. | One table for the night (the second guest would have heard the first find it). |
+| On the big screen | The carol's words, gold as their first note rings; the table, the rung bell swinging; the clock, notes and restarts. A wrong note: "Start again!" and the words go back to paper. Done: the line rings through once more, in time, as a handbell choir would. Music pauses while the bells are up. | Noisemaster's tiles that appear one by one (the words of a carol are known, so they're all there from the start). |
+| On the guest's phone | The words and the blank table, the clock once they start. Everyone else: "Sam is at the bells. Listen to the big screen." | Ringing on the phone too (the room should hear it from one place). |
+| Scoring | Fastest wins, from the first ring to the last note, saved to the task as the go ends (the latest go counts). Ending a go midway is a DQ. Ad hoc, nothing is saved. Times show and type as 0:41.7 on the points page. | Keeping goes played before the task is on the list (Noisemaster's `kept`): the run of show is where this one starts. |
+| Locked party | Start says the party is completed; a ring from a guest's phone is refused and says "The party is over, so the bells are quiet now." | — |
+
 ## Notes for building
 
 - **Box:** the host's phone opens the boxes but must never show where the object is.

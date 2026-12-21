@@ -1,5 +1,6 @@
 import { Fragment, useState } from "react";
 import { ReadOut } from "../conversions/ReadOut";
+import { formatTime, parseClock } from "../games/bells/data";
 import type { Scoreboard, Session } from "../types";
 import { enterPoints, type TaskEntry } from "./data";
 import { LockedLine, LockState, useTaskLock } from "./partyLock";
@@ -27,6 +28,8 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
   const loud = task.unit?.kind === "loudness";
   // The light's order comes from 💡, where it's marked: here it's only shown.
   const light = task.game === "light";
+  // Ring the bells: each contestant's time, as m:ss.t.
+  const timed = task.game === "bells";
   // One guess each: anyone who didn't guess right has 0, whether they guessed wrong or never guessed.
   const wrong = (c: string) => !!session.light?.wrong?.[c] && task.results?.[c] === undefined;
   const lightCounts = (all: string[]) => {
@@ -56,12 +59,12 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
   const status = light
     ? `Fastest wins · order from the light · ${lightCounts(contestants.map(([c]) => c))}`
     : measured
-    ? `${target === "second" ? "Second longest wins · lengths from the rolls"
+    ? `${timed ? "Fastest wins · times from the bells" : target === "second" ? "Second longest wins · lengths from the rolls"
       : target === "median" ? "The median wins · sizes from the pages"
       : task.game === "cracker" ? "Most crackers wins · counted from the pulls"
       : task.scoring === "lowest" ? "Lowest wins" : "Highest wins"}${
       loud && task.dqOver !== undefined ? ` · over ${task.dqOver} dB is a DQ` : ""} · ${
-      contestants.filter(([c]) => task.results?.[c] !== undefined || task.dq?.[c]).length} of ${contestants.length} measured`
+      contestants.filter(([c]) => task.results?.[c] !== undefined || task.dq?.[c]).length} of ${contestants.length} ${timed ? "played" : "measured"}`
     : `${contestants.filter(([c]) => worked.points[c] !== undefined).length} of ${contestants.length} scored`;
   const bonuses = contestants.reduce((n, [c]) => n + bonusOf(task, c), 0);
 
@@ -91,7 +94,7 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
       )}
       <ul className={measured ? "sb-rows sb-measured" : "sb-rows"}>
         {contestants.map(([c, con]) => <Fragment key={c}>{measured
-          ? <MeasuredRow name={con.name} total={totals[c] ?? 0} light={light} wrong={wrong(c)} unit={unit}
+          ? <MeasuredRow name={con.name} total={totals[c] ?? 0} timed={timed} light={light} wrong={wrong(c)} unit={unit}
               lo={loud && task.scoring === "lowest"} over={task.overDq?.[c] ? task.dqOver : undefined}
               line={loud ? (reading) => overLine(task, c, reading) : undefined}
               result={task.results?.[c]} dq={!!task.dq?.[c]} given={task.given?.[c]} bonus={bonusOf(task, c)}
@@ -170,20 +173,20 @@ function PointsRow({ name, total, points, given, dq, bonus, before, onEnter }: {
  * a point set by hand sticks. On a dB task, `line` is what its DQ line makes of a reading (see overLine), `over` the
  * line they went over, and `lo` offers LO, under the box while it's being typed in.
  */
-function MeasuredRow({ name, total, light, wrong, unit, lo, over, line, result, dq, given, bonus, points, auto, place, before, onEnter, locked, onLocked }: {
-  name: string; total: number; light: boolean; wrong?: boolean; unit?: string; lo?: boolean; over?: number; line?: (reading: number | undefined) => Omit<TaskEntry, "results">;
+function MeasuredRow({ name, total, timed, light, wrong, unit, lo, over, line, result, dq, given, bonus, points, auto, place, before, onEnter, locked, onLocked }: {
+  name: string; total: number; timed: boolean; light: boolean; wrong?: boolean; unit?: string; lo?: boolean; over?: number; line?: (reading: number | undefined) => Omit<TaskEntry, "results">;
   result?: number; dq: boolean; given?: number; bonus: number; points?: number; auto?: number; place?: number; before?: number; onEnter: EntryFor;
   /** A locked party: the box can't be typed in, and tapping it says why. */
   locked: boolean; onLocked: () => void;
 }) {
-  const format = (n: number) => n === LO ? "LO" : String(n);
+  const format = (n: number) => timed ? formatTime(n) : n === LO ? "LO" : String(n);
   const [typing, setTyping] = useState<string>();
   const [focused, setFocused] = useState(false);
   const [open, setOpen] = useState(false);
   const enterResult = (n: number | undefined) => onEnter((c) => ({ results: one(c, n ?? null), ...line?.(n) }));
   const type = (text: string) => {
     setTyping(text);
-    const n = parseFloat(text.replace(",", "."));
+    const n = timed ? parseClock(text) : parseFloat(text.replace(",", "."));
     if (text.trim() === "") enterResult(undefined);
     else if (n !== undefined && Number.isFinite(n)) enterResult(n);
   };
@@ -202,7 +205,7 @@ function MeasuredRow({ name, total, light, wrong, unit, lo, over, line, result, 
         )}
         {light ? <span className={`sb-got${result === undefined ? " muted" : ""}`}>{result !== undefined ? `got it ${ordinal(result)}` : wrong ? "guessed wrong" : "didn't guess"}</span> : (
           <input className="sb-result" type="text" inputMode="decimal" value={typing ?? (result === undefined ? "" : format(result))}
-            placeholder="—" aria-label={`${name}'s ${unit ?? "result"}`}
+            placeholder={timed ? "not played" : "—"} aria-label={`${name}'s ${timed ? "time" : unit ?? "result"}`}
             readOnly={locked} onChange={(e) => type(e.target.value)} onFocus={() => locked ? onLocked() : setFocused(true)}
             onBlur={() => { setTyping(undefined); setFocused(false); }} />
         )}

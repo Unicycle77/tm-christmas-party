@@ -13,7 +13,11 @@ import type { Jukebox as JukeboxData } from "./types";
  * reveal screens); the host phone drives it through `session.jukebox.state`.
  * Only the small "choose folder" chip is ever visible, and only in the lobby (`showUi`).
  */
-export function Jukebox({ code, jukebox, showUi }: { code: string; jukebox?: JukeboxData; showUi: boolean }) {
+export function Jukebox({ code, jukebox, showUi, duck = false }: {
+  code: string; jukebox?: JukeboxData; showUi: boolean;
+  /** Pauses the music while something on the stage makes its own (Ring the bells' table), and plays on after. */
+  duck?: boolean;
+}) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const urlRef = useRef<string>();
   const [library, setLibrary] = useState<Track[]>([]);
@@ -26,7 +30,7 @@ export function Jukebox({ code, jukebox, showUi }: { code: string; jukebox?: Juk
   const wantPlaying = jukebox?.state?.playing === true;
   const volume = jukebox?.state?.volume ?? 0.8;
   const repeat = jukebox?.state?.repeat === true;
-  const shouldPlay = wantPlaying;
+  const shouldPlay = wantPlaying && !duck;
 
   async function load(dir: DirHandle) {
     setError(undefined);
