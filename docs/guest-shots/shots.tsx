@@ -14,6 +14,8 @@ import { MODES } from "../../src/light/triggers";
 import { lightNow } from "../../src/light/data";
 import { registerStingPicture } from "../../src/stingPictures";
 import { StageGate } from "../../src/StageGate";
+import { seedSnowflake } from "./snowflakes";
+import { SNOWFLAKE_WORDS } from "../../src/games/snowflake/data";
 import { gingerbreadShot } from "./gingerbread";
 
 const CODE = "ABCD";
@@ -383,6 +385,9 @@ function build() {
         },
       });
       break;
+    // Snowflake as task 6: see snowflakes.ts.
+    case "sf-cutting": case "sf-sent": case "tv-sf-unfold": case "tv-sf-apart": case "tv-sf-hang": case "host-sf-clock": case "host-sf-unfold": case "host-sf-locked":
+      picked(); seedSnowflake(shot, session, tasks, SNOWFLAKE_WORDS); break;
     // Christmas cracker, task 7: Mei beat Priya earlier (Mei wears the gold hat); now Alex (left end) and Greg (right end) pull.
     // Handed over, Pull! said and waiting, PULL!, and Greg's bigger half; Alex too soon; the phones of Alex, Greg and Sam
     // watching; the host's pick, the pull on, and Greg's win; the scoreboard with the hats on; the locked party's page.
@@ -454,6 +459,8 @@ if (joined && shot.startsWith("checkin")) {
 }
 if (shot === "checkin-list" || shot === "checkin-confirm") localStorage.setItem("ba.playCode", shot === "checkin-list" ? "" : "");
 if (shot.startsWith("host-")) { localStorage.setItem("ba.remoteCode", CODE); localStorage.setItem("ba.hostTab", JSON.stringify(shot === "host-run" || shot === "host-run-handover" || shot === "host-run-transition" || shot === "host-run-transition-missing" || shot === "host-haul" || shot === "host-arrivals" || shot === "host-reset" || shot === "host-lock-offer" || shot === "host-locked" ? { view: "show" } : shot === "host-locked-points" ? { view: "task", task: "t6" } : shot === "host-locked-plan" ? { view: "plan" } : shot === "host-app-game" ? { view: "task", task: "t2" } : shot === "host-sting" || shot === "host-sting-held" || shot === "host-replay" ? { view: "task", task: "t6" } : shot === "host-edit-transition" || shot === "host-edit-transition-try" ? { view: "edit", task: "t6" } : shot === "host-adhoc" ? { view: "task", task: "adhoc" } : shot === "host-secret" ? { view: "tasks" } : shot === "host-secret-title" ? { view: "task", task: "t4" } : shot === "host-secret-edit" ? { view: "edit", task: "t4" } : shot === "host-parts-edit" ? { view: "edit", task: "t6" } : shot.startsWith("host-parts") ? { view: "task", task: "t6" } : shot.startsWith("host-onepart") ? { view: "task", task: "t7" } : shot === "host-edit-arrival" ? { view: "edit", task: "t0" } : shot === "host-plan-edit" ? { view: "edit", task: "t8" } : shot.startsWith("host-plan") ? { view: "plan" } : shot === "host-crop" ? { view: "crop", contestant: "greg" } : shot === "host-prize" || shot === "host-points" || shot === "host-prize-before" ? { view: "task", task: "t3" } : shot === "host-photos" ? { view: "task", task: "t2" } : shot === "host-headshot" ? { view: "task", task: "t1" } : shot === "host-light-flash" ? { view: "show" } : shot === "host-score-light" ? { view: "task", task: "t8" } : shot.startsWith("host-light") ? { view: "light" } : { view: "task", task: "t5" })); }
+// Snowflake's host shots open on its task page, everyone with their secret task.
+if (shot.startsWith("host-sf-")) { localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" })); Object.assign(secret.assigned as object, SECRETS); secret.seen = Object.fromEntries(Object.keys(people).map((id) => [id, true])); }
 // Ring the bells' shots open on its task page, task 6.
 if (shot.startsWith("host-bells")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
 // Gingerbread's host shots open on its task page.

@@ -61,6 +61,7 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
     : measured
     ? `${timed ? "Fastest wins · times from the bells" : target === "second" ? "Second longest wins · lengths from the rolls"
       : target === "median" ? "The median wins · sizes from the pages"
+      : task.game === "snowflake" ? "Least paper wins · measured from the cuts"
       : task.game === "cracker" ? "Most crackers wins · counted from the pulls"
       : task.scoring === "lowest" ? "Lowest wins" : "Highest wins"}${
       loud && task.dqOver !== undefined ? ` · over ${task.dqOver} dB is a DQ` : ""} · ${

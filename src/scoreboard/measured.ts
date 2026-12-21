@@ -4,11 +4,11 @@ import { targetPoints, type Target } from "./ranked";
 type Points = Record<string, number>;
 
 /**
- * How a task is won: by hand, or from the numbers (the light by who got it first, Ring the bells by the fastest time). A one-rank-wins task (the second longest,
+ * How a task is won: by hand, or from the numbers (the light by who got it first, Snowflake by the least paper, Ring the bells by the fastest time). A one-rank-wins task (the second longest,
  * the median: see ranked.ts) is a `Target`; none is on the picker yet (tm-party-games' snake and duck were).
  */
 export const scoringOf = (t: ScoreboardTask): "hand" | "highest" | "lowest" | Target =>
-  t.game === "light" || t.game === "bells" ? "lowest"
+  t.game === "light" || t.game === "snowflake" || t.game === "bells" ? "lowest"
   : t.game === "gingerbread" ? "highest"
   // Christmas cracker: the crackers each guest won.
   : t.game === "cracker" ? "highest"

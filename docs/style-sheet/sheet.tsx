@@ -16,6 +16,9 @@ import type { Session } from "../../src/types";
 import frame from "../../src/assets/frame.png";
 import { cropFill } from "../../src/scoreboard/crop";
 import { Mosaic } from "../../src/scoreboard/Mosaic";
+import { SnowflakeArt, WedgeSmall } from "../../src/games/snowflake/Wedge";
+import { paperOf } from "../../src/games/snowflake/paper";
+import { CUTS } from "../guest-shots/snowflakes";
 import { Burst, CrackerBody, CrackerEnd, PaperHat } from "../../src/games/cracker/Art";
 import { HATS } from "../../src/games/cracker/contents";
 import { Handbells } from "../../src/games/bells/Handbells";
@@ -377,6 +380,14 @@ function Sheet() {
             </div>
             <Cap>The ⏱ clock is the same object (<code>FlipClock</code>), counting down or, as a stopwatch (<code>up</code>), up with a small tenths digit. One button in one place: gold ▶ Start (and to carry on), pressed-in paper ⏸ Stop while it runs, never gold, and gold "▶ Start again" at 0:00</Cap>
             <Cap>The show's clock (<code>.fc-clock</code>): red seven-segment digits on a black 4:3 screen, white matte, black frame about half the matte's width; the same on the TV and the host's phone, for the whole task</Cap>
+          </Sec>
+          <Sec title="Snowflake's paper" note="cuts, not ink · phone · stage">
+            <div className="pair" style={{ alignItems: "center" }}>
+              <div className="slot" style={{ width: 380 }}><WedgeSmall cuts={CUTS.priya!} paper={paperOf(CUTS.priya!)} /></div>
+              <div style={{ width: 220, height: 220, background: "#2a0807", padding: 12 }}><SnowflakeArt cuts={CUTS.priya!} paper={paperOf(CUTS.priya!)} /></div>
+              <div style={{ position: "relative", width: 160, height: 160, background: "#2a0807" }}><SnowflakeArt cuts={CUTS.alex!} paper={paperOf(CUTS.alex!)} /><span className="five">5</span></div>
+            </div>
+            <Cap>The folded wedge on the guest's card: white paper (<code>#fbf8f0</code>), the folds dashed, the sheet's outline dotted where paper was; a cut is a slit, never a line. Unfolded on the TV: six wedges round the point, every other one flipped, one glow on the whole snowflake. The gold 5 (<code>.five</code>) stamps the one winner of a measured reveal</Cap>
           </Sec>
           <Sec title="Gingerbread" note="phone · stage">
             <div className="gb-sheet">
