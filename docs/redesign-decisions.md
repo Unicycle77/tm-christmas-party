@@ -592,3 +592,21 @@ Holiday backlog task 5, built on 2026-12-21 on the drawing round ported from tm-
 - **Check on real phones:** what the iPhone and Android pickers offer for "Choose your video" and "Choose a photo", and keeping the screen awake during uploads.
 - **Check in Chrome:** whether one "Raise the curtain" click can unlock sound, go full screen and reconnect the music folder.
 - **Build priority:** the same-name and "That's me" flows come last, since duplicate first names are rare at Jeffrey's parties.
+
+## Christmas cracker
+
+Backlog idea 3 ("Two guests, one cracker. Pull."). Built straight from the backlog's pitch rather than a full pair-design session, so every line below is a proposal to confirm or change. The screens are `cracker-*` in [docs/screens](screens/README.md).
+
+| Decision | What we built | What we turned down, and why |
+|---|---|---|
+| Who pulls | The host taps two guests on the task's page (the first holds the left end), or "Pick two who've pulled least". Any two, as often as the host likes, so it works as a round-robin, a quick knockout called by the host, or a tiebreaker played ad hoc. | A bracket the app runs: more screens for a five-second task, and the host already calls who's next. |
+| Saying Pull! | The host taps Pull!; the TV and both phones say it 2 to 5 seconds later, at random, on the database's clock, so nobody can count it in. The TV says "Wait for it…" meanwhile. | A 3-2-1 countdown: easy to anticipate, and the jump is the joke. Pull! on the TV only: a slow TV would cost a guest the cracker. |
+| Fair over the network | Each phone times its own pull against the database's clock (its offset) and sends it; the host remote and main screen judge the same numbers, and the first to decide writes the result once (a transaction). | Judging by when the pulls arrive: Wi-Fi decides, not the guests. |
+| What wins | How far the end went (a share of the phone's width) over how long it took from Pull!, so a quick start, a fast swipe and a long one all help. Moving more than 6% before Pull! loses on the spot. A pull counts for 1.5 s; a phone silent 1.5 s after that didn't pull. Nobody pulled, or both too soon: no winner, "Pull it again". | Speed alone: a flick would beat a real pull. Length alone: a slow drag would win. |
+| The reveal | The cracker snaps with a bang (made with Web Audio on the main screen) and a gold burst; the body goes with the winner (the bigger half); a paper hat pops out onto their end, the joke falls on a paper slip and the prize's tag under it ("Inside: a fortune-telling fish"). The loser's label fades. | A bang from the music folder: one more file to remember, and the made one always works. (Easy to add later.) |
+| The hat | The winner's paper hat (one of six colours) sits on their scoreboard frame for the rest of the night, swaying with it; their latest cracker's hat. Reset scores takes them off. | Only on the TV: the backlog wants it all night. |
+| Scoring | Measured, most crackers wins. Each win adds to the winner's count on the task's points (with the loser's count beside it), only for those two, so a number the host changed stays. Played off the run of show, nothing is scored but the hat still goes on. | Points per win: a guest who pulled more often would win on attempts. |
+| Phones | The two pulling get their end on the card, with the body running off the inside edge; it follows the finger, and buzzes at Pull! where the phone can. Everyone else gets a status line only. | Showing everyone the cracker: they should be watching the TV. |
+| Lock | On a completed party the host's buttons explain instead (`LockedLine`), and the rules refuse a guest's pull. | |
+
+Not done yet: the download zip's scoreboard picture doesn't draw the hats.
