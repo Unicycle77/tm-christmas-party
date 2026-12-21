@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { ClockSongStarter } from "./clock/data";
-import { RoundCloser } from "./games/RoundCloser";
 import { Jukebox } from "./Jukebox";
 import { StingDriver } from "./StingDriver";
 import { HOSTED_KEY, RecentList, loadRecent, saveRecent, withRecent, withoutRecent } from "./recent";
@@ -8,7 +7,7 @@ import { Screen, screenState } from "./Screen";
 import { StageLight } from "./light/StageLight";
 import { StageGate } from "./StageGate";
 import { PinStep } from "./HostPin";
-import { JoinError, PinNeededError, checkResume, createSession, ensureSignedIn, migrateLegacySession, resumeSession, resumeWithPin, store, useSession, useUid, watchHost } from "./session";
+import { JoinError, PinNeededError, checkResume, createSession, ensureSignedIn, resumeSession, resumeWithPin, store, useSession, useUid, watchHost } from "./session";
 
 const KEY = "ba.hostCode";
 export function MainScreen() {
@@ -53,8 +52,6 @@ export function MainScreen() {
         store.set(KEY, "");
         setCode("");
       } else {
-        // A session from before there were games: move its data into the games layout.
-        void migrateLegacySession(code, session);
         // Once per session, and again whenever the party is renamed, so its chip carries the name.
         const key = `${code}\n${session.name ?? ""}`;
         if (remembered.current !== key) {
@@ -164,7 +161,7 @@ export function MainScreen() {
   }
   if (!session) return <main className="center"><p>Loading…</p></main>;
 
-  const { onStage, videoPlaying, display } = screenState(session);
+  const { onStage } = screenState(session);
   const end = () => { store.set(KEY, ""); setCode(""); };
   return (
     <>
@@ -172,12 +169,10 @@ export function MainScreen() {
         ? <Screen code={code} session={session} footer={<button className="link" onClick={end}>End session</button>} />
         : <StageGate code={code} session={session} onRaised={() => setRaised(true)} onEnd={end} />}
       {raised && <ClockSongStarter code={code} session={session} />}
-      {/* A drawing round (Flipchart, Acetate) ends on time whatever is up, even behind the curtain or the setup gate. */}
-      <RoundCloser code={code} session={session} />
       {raised && <StingDriver code={code} session={session} />}
       {/* The light, when the host starts it here: out of sight, whatever is on screen. */}
       <StageLight code={code} session={session} />
-      <Jukebox code={code} jukebox={session.jukebox} duck={videoPlaying || display.step === "soundboard"} showUi={raised && !onStage} />
+      <Jukebox code={code} jukebox={session.jukebox} showUi={raised && !onStage} />
     </>
   );
 }

@@ -62,13 +62,6 @@ export function parseSetup(text: string): { setup: Setup; warnings: string[] } |
     if (r.dqStays === true) task.dqStays = true;
     // One arrival task at most: the first in the file.
     if (r.checkin === true && !game && task.text && !tasks.some((t) => t.checkin)) task.checkin = true;
-    if (game === "flipchart" || game === "acetate") {
-      const draw = str(r.draw, 120);
-      if (draw) task.draw = draw;
-    }
-    if (game === "flipchart") {
-      if (typeof r.minutes === "number" && r.minutes >= 1 && r.minutes <= 120) task.minutes = Math.round(r.minutes);
-    }
     if (obj(r.unit)) {
       const u = r.unit;
       const name = str(u.name, 30);
@@ -127,9 +120,9 @@ export interface ImportPlan {
 const hasPoints = (t: ScoreboardTask) => ["scores", "results", "given", "bonus", "dq"].some((k) => Object.keys((t as unknown as Record<string, object | undefined>)[k] ?? {}).length > 0);
 
 /** The party fields a file task sets: each is written, or cleared when the file doesn't have it. Points and results are never among them. */
-const FIELDS = ["name", "game", "type", "text", "limit", "parts", "description", "song", "transition", "transitionImage", "transitionVideo", "scoring", "unit", "dqOver", "dqStays", "checkin", "draw", "minutes"] as const;
+const FIELDS = ["name", "game", "type", "text", "limit", "parts", "description", "song", "transition", "transitionImage", "transitionVideo", "scoring", "unit", "dqOver", "dqStays", "checkin"] as const;
 const fieldsOf = (t: SetupTask): Record<(typeof FIELDS)[number], unknown> => ({
-  name: t.name, game: t.game, type: t.type, text: t.text, limit: t.limit, parts: t.parts, description: t.note, song: t.song, transition: t.transition, transitionImage: t.transitionImage, transitionVideo: t.transitionVideo, scoring: t.scoring, unit: t.unit, dqOver: t.dqOver, dqStays: t.dqStays, checkin: t.checkin, draw: t.draw, minutes: t.minutes,
+  name: t.name, game: t.game, type: t.type, text: t.text, limit: t.limit, parts: t.parts, description: t.note, song: t.song, transition: t.transition, transitionImage: t.transitionImage, transitionVideo: t.transitionVideo, scoring: t.scoring, unit: t.unit, dqOver: t.dqOver, dqStays: t.dqStays, checkin: t.checkin,
 });
 const sameValue = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 

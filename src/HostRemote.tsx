@@ -16,7 +16,7 @@ import type { Display, Session } from "./types";
 
 /** How the status line names what a contestant has on the big screen. */
 const SHOWING: Partial<Record<Display["step"], string>> = {
-  before: "Before", after: "After", both: "Before and After", video: "video", photo: "photo", portrait: "portrait", acetate: "acetate", selfie: "picture",
+  photo: "photo",
 };
 
 /**
@@ -45,12 +45,11 @@ export function onScreenLine(session: Session): string {
   const players = Object.keys(session.players ?? {});
   const current = display.uid ? session.players?.[display.uid] : undefined;
   if (display.uid && current && SHOWING[display.step]) {
-    return `${current.name}'s ${SHOWING[display.step]}${display.step === "video" && display.playing === false ? " (paused)" : ""}`;
+    return `${current.name}'s ${SHOWING[display.step]}`;
   }
-  // Games the host runs (Box): no entries to collect.
+  // Games the host runs (Secret Tasks): no entries to collect.
   if (!game.status) {
-    return game.onScreen?.(session, display) ?? (display.step === "boxes" ? "the boxes" : display.step === "soundboard" ? "the soundboard"
-      : display.step === "envelopes" ? "the envelopes" : "the curtain");
+    return game.onScreen?.(session, display) ?? (display.step === "envelopes" ? "the envelopes" : "the curtain");
   }
   const ready = players.filter((uid) => game.status!(session, uid) === "submitted");
   const data = session.games?.[game.id];

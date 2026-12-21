@@ -9,15 +9,6 @@ import { Screen } from "../../src/Screen";
 import type { Session } from "../../src/types";
 import { seed } from "./fake-database";
 import { DEFAULT_WORDS } from "../../src/games/secretTasks/data";
-import { flipchartDefaults } from "../../src/games/flipchart/data";
-import { acetateDefaults } from "../../src/games/acetate/data";
-import { acetateSheets } from "./acetates";
-import { snakeDefaults, lengthOf } from "../../src/games/snake/data";
-import { duckDefaults, slideAt, sizeOf, HANG_MS, WASH_MS } from "../../src/games/duck/data";
-import { snakeRolls, duckPages } from "./snakes";
-import { fruitDefaults } from "../../src/games/fruit/data";
-import { fruitPages, ORANGE_TIMES } from "./selfies";
-import { portraitPages, type Reading } from "./portraits";
 import { Bulb } from "../../src/light/Bulb";
 import { MODES } from "../../src/light/triggers";
 import { lightNow } from "../../src/light/data";
@@ -27,12 +18,9 @@ import { StageGate } from "../../src/StageGate";
 const CODE = "ABCD";
 const q = new URLSearchParams(location.search);
 const shot = q.get("shot") ?? "home-waiting";
-const who = shot.startsWith("host-") ? "host" : shot === "task-box-peek" ? "greg" : shot === "task-box-decide" ? "alex" : q.get("who") ?? "sam";
+const who = shot.startsWith("host-") ? "host" : q.get("who") ?? "sam";
 // The check-in shots and the TV's welcome are one moment of one party: everyone but Sam is already in, and he's the last to check in.
-// Noisemaster mid-go: Sam has said "I am" of "I am the Noisemaster", on the board the host set up.
-const BOARD = ["cheese", "I", "banana", "Noisemaster", "wobble", "am", "Greg", "sausage", "the", "trumpet", "Alex", "moist", "duck", "hello", "spoon", "yes"];
 const SECRETS: Record<string, string> = { alex: "Get three people to high-five you without explaining why.", greg: "Say the word moist in every sentence for ten minutes.", mei: "Get a guest to hold your drink while you tie your shoe.", priya: "Convince someone you have met before.", sam: "Hum a tune only you know.", tom: "Leave mid-sentence and come back with a snack." };
-const midGo = () => ({ player: "sam", phrase: ["I", "am", "the", "Noisemaster"], startedAt: 1, progress: 2, mistakes: 1, firstAt: Date.now() - 23400, last: { key: "k1", i: 5, ok: true } });
 const arriving = shot.startsWith("checkin") || shot === "tv-welcome" || shot === "host-arrivals" || shot === "host-plan-pixel";
 
 // Alex and Greg are always guests, as a nod to the show.
@@ -87,10 +75,10 @@ function build() {
   if (arriving) for (const id of checkedIn) contestants[id]!.uid = id;
   const tasks: Record<string, unknown> = {
     t1: { order: 1, game: "headshots", text: HEAD },
-    t2: { order: 2, game: "photos", name: "best costume", text: "Take a photo of the best costume in the room that isn't yours." },
+    t2: { order: 2, game: "photos", name: "most festive thing", text: "Take a photo of the most festive thing in the room that isn't yours." },
     t3: { order: 3, game: "prize", text: PRIZE },
     t4: { order: 4, game: "secretTasks" },
-    t5: { order: 5, game: "noisemaster" },
+    t5: { order: 5, name: "Wrap a present one-handed" },
   };
   for (let i = 6; i <= 8; i++) tasks[`t${i}`] = { order: i, name: `Live task ${i}` };
   if (shot.startsWith("checkin") || shot === "host-edit-arrival" || shot === "home-arrival") tasks.t0 = { order: 0, name: "Entrance", type: "Arrival", checkin: true, text: "Make the most obsequious entrance.\n\nYou must enter through the front door and greet the TASKMASTER before anyone else. You may use anything you brought with you, but nothing from inside the house.\n\nYour entrance will be judged as it happens. You only get one.\n\nYour time starts now." };
@@ -111,22 +99,10 @@ function build() {
     order: 7, name: "Sock puppet show", type: "Team",
     text: "Make a puppet from one sock and put on a show.\n\nYou have 5 minutes. Best show wins.",
   };
-  // Flipchart takes the eighth task's place, so the party still has eight; its clock has 14:30 or so to go in the live shots.
-  if (shot.includes("flipchart")) tasks.t8 = { order: 8, game: "flipchart", ...flipchartDefaults() };
-  // Acetate does the same (the show's live task, 100 seconds).
-  if (shot.includes("acetate")) tasks.t8 = { order: 8, game: "acetate", ...acetateDefaults() };
-  // The snake and the duck do the same, each the fifth and sixth of the night's tasks in the design notes, here the eighth.
-  if (shot.includes("snake")) tasks.t8 = { order: 8, game: "snake", ...snakeDefaults() };
-  if (shot.includes("duck")) tasks.t8 = { order: 8, game: "duck", ...duckDefaults() };
-  // The fruit selfie is the seventh, as in its design notes.
-  if (shot.includes("fruit")) tasks.t7 = { order: 7, game: "fruit", ...fruitDefaults() };
-  // The task pages' shots of Before & After, [BLANK] in a Box and the light.
-  // They take the place of a live task, so the party still has eight.
-  if (shot.includes("beforeafter")) tasks.t6 = { order: 6, game: "beforeAfter", text: "Film the most satisfying before and after." };
-  if (shot.includes("box")) tasks.t7 = { order: 7, game: "box" };
+  // The light takes the place of a live task, so the party still has eight.
   if (shot.includes("light")) tasks.t8 = { order: 8, game: "light", results: { sam: 1, priya: 2 }, ...(shot === "host-score-light" ? { scores: { sam: 5, priya: 4 } } : {}) };
   const session: Record<string, unknown> = {
-    hostUid: "host", name: "Halloween party",
+    hostUid: "host", name: "Christmas party",
     players: Object.fromEntries(ids.filter((id) => checkedIn.has(id)).map((id, i) => [id, { name: people[id], joinedAt: i, contestant: id }])),
     scoreboard: { contestants, tasks },
     games: { secretTasks: { pile: env(10) }, prize: { photos: {} }, photos: { media: {} } },
@@ -146,16 +122,9 @@ function build() {
     case "task-photos": picked(); q.set("later", "1"); task("photos"); g.photos!.task = "t2"; break;
     case "task-photos-sent": picked(); q.set("later", "1"); task("photos"); g.photos!.task = "t2"; (g.photos!.media as Record<string, unknown>)[who] = { photo: pic("👑", "#3a2a1c") }; break;
     case "prize-check": picked(); q.set("pick", "1"); break;
-    case "noisemaster-up": picked(); q.set("later", "1"); task("noisemaster"); g.noisemaster = { round: { player: who, phrase: ["I", "am", "the", "Noisemaster"], startedAt: 1 } }; break;
-    case "noisemaster-watch": picked(); q.set("later", "1"); task("noisemaster"); g.noisemaster = { round: { player: "alex", phrase: ["I", "am"], startedAt: 1 } }; break;
-    // Noisemaster finished: Sam's same go, all four words said and the clock stopped.
-    case "tv-noisemaster-done":
-      picked(); task("noisemaster"); g.noisemaster = { round: { ...midGo(), progress: 4, mistakes: 2, doneAt: Date.now() - 400, firstAt: Date.now() - 41700, last: { key: "k3", i: 3, ok: true } } }; set("display", { step: "soundboard" }); set("begun", true);
-      break;
-    // Noisemaster before a go: the host's setup, Sam picked and the phrase and decoys typed in (no sound files).
-    case "host-noisemaster-setup": picked(); task("noisemaster"); set("begun", true); break;
-    case "tv-noisemaster": case "host-noisemaster": case "host-run": case "host-run-handover":
-      picked(); task("noisemaster"); g.noisemaster = { round: midGo() }; set("display", { step: "soundboard" }); set("begun", true);
+    // Run of show mid-party: everyone has their secret task, and the curtain is down between tasks.
+    case "host-run": case "host-run-handover":
+      picked(); set("display", { step: "curtain" }); set("begun", true);
       break;
     // Secret Tasks: Sam's secret is up on the big screen; on the host's phone, everyone has theirs and Tom hasn't looked yet.
     case "tv-secret": case "tv-secret-sealed":
@@ -197,7 +166,7 @@ function build() {
     // The scoreboard on the big screen, before and after the host updates it with the prize task's points.
     // The end of the night, tied at the top: Alex and Priya on 30 after all eight tasks, and Priya won the tiebreaker.
     // Greg has a bonus point on the dice tower and Tom a DQ on the last task. The scoreboard, then the prize haul;
-    // then the download buttons, with everyone's costume photo in and Alex's and Greg's Before & After videos.
+    // then the download buttons, with everyone's festive photo in.
     // The morning after, on the same night: the haul still up, and the party locked (or, while the haul is up at 11pm, the offer to lock it).
     case "tv-scores-tie": case "tv-haul-tie": case "tv-zip": case "host-zip":
     case "host-lock-offer": case "host-locked": case "host-locked-points": case "host-locked-plan": case "home-locked": case "prize-add-locked": case "join-locked": {
@@ -215,14 +184,13 @@ function build() {
       Object.assign(session.scoreboard as object, { shown: scores, final: true, tiebreaker: { winner: "priya" } });
       for (const [id, src] of Object.entries({ ...PORTRAITS, tom: TOM })) contestants[id]!.photo = src;
       g.prize = { photos: PRIZE_PHOTOS, presented: { sam: true, alex: true, greg: true, priya: true } };
-      if (shot.includes("locked")) Object.assign(session.scoreboard as object, { locked: new Date(2026, 9, 31, 23, 40).getTime() });
+      if (shot.includes("locked")) Object.assign(session.scoreboard as object, { locked: new Date(2026, 11, 19, 23, 40).getTime() });
       // Sam's prize the morning after: the goat and the jerky flowers, presented last night.
       if (shot === "prize-add-locked" || shot === "home-locked") g.prize.photos = { ...PRIZE_PHOTOS, sam: [prize("goat"), prize("jerky-flowers")] };
-      // Halloween night: everyone checked in from 7pm, which is the date on the scores PDF.
-      for (const [i, p] of Object.values(session.players as Record<string, { joinedAt: number }>).entries()) p.joinedAt = new Date(2026, 9, 31, 19, i * 4).getTime();
+      // The Christmas party: everyone checked in from 7pm, which is the date on the scores PDF.
+      for (const [i, p] of Object.values(session.players as Record<string, { joinedAt: number }>).entries()) p.joinedAt = new Date(2026, 11, 19, 19, i * 4).getTime();
       if (shot.endsWith("zip")) {
-        g.photos!.media = Object.fromEntries(ids8.map((id) => [id, { photo: pic("🎃", "#3a2a1c") }]));
-        g.beforeAfter = { media: { alex: { before: pic("🧹", "#3a2a1c"), after: pic("✨", "#3a2a1c"), video: "alex.mp4" }, greg: { video: "greg.mp4" } } };
+        g.photos!.media = Object.fromEntries(ids8.map((id) => [id, { photo: pic("🎄", "#3a2a1c") }]));
         set("controllerUid", "host-phone");
       }
       break;
@@ -245,10 +213,10 @@ function build() {
     // A live task with one part: the same two rows, "The task" in place of Part 1.
     case "host-plan": case "host-plan-crop": case "host-plan-cropped": case "host-crop": case "host-plan-add": case "host-plan-ipad": case "host-plan-edit": case "host-plan-pile": case "host-adhoc": set("begun", true); break;
     case "host-plan-pin": set("hostPin", true); break;
-    // Photos: best costume is on, and three entries are in.
+    // Photos: the most festive thing is on, and three entries are in.
     case "host-app-game":
       picked(); task("photos"); g.photos!.task = "t2"; set("begun", true);
-      for (const [id, e] of [["alex", "🧛"], ["greg", "🎃"], ["mei", "👻"]]) (g.photos!.media as Record<string, unknown>)[id!] = { photo: pic(e!, "#3a2a1c") };
+      for (const [id, e] of [["alex", "🎄"], ["greg", "🦌"], ["mei", "⛄"]]) (g.photos!.media as Record<string, unknown>)[id!] = { photo: pic(e!, "#3a2a1c") };
       break;
     // Up next is a live task that opens with a sting: tasks 1 to 5 scored, the main screen's Transitions list published.
     // The gate after a refresh mid-party, the music folder (Party) already allowed: songs and each transition folder counted.
@@ -270,7 +238,7 @@ function build() {
       } as typeof get;
       session.jukebox = {
         tracks: Array.from({ length: 42 }, (_, i) => `Song ${i + 1}`), transitions: ["Drumroll", "Task fanfare", "Whoosh"],
-        transitionPictures: ["Dice tower.jpg", "Halloween title.png", "Sock puppets.jpg"], transitionVideos: [], open: true, state: {},
+        transitionPictures: ["Dice tower.jpg", "Christmas title.png", "Sock puppets.jpg"], transitionVideos: [], open: true, state: {},
       };
       break;
     }
@@ -288,9 +256,9 @@ function build() {
       if (shot === "host-sting") { set("sting", { task: "t6", at: Date.now() - 2000 }); set("display", { step: "curtain" }); Object.assign(tasks.t6 as object, { song: "Eye of the Tiger" }); }
       // Long after Start: nothing on, the transition strip waiting on the task's page above its song.
       if (shot === "host-edit-transition-try") set("sting", { task: "t6", at: Date.now() - 2000, draft: { music: "Task fanfare", picture: "Dice tower.jpg" } });
-      if (shot === "host-sting-held") { set("sting", { task: "t6", at: Date.now() - 20000, held: true }); set("display", { step: "curtain" }); Object.assign(tasks.t6 as object, { song: "Eye of the Tiger", transition: null, transitionImage: null, transitionVideo: "Spooky intro.mp4" }); }
+      if (shot === "host-sting-held") { set("sting", { task: "t6", at: Date.now() - 20000, held: true }); set("display", { step: "curtain" }); Object.assign(tasks.t6 as object, { song: "Eye of the Tiger", transition: null, transitionImage: null, transitionVideo: "Snowy intro.mp4" }); }
       if (shot === "host-replay") { set("display", { step: "curtain" }); Object.assign(tasks.t6 as object, { song: "Eye of the Tiger" }); }
-      session.jukebox = { tracks: ["Think music", "Eye of the Tiger"], durations: [32, 245], transitions: ["Drumroll", "Task fanfare", "Whoosh"], transitionDurations: [5, 8, 2], transitionPictures: ["Dice tower.jpg", "Halloween title.png", "Sock puppets.jpg"], transitionVideos: ["Drumroll cam.mp4", "Spooky intro.mp4"], transitionVideoDurations: [12, 9], tracksAt: new Date(2026, 9, 21).getTime(), open: true, state: {} };
+      session.jukebox = { tracks: ["Think music", "Eye of the Tiger"], durations: [32, 245], transitions: ["Drumroll", "Task fanfare", "Whoosh"], transitionDurations: [5, 8, 2], transitionPictures: ["Dice tower.jpg", "Christmas title.png", "Sock puppets.jpg"], transitionVideos: ["Drumroll cam.mp4", "Snowy intro.mp4"], transitionVideoDurations: [12, 9], tracksAt: new Date(2026, 9, 21).getTime(), open: true, state: {} };
       break;
     }
     case "host-reset": picked(); set("begun", true); Object.assign(tasks.t1 as object, { scores: { alex: 4, greg: 2, mei: 3, priya: 5, sam: 3, tom: 1 } }); break;
@@ -299,149 +267,14 @@ function build() {
     case "host-convert": set("begun", true); break;
     case "tv-convert": set("conversion", { lead: "The Eiffel Tower is", main: "about 2,165 Jimothys", how: "the Ballard raccoon, at the shoulder" }); set("begun", true); break;
     case "host-onepart-up": set("display", { step: "tasktext", task: "t7" }); set("begun", true); break;
-    // Flipchart: before the clock starts (words and the front page), mid-drawing (page 7 of Sam's, see below), on the last page asking to send, sent;
-    // on the big screen the clock, one finished portrait, and everyone's; on the host's phone before the start and while it runs, and its ✎ page.
-    case "task-flipchart-front": case "task-flipchart-drawing": case "task-flipchart-send": case "task-flipchart-sent":
-    case "tv-flipchart-clock": case "tv-flipchart-portrait": case "tv-flipchart-everyone": case "tv-flipchart-task":
-    case "host-flipchart": case "host-flipchart-live": case "host-flipchart-edit": {
-      picked(); q.set("later", "1"); task("flipchart"); set("begun", true);
-      const now = Date.now();
-      const live = shot.includes("drawing") || shot.includes("send") || shot.includes("sent") || shot.includes("clock") || shot === "host-flipchart-live";
-      const over = shot.includes("portrait") || shot.includes("everyone") || shot === "tv-flipchart-task";
-      const fc: Record<string, unknown> = {};
-      if (live || over) Object.assign(fc, { startedAt: now - 5.5 * 60_000, endsAt: now + 14.5 * 60_000 });
-      if (over) Object.assign(fc, { startedAt: now - 20 * 60_000, endsAt: now - 1000, closed: true });
-      const drawers = shot.includes("drawing") || shot.includes("send") || shot.includes("sent") ? ["sam"] : over ? Object.keys(people) : [];
-      // Mostly in pieces, as at a real party: only Greg followed the front page and Mei forgot to turn the upside-down pages; Sam and Alex
-      // drew in reading order, Priya down the columns, and Tom started from 16.
-      const reading: Record<string, Reading> = { greg: "pattern", mei: "upright", alex: "reading", sam: "reading", priya: "columns", tom: "backwards" };
-      fc.pages = Object.fromEntries(drawers.map((id) => [id, portraitPages(Object.keys(people).indexOf(id), reading[id])]));
-      if (shot.includes("sent")) fc.submitted = { sam: true };
-      if (over) fc.submitted = Object.fromEntries(drawers.map((id) => [id, true]));
-      g.flipchart = fc;
-      if (shot === "tv-flipchart-portrait") set("display", { step: "portrait", uid: "sam", settled: true });
-      if (shot === "tv-flipchart-everyone") set("display", { step: "portraits" });
-      break;
-    }
-    // Acetate: Greg's phone before the clock, drawing, and at time; on the big screen the clock, the hand putting Alex's down, Alex's
-    // settled, and everyone's; on the host's phone before the start and while it runs, and its ✎ page.
-    case "task-acetate-locked": case "task-acetate-drawing": case "task-acetate-sent":
-    case "tv-acetate-clock": case "tv-acetate": case "tv-acetate-hand": case "tv-acetate-everyone":
-    case "host-acetate": case "host-acetate-live": case "host-acetate-edit": {
-      picked(); q.set("later", "1"); task("acetate"); set("begun", true);
-      const now = Date.now();
-      const live = shot.includes("drawing") || shot.includes("clock") || shot === "host-acetate-live";
-      const over = shot.includes("sent") || shot === "tv-acetate" || shot.includes("hand") || shot.includes("everyone");
-      const ac: Record<string, unknown> = {};
-      if (live) Object.assign(ac, { startedAt: now - 52_000, endsAt: now + 48_000 });
-      if (over) Object.assign(ac, { startedAt: now - 101_000, endsAt: now - 1000, closed: true });
-      const drawers = shot.includes("drawing") ? ["greg"] : over ? Object.keys(people) : [];
-      ac.pages = acetateSheets(drawers);
-      if (over) ac.submitted = Object.fromEntries(drawers.map((id) => [id, true]));
-      g.acetate = ac;
-      if (shot === "tv-acetate") set("display", { step: "acetate", uid: "alex", settled: true });
-      if (shot === "tv-acetate-hand") set("display", { step: "acetate", uid: "alex" });
-      if (shot === "tv-acetate-everyone") set("display", { step: "acetates" });
-      break;
-    }
-    // Second longest snake: Alex's phone at the start (3:00, the hint on the roll), pulling paper, winding up with 0:18 left (the ✂),
-    // the tear at 0:00 and the receipt; the TV's clock, the race before it starts, mid-run and with the lengths up (Greg's thin spot
-    // circled, Alex's best-snake bonus); the host's page before the start and with the lengths.
-    case "task-snake-start": case "task-snake-pulling": case "task-snake-rollup": case "task-snake-tear": case "task-snake-sent":
-    case "tv-snake-clock": case "tv-snake-race-start": case "tv-snake-race-mid": case "tv-snake-lengths": case "tv-snake-lengths-both":
-    case "host-snake": case "host-snake-lengths": {
-      picked(); q.set("later", "1"); task("snake"); set("begun", true);
-      const now = Date.now();
-      const left = shot === "task-snake-start" ? 180_000 : shot === "task-snake-pulling" ? 161_000 : shot === "task-snake-rollup" ? 18_000 : shot === "task-snake-tear" ? 1_200 : shot === "tv-snake-clock" ? 96_000 : 0;
-      const sn: Record<string, unknown> = {};
-      const over = left === 0 && shot !== "host-snake";
-      if (left) Object.assign(sn, { startedAt: now - (180_000 - left), endsAt: now + left });
-      if (over) Object.assign(sn, { startedAt: now - 181_000, endsAt: now - 1000, closed: true });
-      const drawers = shot === "task-snake-start" ? [] : shot.startsWith("task-") ? ["alex"] : over || shot === "tv-snake-clock" ? Object.keys(people) : [];
-      sn.pages = shot === "task-snake-pulling" ? snakeRolls(drawers, { upTo: 1500, out: 1650 }) : snakeRolls(drawers);
-      if (over) sn.submitted = Object.fromEntries(drawers.map((id) => [id, true]));
-      g.snake = sn;
-      if (shot === "tv-snake-race-start") set("display", { step: "snakes", revealAt: now + 60_000 });
-      if (shot === "tv-snake-race-mid") set("display", { step: "snakes", revealAt: now - 1500 - 4300 });
-      if (shot === "tv-snake-lengths" || shot === "tv-snake-lengths-both" || shot === "host-snake-lengths") set("display", { step: "snakes", revealAt: now - 120_000, numbers: true, ...(shot !== "tv-snake-lengths-both" && { circle: "greg" }) });
-      if (shot === "tv-snake-lengths" || shot === "host-snake-lengths") (tasks.t8 as Record<string, unknown>).bonus = { alex: 1 };
-      if (shot === "tv-snake-lengths-both") (tasks.t8 as Record<string, unknown>).bonus = { sam: 1, mei: 1 };
-      // "▶ Unroll the snakes" put every length on the task's Points.
-      if (shot.startsWith("tv-snake-race") || shot.includes("snake-lengths")) {
-        const m = Object.fromEntries(drawers.map((id) => [id, lengthOf({ games: { snake: sn } } as unknown as Session, id)]));
-        Object.assign(tasks.t8 as Record<string, unknown>, { results: Object.fromEntries(drawers.map((id) => [id, m[id]!.inches])), sheets: Object.fromEntries(drawers.map((id) => [id, m[id]!.sheets])) });
-      }
-      break;
-    }
-    // Median duck: Greg's phone drawing (0:58 left), asking before it sends, and the receipt; the TV's line-up mid-wash, slid into
-    // size order, the first knock-out falling, and the median left with the sizes up; the host's page at the first knock-out and at the end.
-    case "task-duck-drawing": case "task-duck-confirm": case "task-duck-sent":
-    case "tv-duck-wash": case "tv-duck-lineup": case "tv-duck-knockout": case "tv-duck-median":
-    case "host-duck-knockout": case "host-duck-sizes": {
-      picked(); q.set("later", "1"); task("duck"); set("begun", true);
-      const now = Date.now();
-      const live = shot === "task-duck-drawing" || shot === "task-duck-confirm";
-      const dk: Record<string, unknown> = {};
-      if (live) Object.assign(dk, { startedAt: now - 42_000, endsAt: now + 58_000 });
-      else Object.assign(dk, { startedAt: now - 101_000, endsAt: now - 1000, closed: true });
-      const drawers = shot.startsWith("task-") ? ["greg"] : Object.keys(people);
-      dk.pages = duckPages(drawers);
-      if (!live) dk.submitted = Object.fromEntries(drawers.map((id) => [id, true]));
-      g.duck = dk;
-      const n = drawers.length;
-      if (shot === "tv-duck-wash") set("display", { step: "ducks", revealAt: now - (HANG_MS + 2 * WASH_MS + 450), out: 0 });
-      if (shot === "tv-duck-lineup") set("display", { step: "ducks", revealAt: now - slideAt(n) - 3000, out: 0 });
-      if (shot === "tv-duck-knockout" || shot === "host-duck-knockout") set("display", { step: "ducks", revealAt: now - slideAt(n) - 3000, out: shot === "host-duck-knockout" ? 1 : 0 });
-      if (shot === "tv-duck-median" || shot === "host-duck-sizes") {
-        set("display", { step: "ducks", revealAt: now - slideAt(n) - 30_000, out: 3, numbers: true });
-        (tasks.t8 as Record<string, unknown>).bonus = { greg: 1 };
-      }
-      // "▶ Line up the ducks" put every size on the task's Points.
-      if (!live && !shot.startsWith("task-")) (tasks.t8 as Record<string, unknown>).results = Object.fromEntries(drawers.map((id) => [id, sizeOf({ games: { duck: dk } } as unknown as Session, id).sqIn]));
-      break;
-    }
-    // Fruit selfie, party ABCD (orange times: Greg 0:45, Alex and Priya 3:00, Mei 4:30, Sam 6:00, Tom 10:00). Part 1 on Alex's
-    // phone and the TV, Alex, Greg and Sam answered; part 2 with the times up; the clock at 2:41 (Greg's time up) on the TV, the
-    // host's page and Alex's phone, and Greg's receipt; the host at 4:12 ending Tom's time, and about to start with Tom unanswered;
-    // then Greg's picture in the frame, and everyone's.
-    case "task-fruit-question": case "task-fruit-answered": case "tv-fruit-question":
-    case "tv-fruit-times": case "host-fruit-start":
-    case "tv-fruit-clock": case "host-fruit-running": case "task-fruit-drawing": case "task-fruit-sent": case "host-fruit-end":
-    case "tv-fruit-picture": case "tv-fruit-everyone": {
-      picked(); q.set("later", "1"); task("fruit"); set("begun", true);
-      const now = Date.now();
-      const fr: Record<string, unknown> = { asked: true };
-      const part1 = shot === "task-fruit-question" || shot === "task-fruit-answered" || shot === "tv-fruit-question";
-      const answered = part1 ? (shot === "task-fruit-question" ? ["greg", "sam"] : ["alex", "greg", "sam"])
-        : shot === "host-fruit-start" ? Object.keys(people).filter((id) => id !== "tom") : Object.keys(people);
-      fr.answers = Object.fromEntries(answered.map((id) => [id, ORANGE_TIMES[id]!]));
-      if (!part1) fr.told = true;
-      const at = shot === "host-fruit-end" ? 252_000 : shot === "task-fruit-drawing" ? 120_000 : 161_000;
-      const drawing = ["tv-fruit-clock", "host-fruit-running", "task-fruit-drawing", "task-fruit-sent", "host-fruit-end"].includes(shot);
-      const over = shot === "tv-fruit-picture" || shot === "tv-fruit-everyone";
-      if (drawing) {
-        Object.assign(fr, { startedAt: now - at, endsAt: now - at + 600_000 });
-        fr.submitted = Object.fromEntries(Object.keys(people).filter((id) => ORANGE_TIMES[id]! <= at).map((id) => [id, true]));
-        fr.pages = fruitPages(Object.keys(people));
-      }
-      if (over) {
-        Object.assign(fr, { startedAt: now - 700_000, endsAt: now - 100_000, closed: true });
-        fr.submitted = Object.fromEntries(Object.keys(people).map((id) => [id, true]));
-        fr.pages = fruitPages(Object.keys(people));
-      }
-      g.fruit = fr;
-      if (shot === "tv-fruit-picture") set("display", { step: "selfie", uid: "greg" });
-      if (shot === "tv-fruit-everyone") set("display", { step: "selfies" });
-      break;
-    }
     // The ⏱ clock: set from a task's time limit (Dice tower, part 1 on the big screen), with a song that ends on 0:00, counting, on the task page
-    // with its strip, beside Flipchart's own clock; and as a stopwatch (Five socks, Alex timed, Greg going); and on the big screen.
+    // with its strip; and as a stopwatch (Five socks, Alex timed, Greg going); and on the big screen.
     // The limit shots: part 1's words give no time, so the host set 4 minutes on it in ✎ (open, then closed); ⏱ offers it.
     case "host-cd-limit-edit": case "host-cd-limit-summary": case "host-cd-limit-set":
     // From the task page: Hum a theme tune timed one player at a time (Alex has had his minute, Greg is next, then Greg's on the big
     // screen), Five socks (no time in its words) with its quiet way into ⏱, and ⏱ itself at 0:00.
     case "host-cd-turns": case "tv-cd-turn": case "host-cd-untimed": case "host-cd-done":
-    case "host-cd-set": case "host-cd-song": case "host-cd-running": case "host-cd-task": case "host-cd-stuck": case "host-cd-flipchart": case "host-sw-running": case "tv-cd": case "tv-sw": {
+    case "host-cd-set": case "host-cd-song": case "host-cd-running": case "host-cd-task": case "host-cd-stuck": case "host-sw-running": case "tv-cd": case "tv-sw": {
       picked(); set("begun", true);
       Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(Object.keys(people).map((id) => [id, true]));
       const now = Date.now();
@@ -458,7 +291,7 @@ function build() {
       };
       const stopwatch = shot.includes("-sw");
       if (stopwatch) set("display", { step: "list" });
-      else if (shot !== "host-cd-flipchart") set("display", { step: "tasktext", task: "t6", part: 0 });
+      else set("display", { step: "tasktext", task: "t6", part: 0 });
       if (shot === "host-cd-set") set("clock", { set: 180_000, ms: 180_000, task: "t6" });
       if (shot === "host-cd-limit-set") set("clock", { set: 240_000, ms: 240_000, task: "t6" });
       if (shot === "host-cd-song") set("clock", { set: 180_000, ms: 180_000, task: "t6", song: "Think music" });
@@ -472,16 +305,12 @@ function build() {
       if (shot === "host-cd-turns" || shot === "tv-cd-turn") set("display", { step: "tasktext", task: "t8" });
       if (shot === "host-cd-untimed") set("display", { step: "curtain" });
       if (stopwatch) set("clock", { mode: "up", ms: 0, task: "t7", begun: true, at: now - 17_300, going: { greg: true }, shown: true });
-      if (shot === "host-cd-flipchart") {
-        task("flipchart"); tasks.t9 = { order: 9, game: "flipchart", ...flipchartDefaults() };
-        g.flipchart = { startedAt: now - 5.5 * 60_000, endsAt: now + 14.5 * 60_000 };
-      }
       break;
     }
-    // Photos: best costume. Mei's photo on the big screen, everyone's at once, and the host's page with all six in.
+    // Photos: the most festive thing. Mei's photo on the big screen, everyone's at once, and the host's page with all six in.
     case "tv-photos": case "tv-photos-grid": case "host-photos": {
       picked(); task("photos"); g.photos!.task = "t2"; set("begun", true);
-      const costumes: [string, string, string][] = [["alex", "🧛", "#2a1a2a"], ["greg", "🎃", "#3a2410"], ["mei", "🦖", "#1a2a1a"], ["priya", "👻", "#2a2a3a"], ["sam", "🧙", "#2a1a10"], ["tom", "🤖", "#1a2430"]];
+      const costumes: [string, string, string][] = [["alex", "🎄", "#1a2a1a"], ["greg", "🦌", "#3a2410"], ["mei", "⛄", "#1a2a3a"], ["priya", "🎅", "#2a1a1a"], ["sam", "🧦", "#2a1a10"], ["tom", "🎁", "#1a2430"]];
       for (const [id, e, bg] of costumes) (g.photos!.media as Record<string, unknown>)[id] = { photo: pic(e, bg) };
       if (shot === "tv-photos") set("display", { step: "photo", uid: "mei" });
       if (shot === "tv-photos-grid") set("display", { step: "grid" });
@@ -494,25 +323,6 @@ function build() {
       set("display", shot === "tv-headshot-grid" ? { step: "grid" } : { step: "photo", contestant: "sam" });
       g.headshots = { shown: { alex: true, greg: true, mei: true, priya: true, sam: true } };
       break;
-    // Before & After: Sam's before and after side by side on the big screen, his phone sending them, and the host's page.
-    case "tv-beforeafter": case "tv-beforeafter-review": case "task-beforeafter": case "host-beforeafter": {
-      picked(); q.set("later", "1"); task("beforeAfter"); set("begun", true);
-      const ba: Record<string, unknown> = {};
-      for (const [id, b, a] of [["alex", "🧶", "🧣"], ["greg", "🥚", "🍳"], ["priya", "🌱", "🌻"], ["sam", "🍝", "🍽️"]]) ba[id!] = { before: pic(b!, "#2a1a10"), after: pic(a!, "#2a1a10") };
-      if (shot === "task-beforeafter") delete ba.sam;
-      g.beforeAfter = { media: ba };
-      if (shot !== "task-beforeafter") set("display", shot === "tv-beforeafter-review" ? { step: "review" } : { step: "both", uid: "sam" });
-      break;
-    }
-    // [BLANK] in a Box: Alex and Greg, Greg peeked, Alex has to choose; the big screen, both phones and the host's.
-    case "tv-box": case "tv-box-open": case "task-box-peek": case "task-box-decide": case "host-box": {
-      picked(); q.set("later", "1"); task("box"); set("begun", true);
-      const round: Record<string, unknown> = { object: "eggplant", players: { a: "alex", b: "greg" }, peeker: "greg", startedAt: 1 };
-      if (shot === "tv-box-open") Object.assign(round, { decision: "swap", revealed: { L: "empty", R: "object" } });
-      g.box = { round, played: { alex: true, greg: true } };
-      set("display", { step: "boxes" });
-      break;
-    }
     // The light: the bulb lit on the light computer, and the host's 💡 page with Sam and Priya already got it.
     case "tv-light": case "tv-light-all": case "host-light": case "host-light-change": case "host-light-wrong": case "host-score-light":
       picked(); set("begun", true);
@@ -554,8 +364,8 @@ if (shot.startsWith("host-")) { (session as Record<string, unknown>).controllerU
 // A party with no pin whose remote is on the host's iPad ("host"): the iPhone ("iphone") asks for it, and the iPad's card shows the same 472.
 if (shot === "start-host-ask" || shot === "start-host-asked") { (session as Record<string, unknown>).controllerUid = "host"; (session as Record<string, unknown>).hostUid = "owner"; }
 if (shot === "start-host-asked" || shot === "host-run-handover") (session as Record<string, unknown>).handovers = { iphone: { pair: "472", from: "host", status: "asked" } };
-// On the noisemaster host page everyone has their secret task, and has looked, so the ✉ has no dot.
-if (shot.startsWith("host-parts") || shot.startsWith("host-onepart") || shot.startsWith("host-plan") || shot === "host-crop" || shot === "host-app-game" || shot === "host-adhoc" || shot === "host-reset" || shot.startsWith("host-flipchart") || shot.startsWith("host-acetate") || shot.startsWith("host-snake") || shot.startsWith("host-duck") || shot.startsWith("host-fruit") || shot === "host-noisemaster" || shot === "host-noisemaster-setup" || shot === "host-prize" || shot === "host-prize-before" || shot === "host-points" || shot === "host-run" || shot === "host-haul" || shot === "host-zip" || shot.startsWith("host-lock") || ["host-photos", "host-headshot", "host-beforeafter", "host-box"].includes(shot) || shot.startsWith("host-light")) { Object.assign(secret.assigned as object, SECRETS); secret.seen = Object.fromEntries(Object.keys(people).map((id) => [id, true])); }
+// On these host pages everyone has their secret task, and has looked, so the ✉ has no dot.
+if (shot.startsWith("host-parts") || shot.startsWith("host-onepart") || shot.startsWith("host-plan") || shot === "host-crop" || shot === "host-app-game" || shot === "host-adhoc" || shot === "host-reset" || shot === "host-prize" || shot === "host-prize-before" || shot === "host-points" || shot === "host-run" || shot === "host-haul" || shot === "host-zip" || shot.startsWith("host-lock") || ["host-photos", "host-headshot"].includes(shot) || shot.startsWith("host-light")) { Object.assign(secret.assigned as object, SECRETS); secret.seen = Object.fromEntries(Object.keys(people).map((id) => [id, true])); }
 // Loading the pile before the night: nobody has an envelope yet, and the pile holds the six that get picked plus four more.
 if (shot === "host-plan-pile") {
   secret.assigned = {}; secret.seen = {};
@@ -565,8 +375,6 @@ if (shot === "host-plan-pile") {
 (window as unknown as { __uid: string }).__uid = who;
 const joined = shot !== "checkin-list" && shot !== "join-code" && shot !== "join-locked";
 localStorage.clear();
-if (shot.includes("drawing")) localStorage.setItem(`ba.flipchart.page.${CODE}`, "7");
-if (shot.includes("send")) localStorage.setItem(`ba.flipchart.page.${CODE}`, "16");
 if (q.get("later")) localStorage.setItem(`ba.prizeLater.${CODE}`, "1");
 if (joined) localStorage.setItem("ba.playCode", CODE);
 // Sam has had the arrival task at the door, so it shows only behind the quiet link.
@@ -577,18 +385,18 @@ if (joined && shot.startsWith("checkin")) {
   (session.scoreboard as { contestants: Record<string, { uid?: string }> }).contestants[who]!.uid = who;
 }
 if (shot === "checkin-list" || shot === "checkin-confirm") localStorage.setItem("ba.playCode", shot === "checkin-list" ? "" : "");
-if (shot.startsWith("host-")) { localStorage.setItem("ba.remoteCode", CODE); localStorage.setItem("ba.hostTab", JSON.stringify(shot === "host-run" || shot === "host-run-handover" || shot === "host-run-transition" || shot === "host-run-transition-missing" || shot === "host-haul" || shot === "host-arrivals" || shot === "host-reset" || shot === "host-lock-offer" || shot === "host-locked" ? { view: "show" } : shot === "host-locked-points" ? { view: "task", task: "t6" } : shot === "host-locked-plan" ? { view: "plan" } : shot === "host-app-game" ? { view: "task", task: "t2" } : shot === "host-sting" || shot === "host-sting-held" || shot === "host-replay" ? { view: "task", task: "t6" } : shot === "host-edit-transition" || shot === "host-edit-transition-try" ? { view: "edit", task: "t6" } : shot === "host-adhoc" ? { view: "task", task: "adhoc" } : shot === "host-secret" ? { view: "tasks" } : shot === "host-secret-title" ? { view: "task", task: "t4" } : shot === "host-secret-edit" ? { view: "edit", task: "t4" } : shot === "host-flipchart-edit" || shot === "host-acetate-edit" ? { view: "edit", task: "t8" } : shot.startsWith("host-flipchart") || shot.startsWith("host-acetate") || shot.startsWith("host-snake") || shot.startsWith("host-duck") ? { view: "task", task: "t8" } : shot.startsWith("host-fruit") ? { view: "task", task: "t7" } : shot === "host-parts-edit" ? { view: "edit", task: "t6" } : shot.startsWith("host-parts") ? { view: "task", task: "t6" } : shot.startsWith("host-onepart") ? { view: "task", task: "t7" } : shot === "host-edit-arrival" ? { view: "edit", task: "t0" } : shot === "host-plan-edit" ? { view: "edit", task: "t8" } : shot.startsWith("host-plan") ? { view: "plan" } : shot === "host-crop" ? { view: "crop", contestant: "greg" } : shot === "host-prize" || shot === "host-points" || shot === "host-prize-before" ? { view: "task", task: "t3" } : shot === "host-photos" ? { view: "task", task: "t2" } : shot === "host-headshot" ? { view: "task", task: "t1" } : shot === "host-beforeafter" ? { view: "task", task: "t6" } : shot === "host-box" ? { view: "task", task: "t7" } : shot === "host-light-flash" ? { view: "show" } : shot === "host-score-light" ? { view: "task", task: "t8" } : shot.startsWith("host-light") ? { view: "light" } : { view: "task", task: "t5" })); }
+if (shot.startsWith("host-")) { localStorage.setItem("ba.remoteCode", CODE); localStorage.setItem("ba.hostTab", JSON.stringify(shot === "host-run" || shot === "host-run-handover" || shot === "host-run-transition" || shot === "host-run-transition-missing" || shot === "host-haul" || shot === "host-arrivals" || shot === "host-reset" || shot === "host-lock-offer" || shot === "host-locked" ? { view: "show" } : shot === "host-locked-points" ? { view: "task", task: "t6" } : shot === "host-locked-plan" ? { view: "plan" } : shot === "host-app-game" ? { view: "task", task: "t2" } : shot === "host-sting" || shot === "host-sting-held" || shot === "host-replay" ? { view: "task", task: "t6" } : shot === "host-edit-transition" || shot === "host-edit-transition-try" ? { view: "edit", task: "t6" } : shot === "host-adhoc" ? { view: "task", task: "adhoc" } : shot === "host-secret" ? { view: "tasks" } : shot === "host-secret-title" ? { view: "task", task: "t4" } : shot === "host-secret-edit" ? { view: "edit", task: "t4" } : shot === "host-parts-edit" ? { view: "edit", task: "t6" } : shot.startsWith("host-parts") ? { view: "task", task: "t6" } : shot.startsWith("host-onepart") ? { view: "task", task: "t7" } : shot === "host-edit-arrival" ? { view: "edit", task: "t0" } : shot === "host-plan-edit" ? { view: "edit", task: "t8" } : shot.startsWith("host-plan") ? { view: "plan" } : shot === "host-crop" ? { view: "crop", contestant: "greg" } : shot === "host-prize" || shot === "host-points" || shot === "host-prize-before" ? { view: "task", task: "t3" } : shot === "host-photos" ? { view: "task", task: "t2" } : shot === "host-headshot" ? { view: "task", task: "t1" } : shot === "host-light-flash" ? { view: "show" } : shot === "host-score-light" ? { view: "task", task: "t8" } : shot.startsWith("host-light") ? { view: "light" } : { view: "task", task: "t5" })); }
 // The ⏱ clock's shots open on ⏱ (the task page for one), with the task they came from behind it.
 if (/^host-(cd|sw)-/.test(shot)) {
   localStorage.setItem("ba.hostTab", JSON.stringify(shot === "host-cd-task" || shot === "host-cd-stuck" ? { view: "task", task: "t6" } : shot === "host-cd-turns" ? { view: "task", task: "t8" } : shot === "host-cd-untimed" ? { view: "task", task: "t7" } : shot === "host-cd-limit-edit" || shot === "host-cd-limit-summary" ? { view: "edit", task: "t6" } : { view: "clock" }));
-  localStorage.setItem("ba.hostBack", JSON.stringify({ view: "task", task: shot.startsWith("host-sw") ? "t7" : shot === "host-cd-flipchart" ? "t9" : "t6" }));
+  localStorage.setItem("ba.hostBack", JSON.stringify({ view: "task", task: shot.startsWith("host-sw") ? "t7" : "t6" }));
 }
 // 📏 on its own at /convert, in US units; the host remote's start page, with the party in its recent list.
 if (shot === "alone-convert") localStorage.setItem("ba.convertSystem", "imperial");
-if (shot.startsWith("start-host")) localStorage.setItem("ba.recentRemote", JSON.stringify([{ code: CODE, at: Date.now() - 2 * 86400000, name: "Halloween party" }]));
+if (shot.startsWith("start-host")) localStorage.setItem("ba.recentRemote", JSON.stringify([{ code: CODE, at: Date.now() - 2 * 86400000, name: "Christmas party" }]));
 // The iPad at home after the host's iPhone took the remote, in the car, with the pin.
-if (shot === "start-host-taken") localStorage.setItem("ba.remoteTakenOver", JSON.stringify({ code: CODE, name: "Halloween party" }));
-seed({ ...(shot === "host-plan-pin" ? { pins: { [CODE]: "4821" } } : {}), sessions: { [CODE]: session }, secretTasks: { [CODE]: secret }, noisemasterSecrets: { [CODE]: { board: BOARD } }, boxSecrets: { [CODE]: { inBox: "R" } } });
+if (shot === "start-host-taken") localStorage.setItem("ba.remoteTakenOver", JSON.stringify({ code: CODE, name: "Christmas party" }));
+seed({ ...(shot === "host-plan-pin" ? { pins: { [CODE]: "4821" } } : {}), sessions: { [CODE]: session }, secretTasks: { [CODE]: secret } });
 if (shot === "checkin-list" || shot === "checkin-confirm" || shot === "join-locked") history.replaceState(null, "", `?code=${CODE}&shot=${shot}`);
 
 const root = createRoot(document.getElementById("root")!);
@@ -598,11 +406,6 @@ const root = createRoot(document.getElementById("root")!);
   (session.players as Record<string, unknown>)[id] = { name: people[id], joinedAt: 9, contestant: id };
   root.render(<Screen code={CODE} session={structuredClone(session) as unknown as Session} viewOnly />);
 };
-// The first knock-out lands a moment after the line-up is up, so the shot catches the two end frames falling.
-if (shot === "tv-duck-knockout") window.setTimeout(() => {
-  (session.display as Record<string, unknown>).out = 1;
-  root.render(<Screen code={CODE} session={structuredClone(session) as unknown as Session} viewOnly />);
-}, 900);
 // "All at once": every trigger's bulb in its own colour, two of them just gone on.
 const allBulbs = MODES.find((m) => m.id === "all")!.bulbs;
 // The 💡 pulse: a flash a moment after the page is up (one already there when it opens is old).

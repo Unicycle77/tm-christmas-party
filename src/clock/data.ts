@@ -1,10 +1,7 @@
 import { ref, update } from "firebase/database";
 import { useEffect, useState } from "react";
 import { db } from "../firebase";
-import type { DrawGame } from "../games/drawGames";
-import { GAMES } from "../games";
-import { roundOwningClock } from "../games/rounds";
-import { useServerOffset } from "../games/noisemaster/data";
+import { useServerOffset } from "../serverTime";
 import { enterPoints } from "../scoreboard/data";
 import { scoringOf } from "../scoreboard/measured";
 import { activeTaskId, sorted } from "../scoreboard/tasks";
@@ -27,11 +24,9 @@ export function readClock(state: ClockState | undefined, now: number): { phase: 
   return left > 0 ? { phase: "running", ms: left } : { phase: "done", ms: 0 };
 }
 
-/** The clock in the party: the ⏱ clock, or a drawing task's (Flipchart, Acetate) while that runs (its own state, since it also closes the drawing). */
+/** The clock in the party: the ⏱ clock. (In tm-party-games, a drawing task's own clock took over while it ran, as `owner`.) */
 export interface ClockView {
-  /** The ⏱ clock's state, even while a drawing task's clock is the one in the party. */
   state: ClockState | undefined;
-  owner?: DrawGame;
   up: boolean;
   phase: Phase;
   ms: number;
@@ -45,24 +40,15 @@ export function useClock(session: Session | undefined): ClockView {
   const offset = useServerOffset();
   const [, tick] = useState(0);
   const state = session?.clock;
-  const round = session ? roundOwningClock(session) : undefined;
-  const owner = !!round;
-  const now = Date.now() + offset;
-  const own = readClock(state, now);
-  const held = round?.dataOf(session!).heldAt;
-  const left = round ? Math.max(0, round.dataOf(session!).endsAt! - (held ?? now)) : 0;
-  const live = owner ? left > 0 && held === undefined : own.phase === "running";
+  const own = readClock(state, Date.now() + offset);
+  const live = own.phase === "running";
   useEffect(() => {
     if (!live) return;
     const t = window.setInterval(() => tick((n) => n + 1), 100);
     return () => window.clearInterval(t);
   }, [live]);
-  if (round) return { state, owner: round.game, up: false, phase: held !== undefined ? "held" : left > 0 ? "running" : "done", ms: left, shown: true };
   return { state, up: state?.mode === "up", phase: own.phase, ms: own.ms, shown: !!state?.shown };
 }
-
-/** "Flipchart's clock": what the host calls a drawing task's own clock. */
-export const ownerClockName = (owner: DrawGame) => `${GAMES[owner].name}'s clock`;
 
 const at = (code: string) => ref(db(), `sessions/${code}`);
 
@@ -203,7 +189,7 @@ export function ClockSongStarter({ code, session }: { code: string; session: Ses
   const view = useClock(session);
   const state = session.clock;
   const song = songIn(session, state?.song);
-  const due = !!song && !!session.jukebox?.open && !state?.songOn && !view.owner && !view.up && view.phase === "running"
+  const due = !!song && !!session.jukebox?.open && !state?.songOn && !view.up && view.phase === "running"
     && (song.ms === 0 || view.ms <= song.ms);
   useEffect(() => {
     if (!due) return;

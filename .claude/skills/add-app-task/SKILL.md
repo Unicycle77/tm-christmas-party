@@ -11,13 +11,13 @@ Design comes first. Use the pair-design-feature skill to frame the task, rank it
 
 ## 0. Pick the nearest sibling
 
-Read the closest existing game in full, and copy its shape rather than inventing a new one:
+Read the closest existing game in full, and copy its shape rather than inventing a new one. The ones marked *tm-party-games* were left out of this app's port: read them in that repo (`src/games/<id>/`), and the wiring they need from its history, since this repo no longer has a hook for them.
 
 | Kind | Copy |
 |---|---|
-| Everyone submits a photo or video, revealed one by one | `photos`, `beforeAfter` |
-| Everyone makes something on the phone against a clock | `flipchart` |
-| The host runs it one player at a time, with nothing submitted | `noisemaster`, `box` |
+| Everyone submits a photo or video, revealed one by one | `photos`; `beforeAfter` (*tm-party-games*) |
+| Everyone makes something on the phone against a clock | `flipchart`, `duck`, `snake` (*tm-party-games*; the drawing core in `src/drawing` is here) |
+| The host runs it one player at a time, with nothing submitted | `noisemaster`, `box` (*tm-party-games*) |
 | It lasts all night or runs in the background | `secretTasks`, `prize` |
 | Scoreboard only, not on the picker | `headshots` |
 
@@ -47,12 +47,12 @@ Read the closest existing game in full, and copy its shape rather than inventing
 
 ## 4. Everything that walks a party's games
 
-Search for an existing game id (`grep -rn "flipchart\|noisemaster" src`) and decide for each hit whether the new game belongs there:
+Search for an existing game id (`grep -rn "photos\|secretTasks" src` here, or `"flipchart\|noisemaster"` in tm-party-games for a drawing or host-run task) and decide for each hit whether the new game belongs there:
 
 - **Players.** In `src/session.ts`, a player's data must move with them when they merge or rename (`carry`), and be removed by `removePlayer`. A submission game joins `SUBMISSION_GAMES`.
 - **Reset scores.** In `src/reset.ts`, clear rounds and who has played. Keep the task's setup.
 - **Setup file.** `src/setupFile.ts` exports the task's own settings and `src/setupImport.ts` reads them back, with limits and a warning line for anything it can't use.
-- **Adding the task.** `addTask` in `src/scoreboard/data.ts` sets the defaults. If the game keeps results from before it was added, use `addKeptGame`, as Noisemaster does.
+- **Adding the task.** `addTask` in `src/scoreboard/data.ts` sets the defaults. If the game keeps results from before it was added, use `addKeptGame`, as the light does.
 - **Task pages.** `TaskEditPage.tsx` holds the task's ✎ settings and `TaskPage.tsx` holds its start and run controls.
 - **Scoring.** If the scoring is measured, add the game to `src/scoreboard/measured.ts` with highest or lowest wins.
 - **Clock and TV.** If the game owns the clock or holds the TV, look at `src/clock/data.ts` and `Screen.tsx`.

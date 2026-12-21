@@ -2,22 +2,17 @@ import type { ComponentType, ReactNode } from "react";
 import { activeGameId } from "../session";
 import type { SubmissionStatus } from "../submission";
 import type { Display, GameId, Session, Step } from "../types";
-import { acetate } from "./acetate";
-import { beforeAfter } from "./beforeAfter";
-import { box } from "./box";
-import { flipchart } from "./flipchart";
-import { noisemaster } from "./noisemaster";
 import { headshotsGame } from "./headshots";
 import { photos } from "./photos";
 import { prize } from "./prize";
 import { secretTasks } from "./secretTasks";
-import { snake } from "./snake";
-import { duck } from "./duck";
-import { fruit } from "./fruit";
 
 /**
  * What a game plugs into the shared screens. The session, its players, the lobby, the jukebox and
  * the download-all button are shared; everything a player submits belongs to one game.
+ *
+ * The examples in these comments that aren't in this repo (Flipchart, the snake, the duck, the fruit selfie, Noisemaster,
+ * [BLANK] in a Box) are tm-party-games' tasks, which this app was ported from: read them there as models.
  */
 export interface Game {
   id: GameId;
@@ -88,7 +83,7 @@ export interface Game {
 }
 
 /** In the order the game picker shows them. */
-export const GAMES: Record<GameId, Game> = { photos, beforeAfter, box, noisemaster, secretTasks, headshots: headshotsGame, prize, flipchart, acetate, snake, duck, fruit };
+export const GAMES: Record<GameId, Game> = { photos, secretTasks, headshots: headshotsGame, prize };
 
 /** The games on the game picker (the rest only start from the scoreboard's task list). */
 export const PICKER_GAMES = Object.values(GAMES).filter((g) => !g.scoreboardOnly);

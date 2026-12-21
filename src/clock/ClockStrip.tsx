@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
-import { useServerOffset } from "../games/noisemaster/data";
+import { useServerOffset } from "../serverTime";
 import type { Session } from "../types";
-import { clockText, ownerClockName, startClock, stopClock, useClock, watchLabel } from "./data";
+import { clockText, startClock, stopClock, useClock, watchLabel } from "./data";
 
 /** How a page opens ⏱ (the host's phone provides it): the strip below opens it from anywhere. */
 export const OpenClock = createContext<() => void>(() => {});
@@ -16,19 +16,18 @@ export function ClockStrip({ code, session }: { code: string; session: Session }
   const offset = useServerOffset();
   const open = useContext(OpenClock);
   const state = session.clock;
-  if (!view.owner && !state?.begun && !view.shown) return null;
+  if (!state?.begun && !view.shown) return null;
   const face = view.up ? watchLabel(view.ms) : clockText(view.ms);
-  const label = view.owner ? `${face} left`
-    : view.phase === "done" ? "time's up"
+  const label = view.phase === "done" ? "time's up"
     : view.phase === "idle" ? `ready · ${face}`
     : view.phase === "held" ? `held · ${view.up ? face : `${face} left`}`
     : view.up ? face : `${face} left`;
-  const hold = view.phase === "running" && !view.owner;
-  const carryOn = view.phase === "held" && !state?.stopped && !view.owner;
+  const hold = view.phase === "running";
+  const carryOn = view.phase === "held" && !state?.stopped;
   return (
     <div className="clock-strip">
       <button className="sb-song" onClick={open}>
-        <span className="title">⏱ {view.owner ? ownerClockName(view.owner) : "The clock"} →</span>
+        <span className="title">⏱ The clock →</span>
         <span className="dur">{label}</span>
       </button>
       {hold && <button className="clock-hold" aria-label="Stop the clock" onClick={() => void stopClock(code, view, offset)}>⏸</button>}

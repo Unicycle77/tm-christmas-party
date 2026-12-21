@@ -3,8 +3,7 @@ import { get, onDisconnect, onValue, push, ref, remove, serverTimestamp, set, up
 import { useEffect, useState } from "react";
 import { auth, db } from "./firebase";
 import { store } from "./store";
-import { DRAW_GAMES, GUEST_PARTS } from "./games/drawGames";
-import { type BeforeAfterMedia, type Display, type GameData, type GameId, type Jukebox, type Player, type ScoreboardContestant, type Session, type ShownConversion } from "./types";
+import { type Display, type GameData, type GameId, type Jukebox, type Player, type ScoreboardContestant, type Session, type ShownConversion } from "./types";
 
 let signIn: Promise<User> | undefined;
 
@@ -245,14 +244,6 @@ export async function allowMove(code: string, session: Session, to: string) {
     carry(`games/photos/sets/${task}/unlocked`, set.unlocked?.[from]);
     carry(`games/photos/sets/${task}/shown`, set.shown?.[from]);
   }
-  for (const g of DRAW_GAMES) for (const part of GUEST_PARTS) carry(`games/${g}/${part}`, session.games?.[g]?.[part]?.[from]);
-  carry("games/box/played", session.games?.box?.played?.[from]);
-  carry("games/noisemaster/played", session.games?.noisemaster?.played?.[from]);
-  const round = session.games?.box?.round;
-  if (round?.players.a === from) u["games/box/round/players/a"] = to;
-  if (round?.players.b === from) u["games/box/round/players/b"] = to;
-  if (round?.peeker === from) u["games/box/round/peeker"] = to;
-  if (session.games?.noisemaster?.round?.player === from) u["games/noisemaster/round/player"] = to;
   // A secret task is dealt to the player, so it moves with them (outside the session, so a separate write).
   const task = await get(ref(db(), `secretTasks/${code}/assigned/${from}`));
   if (task.exists()) await update(ref(db(), `secretTasks/${code}/assigned`), { [to]: task.val(), [from]: null });
@@ -402,8 +393,8 @@ export function extractCode(text: string): string | null {
   return /^[A-Z0-9]{4}$/.test(t) ? t : null;
 }
 
-/** The games players submit things to (the others, like [BLANK] in a Box, are run by the host). */
-const SUBMISSION_GAMES: GameId[] = ["photos", "beforeAfter"];
+/** The games players submit things to (the others, like Secret Tasks, keep their own data). */
+const SUBMISSION_GAMES: GameId[] = ["photos"];
 
 /** Clears what a player has submitted in every game (and any unlocks). */
 const clearSubmissions = (code: string, uid: string) =>
@@ -422,9 +413,6 @@ export const removePlayer = async (code: string, uid: string) => {
     ...listed.map(([id]) => remove(ref(db(), `sessions/${code}/scoreboard/contestants/${id}/uid`))),
     remove(ref(db(), `sessions/${code}/players/${uid}`)),
     clearSubmissions(code, uid),
-    ...DRAW_GAMES.flatMap((g) => GUEST_PARTS.map((part) => remove(ref(db(), `sessions/${code}/games/${g}/${part}/${uid}`)))),
-    remove(ref(db(), `sessions/${code}/games/box/played/${uid}`)),
-    remove(ref(db(), `sessions/${code}/games/noisemaster/played/${uid}`)),
     // Their secret task goes back in the pool, for whoever arrives next.
     remove(ref(db(), `secretTasks/${code}/assigned/${uid}`)),
     remove(ref(db(), `secretTasks/${code}/seen/${uid}`)),
@@ -449,19 +437,6 @@ export const activeGameId = (session: Session): GameId | undefined => session.ga
  */
 export const setGame = (code: string, game: GameId | null) =>
   update(ref(db(), `sessions/${code}`), { game, display: { step: "list" }, conversion: null, "clock/shown": null, ...(game ? { begun: true } : {}) });
-
-/**
- * Main screen: moves a session from before there were games into the games layout, so it can be resumed.
- * Only the session's host can do this (it rewrites the whole session).
- */
-export async function migrateLegacySession(code: string, session: Session): Promise<void> {
-  if (!session.media && !session.unlocked) return;
-  // They were playing Before & After, so carry on with it rather than landing on the game selection screen.
-  const patch: Record<string, BeforeAfterMedia | boolean | string | null> = { media: null, unlocked: null, game: "beforeAfter" };
-  for (const [uid, m] of Object.entries(session.media ?? {})) patch[`games/beforeAfter/media/${uid}`] = m;
-  for (const [uid, u] of Object.entries(session.unlocked ?? {})) patch[`games/beforeAfter/unlocked/${uid}`] = u;
-  await update(ref(db(), `sessions/${code}`), patch);
-}
 
 /** A player leaving on their own: same as being removed. */
 export const leaveSession = removePlayer;

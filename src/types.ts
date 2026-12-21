@@ -1,5 +1,5 @@
 /** Every game a session can play. The players are shared; each game keeps its own submissions. */
-export const GAME_IDS = ["photos", "beforeAfter", "box", "noisemaster", "secretTasks", "headshots", "prize", "flipchart", "acetate", "snake", "duck", "fruit"] as const;
+export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 /** What can be on the task list as an app game: a game, or the light (which runs all evening, so it's never started). */
 export type TaskGame = GameId | "light";
@@ -7,11 +7,11 @@ export type TaskGame = GameId | "light";
 /**
  * What the main screen is showing. Only host / first-player may write this.
  * "list" = the lobby. "curtain" = the curtain between contestants (with the portrait, if any). The other steps belong to the active game; a step without a uid shows everyone
- * ("review" = everyone's before & after on one screen; "grid" = everyone's photo; "boxes" = [BLANK] in a Box; "soundboard" = Noisemaster; "envelopes" = Secret Tasks; "portrait" = one guest's Flipchart portrait, "portraits" = everyone's; "acetate" = one guest's acetate on the projector, "acetates" = everyone's; "snakes" = every toilet roll unrolling at once; "ducks" = every duck in a line, smallest first; "selfie" = one guest's fruit selfie, "selfies" = everyone's).
+ * ("grid" = everyone's photo; "envelopes" = Secret Tasks).
  * "scoreboard" belongs to no game: the party's scoreboard, which can go up whatever game is on. Nor does "tasktext":
  * a task's text on the paper task card (`task` says which).
  */
-export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "rules" | "before" | "after" | "both" | "video" | "review" | "photo" | "grid" | "boxes" | "soundboard" | "envelopes" | "portrait" | "portraits" | "acetate" | "acetates" | "snakes" | "ducks" | "selfie" | "selfies";
+export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "rules" | "photo" | "grid" | "envelopes";
 
 export interface Display {
   uid?: string;
@@ -24,20 +24,6 @@ export interface Display {
   /** The task text step: which part of a multi-part task is up (0 is the first, and what's up when absent). */
   part?: number;
   step: Step;
-  /** Video step only: the host remote's play/pause. Treated as playing when absent. */
-  playing?: boolean;
-  /** Video step only: set to a new timestamp to restart from the beginning. */
-  restartAt?: number;
-  /** Portrait and acetate steps only: the host skipped the pages landing one by one (or the hand putting the acetate down), so the whole drawing is up. */
-  settled?: boolean;
-  /** "snakes" and "ducks": when the reveal started (database time): the rolls start unrolling, or the ducks are hung and washed gold, then slide into order. */
-  revealAt?: number;
-  /** "snakes": the lengths are up; "ducks": the sizes are up. */
-  numbers?: boolean;
-  /** "snakes": whose thin spots are circled in red marker. */
-  circle?: string;
-  /** "ducks": how many of the knock-outs have happened (see knockOuts). */
-  out?: number;
 }
 
 export interface Player {
@@ -48,9 +34,6 @@ export interface Player {
   /** The host said this guest isn't playing: no "add them?" card, and they stay listed behind Plan the party. */
   notPlaying?: boolean;
 }
-
-/** Download URLs of a player's Before & After submission. RTDB drops empty objects, so all optional. */
-export type BeforeAfterMedia = Partial<Record<"before" | "after" | "video", string>>;
 
 /** Download URL of a player's one Photos submission. */
 export interface PhotosMedia { photo?: string }
@@ -66,8 +49,8 @@ export interface PhotosData extends GameData<PhotosMedia> {
 }
 
 /**
- * A drawing task (Flipchart, Acetate): every guest draws on their phone against a clock the host starts. Flipchart is a
- * portrait on 16 pages of a flipchart, one page at a time; Acetate is one overhead projector sheet ("p1"), drawn upside down.
+ * A drawing task: every guest draws on their phone against a clock the host starts, on one or more pages (in tm-party-games,
+ * Flipchart was a portrait on 16 pages; Median duck was one A4 page, "p1"). None is on the picker yet; see docs/backlog.md.
  * The strokes are the drawing: the big screen and the party download draw it from them.
  */
 export interface DrawingData {
@@ -76,7 +59,7 @@ export interface DrawingData {
   endsAt?: number;
   /** The time is up, or the host ended it: every portrait is final, sent or not. */
   closed?: true;
-  /** Each guest's pages, by uid: "p1" to "p16" (page order, as on the front page; Acetate has only "p1") to the page's strokes (see src/drawing/strokes.ts). */
+  /** Each guest's pages, by uid: "p1", "p2"… (page order) to the page's strokes (see src/drawing/strokes.ts). */
   pages?: Record<string, Record<string, string>>;
   /** Guests whose drawing is in (sent, or in at time). */
   submitted?: Record<string, true>;
@@ -84,75 +67,6 @@ export interface DrawingData {
   unlocked?: Record<string, boolean>;
   /** Contestants the host has put on the big screen, for the running order's "Next". */
   shown?: Record<string, boolean>;
-  /** Fruit selfie: part 1 (the orange question) is on the phones and the big screen. */
-  asked?: true;
-  /** Fruit selfie: part 2 is up, and with it everyone's time. */
-  told?: true;
-  /** Fruit selfie: each guest's answer to "how long does it take you to eat an orange?", in ms, by uid. */
-  answers?: Record<string, number>;
-  /** Fruit selfie: when the host paused the clock (database time); absent while it runs. */
-  heldAt?: number;
-}
-
-/** The two boxes of [BLANK] in a Box: "L" starts with the left player, "R" with the right one. */
-export type BoxKey = "L" | "R";
-
-/** A round of [BLANK] in a Box. Which box holds the object is secret (see `BoxSecret`) until a box is opened. */
-export interface BoxRound {
-  /** Built-in object id (see games/box/objects.ts), e.g. "carrot". */
-  object: string;
-  /** Left and right player: box L starts with `a`, box R with `b`. */
-  players: { a: string; b: string };
-  /** The one player allowed to look inside their box. */
-  peeker: string;
-  /** The other player's one choice. */
-  decision?: "swap" | "keep";
-  /** Opened boxes and what was in them. */
-  revealed?: Partial<Record<BoxKey, "object" | "empty">>;
-  /** When the round was set up (tells rounds apart, e.g. to restart the stage's animations). */
-  startedAt: number;
-}
-
-/** Kept outside the session (at boxSecrets/{code}) so only the host, the main screen and the peeker can read it. */
-export interface BoxSecret { inBox: BoxKey }
-
-/** One press of a Noisemaster button, by the player's phone: which button (0–15, row by row) and when (server time). */
-export interface NoisemasterPress { i: number; at: number }
-
-/**
- * A round of Noisemaster: one player presses 16 blank buttons to make the stage say the phrase, in order.
- * Which sound is on which button is secret (see `NoisemasterSecret`): the player only sends presses, and
- * the main screen plays each one, checks it and writes the results below.
- */
-export interface NoisemasterRound {
-  player: string;
-  /** The words (sound names) to say, 1 to 8. A word can come more than once. */
-  phrase: string[];
-  /** When the round was set up (tells rounds and restarts apart). */
-  startedAt: number;
-  /** The player's presses, in order (push keys). */
-  presses?: Record<string, NoisemasterPress>;
-  /** Main screen: how many words of the phrase are said so far. A wrong press starts again from nothing. */
-  progress?: number;
-  /** Main screen: wrong presses. */
-  mistakes?: number;
-  /** Main screen: when the first press came (the clock starts) and when the last word was said (it stops). */
-  firstAt?: number;
-  doneAt?: number;
-  /**
-   * Main screen: the latest press, so every screen can light that button up. `say` is the word when the main screen
-   * spoke it (no sound file for it), so extra screens can speak it too, in the phrase's voice or the decoys'.
-   */
-  last?: { key: string; i: number; ok: boolean; say?: { word: string; inPhrase: boolean } };
-}
-
-/** A Noisemaster go kept for the scoreboard: the time in ms and the restarts, or a DQ. */
-export interface KeptGo { ms?: number; restarts?: number; dq?: true }
-
-/** Kept outside the session (at noisemasterSecrets/{code}) so only the host and the main screen can read it. */
-export interface NoisemasterSecret {
-  /** The sound on each of the 16 buttons, row by row. */
-  board: string[];
 }
 
 /** Where one sealed envelope lies on the pile players pick from: % across and down, and a tilt in degrees. */
@@ -379,7 +293,7 @@ export interface ScoreboardTask {
   scores?: Record<string, number>;
   /** A live task scored from a count or measurement: the highest or the lowest wins. Absent: scored by hand. */
   scoring?: "highest" | "lowest";
-  /** The count or measurement per contestant (Noisemaster's times in ms). */
+  /** The count or measurement per contestant (a time in ms, a length…). */
   results?: Record<string, number>;
   /** Points the host tapped: every point on a by-hand task, an override on a measured one. */
   given?: Record<string, number>;
@@ -393,15 +307,8 @@ export interface ScoreboardTask {
   overDq?: Record<string, true>;
   /** The host turned off DQs moving everyone else up, for this task. */
   dqStays?: true;
-  /** Second longest snake: the whole sheets each snake touches, which settles a tie in length. */
-  sheets?: Record<string, number>;
-  /** Noisemaster: the restarts in each contestant's go, for the host's colour commentary. */
-  restarts?: Record<string, number>;
   /** What the task is measured in, like "dice": the 📏 converter offers it for this task. */
   unit?: TaskUnit;
-  /** Flipchart and Acetate: what the guests draw ("a portrait of the Taskmaster", "a happy horse"). Flipchart: how many minutes they have. */
-  draw?: string;
-  minutes?: number;
 }
 
 /** A unit a task measures in, like "dice" at 16 mm. `kind` is what it measures, and so which useless units it's compared with. */
@@ -416,8 +323,7 @@ export interface TaskUnit {
 }
 
 /**
- * The ⏱ clock, the party's one utility clock (a countdown, or a stopwatch counting up). Flipchart's own clock lives with
- * its game, and is the one clock in the party while it runs (see `clockOf` in clock/data.ts). Times are in ms, and the
+ * The ⏱ clock, the party's one utility clock (a countdown, or a stopwatch counting up). Times are in ms, and the
  * moments (`at`) in database time, so every screen counts the same.
  */
 export interface ClockState {
@@ -495,7 +401,7 @@ export interface Session {
    * remote as its host too; the big screen takes over when it opens the party on the night.
    */
   hostUid: string;
-  /** What the host called the party (e.g. "Halloween party"), when it was created on the host remote. */
+  /** What the host called the party (e.g. "Christmas party"), when it was created on the host remote. */
   name?: string;
   /** The host's phone (claimed via /host). Only it (and the main screen) can drive the display. */
   controllerUid?: string;
@@ -508,7 +414,6 @@ export interface Session {
   /** The game players see and the main screen shows. Absent = the game selection screen (where every session starts). */
   game?: GameId;
   games?: {
-    beforeAfter?: GameData<BeforeAfterMedia>;
     photos?: PhotosData;
     /** The Headshot task: contestants whose headshot has been on the big screen, for "Next". */
     headshots?: { shown?: Record<string, boolean> };
@@ -517,27 +422,12 @@ export interface Session {
      * scoreboard): each prize's photos in the guest's order, the first standing for it in the haul.
      */
     prize?: { photos?: Record<string, string[]>; presented?: Record<string, boolean> };
-    flipchart?: DrawingData;
-    acetate?: DrawingData;
-    /** Second longest snake: each guest's roll is "p1" (strokes along the roll) and "out" (how far it's unrolled, in roll units, as text). */
-    snake?: DrawingData;
-    /** Median duck: one A4 page each, "p1". */
-    duck?: DrawingData;
-    /** Fruit selfie: one A4 page each, "p1", and each guest's orange time. */
-    fruit?: DrawingData;
-    box?: { round?: BoxRound; played?: Record<string, boolean> };
-    /** `sounds`: the sound names the main screen found in its music folder's Noisemaster subfolder. */
     /**
      * Secret Tasks keeps the tasks outside the session (see `SecretTasks`); here are only the envelopes
      * still to pick (`pile`, by task id, with nothing about what's inside), the players' picks (envelope
      * id → uid; the main screen turns each into a dealt task) and the reveal.
      */
     secretTasks?: { pile?: Record<string, PileSpot>; picks?: Record<string, string>; reveal?: SecretReveal };
-    /**
-     * `kept`: finished goes while Noisemaster isn't on the task list, by scoreboard contestant (a DQ has no
-     * time), brought across when it's added.
-     */
-    noisemaster?: { sounds?: string[]; round?: NoisemasterRound; played?: Record<string, boolean>; kept?: Record<string, KeptGo> };
   };
   display?: Display;
   /** Set once the host has started a first game: from then on, "no game" means between games, not the welcome. */
@@ -571,7 +461,4 @@ export interface Session {
   /** Phones asking for the host remote, by the asking phone's uid (see HandoverRequest). */
   handovers?: Record<string, HandoverRequest>;
   light?: LightState;
-  /** Where Before & After kept its data before there were games. Moved into `games` when a main screen opens the session. */
-  media?: Record<string, BeforeAfterMedia>;
-  unlocked?: Record<string, boolean>;
 }

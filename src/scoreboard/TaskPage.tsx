@@ -1,8 +1,6 @@
 import { Fragment, useContext, useState } from "react";
 import { GameControls, OnScreen, placeOf } from "../HostRemote";
-import { GAMES, PICKER_GAMES, activeGame } from "../games";
-import { DRAW_GAMES, type DrawGame } from "../games/drawGames";
-import { ROUNDS } from "../games/rounds";
+import { PICKER_GAMES, activeGame } from "../games";
 import { switchPhotosTask } from "../games/photos/data";
 import { showHaul, standing } from "../games/prize/data";
 import { PrizesBefore } from "../games/prize/HostControls";
@@ -11,7 +9,7 @@ import { SongStrip } from "../SongStrip";
 import { OpenClock } from "../clock/ClockStrip";
 import { contestantsOf, pickNext, startFromTask, takeTurns, useClock } from "../clock/data";
 import { limitsOf, timeLabel } from "../clock/timesIn";
-import { useServerOffset } from "../games/noisemaster/data";
+import { useServerOffset } from "../serverTime";
 import { ReplayStrip } from "./ReplayStrip";
 import type { GameId, Session } from "../types";
 import { lockedAt, lowerCurtain, setTiebreakerWinner, showOnPhones, showTaskText, startSting, startTask, takeDownPhones } from "./data";
@@ -22,8 +20,7 @@ import { partsOf, TaskTextCard, tiebreakerWords, typeOf } from "./TaskText";
 
 /**
  * Starts a task from Run of show or its page: the scores come down if they're up, the task before it is caught
- * up on the scoreboard (see startTask), and an app game goes on, bringing its photos if it's a photo task, or settling
- * a drawing task's round from before (see settleOldRound). A live task ends any game still on, so the big screen goes back
+ * up on the scoreboard (see startTask), and an app game goes on, bringing its photos if it's a photo task. A live task ends any game still on, so the big screen goes back
  * to the curtain.
  */
 export async function beginTask(code: string, session: Session, id: string) {
@@ -33,7 +30,6 @@ export async function beginTask(code: string, session: Session, id: string) {
   if (task.game && task.game !== "light") {
     await startTask(code, session.scoreboard, false, id);
     if (task.game === "photos") await switchPhotosTask(code, session, id);
-    if (isDrawGame(task.game)) await ROUNDS[task.game].settleOldRound(code, session, !wipeDrawings(session, task.game));
     await setGame(code, task.game as GameId);
   } else {
     if (session.game) await setGame(code, null);
@@ -44,16 +40,6 @@ export async function beginTask(code: string, session: Session, id: string) {
   if ((task.transition || task.transitionImage || task.transitionVideo) && session.jukebox?.open) {
     await startSting(code, id, session.jukebox.state?.playing === true);
   }
-}
-
-const isDrawGame = (g: string): g is DrawGame => (DRAW_GAMES as readonly string[]).includes(g);
-
-/** A drawing task's Start, over a round from before with drawings in it: asks before they're wiped (Cancel keeps them for the reveal). */
-function wipeDrawings(session: Session, game: DrawGame) {
-  const round = ROUNDS[game];
-  const names = round.drewIn(session).map((uid) => session.players?.[uid]?.name).filter((n): n is string => !!n);
-  if (!round.roundOver(session) || !names.length) return false;
-  return confirm(`Start ${GAMES[game].name} fresh? ${list(names)} drew in the last round. ${names.length === 1 ? "Their drawing" : "Their drawings"} will be wiped.`);
 }
 
 /** "Show the task": gold, since putting the words up is usually what comes next. Pressed in while they're up; tapping again lowers the curtain. */
@@ -123,7 +109,7 @@ function StartClock({ code, session, id, part = 1 }: { code: string; session: Se
   // No time in the words or ✎: a quiet way into ⏱, set up for this task. Once, under the last card.
   if (!limit) return part === Math.max(1, partsOf(task).length) && !limitsOf(task).length
     ? <button className="link" onClick={open}>⏱ Time this task</button> : null;
-  if (view.owner || (session.clock?.task === id && view.phase === "running")) return null;
+  if ((session.clock?.task === id && view.phase === "running")) return null;
   const turns = session.clock?.turns;
   if (turns?.task === id && turns.part === part) {
     const took = turns.took ?? {};
@@ -198,9 +184,7 @@ export function TaskPage({ code, session, id, onBack, onLight }: {
   const rows = !task.game && parts.length > 0;
   // Secret Tasks is the reveal: its words are on paper or the guests' phones already, so only Part 2 (the reveal's) can go up, never gold.
   const secret = task.game === "secretTasks";
-  // The fruit selfie puts its two parts up itself, part 1 before anyone knows why (see its Round): no "Show the task".
-  const ownParts = task.game === "fruit";
-  const textFirst = !secret && !ownParts && !!task.text && !rows && !textSeen && !textOn;
+  const textFirst = !secret && !!task.text && !rows && !textSeen && !textOn;
   const startable = task.game && task.game !== "light" && !playing;
   const partyLocked = lockedAt(board) !== undefined;
   const lock: TaskLock = {
@@ -219,16 +203,14 @@ export function TaskPage({ code, session, id, onBack, onLight }: {
         <h1>{titleOf(task)}</h1>
         <p className="muted">Task {place} of {of} · {task.game ? "app task" : "live task"}</p>
       </div>
-      {/* A drawing task's own page has its clock already (the strip would say the same twice). */}
-      <OnScreen code={code} session={session} noClock={!!task.game && isDrawGame(task.game)} />
+      <OnScreen code={code} session={session} />
       <LowerIfUp code={code} session={session} />
       {secret ? parts.length > 1 && <ShowTask code={code} session={session} task={id} part={1} gold={false} onShown={() => setTextSeen(true)} />
-        : task.text && !rows && !ownParts && <ShowTask code={code} session={session} task={id} gold={textFirst} onShown={() => setTextSeen(true)} />}
+        : task.text && !rows && <ShowTask code={code} session={session} task={id} gold={textFirst} onShown={() => setTextSeen(true)} />}
       <ReplayStrip code={code} session={session} id={id} task={task} />
       {task.song && <SongStrip code={code} session={session} song={task.song} />}
       {task.description && <p className="muted small sb-note">{task.description}</p>}
-      {task.text && !rows && !secret && !ownParts && <TaskTextCard type={typeOf(task)} text={task.text} />}
-      {ownParts && parts.map((p, i) => <TaskTextCard key={i} type={p.type} text={p.text} />)}
+      {task.text && !rows && !secret && <TaskTextCard type={typeOf(task)} text={task.text} />}
       {rows && <PartCards code={code} session={session} task={id} parts={parts} phones />}
       {!rows && <StartClock code={code} session={session} id={id} />}
       {startable && (

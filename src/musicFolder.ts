@@ -20,13 +20,11 @@ const MAX_TRACKS = 1000;
 const MAX_DEPTH = 4;
 const IMAGE_EXT = /\.(jpe?g|png|webp|gif|heic|heif)$/i;
 const VIDEO_EXT = /\.(mp4|m4v|webm|mov)$/i;
-/** A subfolder of the music folder holding Noisemaster's sounds: not songs, so the jukebox skips it. */
-export const SOUNDS_FOLDER = "noisemaster";
 /** The three subfolders of a task's transition (what plays when the host starts it): not songs either. Matched in any capitalisation. */
 export const TRANSITION_MUSIC = "transition music";
 export const TRANSITION_PICTURES = "transition pictures";
 export const TRANSITION_VIDEOS = "transition videos";
-const NOT_SONGS = [SOUNDS_FOLDER, TRANSITION_MUSIC, TRANSITION_PICTURES, TRANSITION_VIDEOS];
+const NOT_SONGS = [TRANSITION_MUSIC, TRANSITION_PICTURES, TRANSITION_VIDEOS];
 export const PICTURE_FILES = IMAGE_EXT;
 export const VIDEO_FILES = VIDEO_EXT;
 
@@ -44,7 +42,7 @@ export async function pickFolder(): Promise<DirHandle | undefined> {
   }
 }
 
-/** Recursively lists audio files (title = file name without extension), sorted by title. Skips the sounds and transition folders. */
+/** Recursively lists audio files (title = file name without extension), sorted by title. Skips the transition folders. */
 export async function scanFolder(dir: DirHandle, ext: RegExp = AUDIO_EXT, skip: string[] = NOT_SONGS): Promise<Track[]> {
   const tracks: Track[] = [];
   async function walk(d: DirHandle, depth: number) {
@@ -69,8 +67,6 @@ export async function subfolder(dir: DirHandle, name: string): Promise<DirHandle
   return undefined;
 }
 
-/** The music folder's sounds subfolder, if it has one. */
-export const soundsFolder = (dir: DirHandle) => subfolder(dir, SOUNDS_FOLDER);
 
 
 /** Song length in whole seconds (0 if it can't be read). Reads metadata only. */

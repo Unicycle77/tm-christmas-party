@@ -127,8 +127,8 @@ function TaskList({ code, session, board, tasks, onEdit, locked, onBack }: {
               {/* each game once (Photos as often as needed): a game already on the list is greyed out */}
               {[...Object.values(GAMES).map((g) => ({ id: g.id as TaskGame, name: g.name, repeatable: g.repeatable })), { id: "light" as const, name: LIGHT, repeatable: false }].map((g) => {
                 const listed = !g.repeatable && Object.values(board?.tasks ?? {}).some((t) => t.game === g.id);
-                // The light and Noisemaster bring across what was kept while they weren't on the list.
-                const add = () => g.id === "light" || g.id === "noisemaster" ? addKeptGame(code, session, g.id) : addTask(code, board, { game: g.id });
+                // The light brings across what was kept while it wasn't on the list.
+                const add = () => g.id === "light" ? addKeptGame(code, session, g.id) : addTask(code, board, { game: g.id });
                 return <button key={g.id} disabled={listed} title={listed ? "Already on the run of show" : undefined}
                   onClick={() => { void add(); setAdding(undefined); }}>{g.name}{listed && <span className="played">on the list</span>}</button>;
               })}

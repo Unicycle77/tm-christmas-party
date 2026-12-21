@@ -30,11 +30,10 @@ export function screenState(session: Session) {
   // A task's text (or the rules) taken away while it was up leaves the curtain.
   const display = shown.step === "tasktext" && !textUp(session.scoreboard, shown.task, shown.part)
     || shown.step === "rules" && !rulesOf(session) ? { step: "curtain" as const } : shown;
-  const videoPlaying = display.step === "video" && display.playing !== false;
   // A step without a player shows everyone; one with a player needs them to still be here and to have sent something.
   const onStage = display.step === "scoreboard" || display.step === "haul" || display.step === "tasktext" || display.step === "rules" || !!game && display.step !== "list" && display.step !== "curtain"
     && (!display.uid || (!!session.players?.[display.uid] && game.status?.(session, display.uid) !== "waiting"));
-  return { game, display, videoPlaying, onStage };
+  return { game, display, onStage };
 }
 
 /**

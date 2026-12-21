@@ -3,8 +3,6 @@ import { limitIn, timeLabel } from "../clock/timesIn";
 import { endSting } from "../session";
 import { draftOf, unitOf, UnitField } from "../conversions/UnitField";
 import { asList, asNums, fmt } from "../JukeboxRemote";
-import { DEFAULT_DRAW, MINUTES, drawOf, editFlipchart, flipchartWords, minutesOf } from "../games/flipchart/data";
-import { DEFAULT_DRAW as ACETATE_DRAW, acetateWords, drawOf as acetateDrawOf, editAcetate } from "../games/acetate/data";
 import { SongField } from "../SongStrip";
 import type { ScoreboardTask, Session } from "../types";
 import { editTask, editTiebreaker, lockedAt, setCheckinTask, editTransition, enterPoints, removeTask, setScoring, type TaskEntry } from "./data";
@@ -124,8 +122,6 @@ export function TaskEditPage({ code, session, id, onBack }: { code: string; sess
   const [unit, setUnit] = useState(() => draftOf(task?.unit));
   const [scoring, setScoringDraft] = useState(task?.scoring);
   const [dqOver, setDqOver] = useState(task?.dqOver === undefined ? "" : String(task.dqOver));
-  const [draw, setDraw] = useState(task?.draw ?? "");
-  const [minutes, setMinutes] = useState(minutesOf(task));
   const [transition, setTransition] = useState<TransitionDraft>({ music: task?.transition ?? "", picture: task?.transitionImage ?? "", video: task?.transitionVideo ?? "" });
   const [checkin, setCheckin] = useState(!!task?.checkin);
   const [open, setOpen] = useState<"text" | "song" | "transition" | "unit">();
@@ -145,12 +141,7 @@ export function TaskEditPage({ code, session, id, onBack }: { code: string; sess
   const saved = unitOf(unit);
   const locked = lockedAt(board) !== undefined;
   const loud = unit.kind === "loudness";
-  const flip = task.game === "flipchart";
-  const acetate = task.game === "acetate";
-  // The words follow what they draw, until the host has written their own.
-  const followed = flip && text.trim() === flipchartWords(drawOf(task)) ? flipchartWords(draw)
-    : acetate && text.trim() === acetateWords(acetateDrawOf(task)) ? acetateWords(draw) : text;
-  const words = { type, text: followed, limit, parts: parts.map(({ type, text, limit }) => ({ type, text, limit })) };
+  const words = { type, text, limit, parts: parts.map(({ type, text, limit }) => ({ type, text, limit })) };
   const save = () => {
     if (tiebreaker) { void editTiebreaker(code, name, description, song, words); onBack(); return; }
     const rescored = !task.game && scoring !== task.scoring;
@@ -161,8 +152,6 @@ export function TaskEditPage({ code, session, id, onBack }: { code: string; sess
     const over = saved?.kind === "loudness" && dqOver.trim() !== "" && Number.isFinite(line) ? line : undefined;
     // A locked party: the words and the song can change, but scoring it another way asks first.
     if (locked && (rescored || over !== task.dqOver) && !confirm(`The party is completed. Saving changes how "${titleOf(task)}" is scored, so its points can change. Save anyway?`)) return;
-    if (flip) void editFlipchart(code, id, draw, minutes);
-    if (acetate) void editAcetate(code, id, draw);
     void editTransition(code, id, transition);
     if (checkin !== !!task.checkin) void setCheckinTask(code, board, id, checkin && !!text.trim());
     void editTask(code, id, name, description, song, words, saved, over ?? null).then(() => {
@@ -196,7 +185,7 @@ export function TaskEditPage({ code, session, id, onBack }: { code: string; sess
   const headings = [...(text.trim() ? [heading] : []), ...typed.map((p) => p.type.trim().toUpperCase())].filter(Boolean);
   // What ⏱ will offer, a part each: the limit set on it, else the one its words give.
   const times = [{ text, limit }, ...typed].filter((p) => p.text.trim()).flatMap((p) => { const ms = p.limit ?? limitIn(p.text)?.ms; return ms ? [timeLabel(ms)] : []; });
-  const timed = !flip && times.length > 0 && <span className="nowrap"> · ⏱ {times.join(", ")}</span>;
+  const timed = times.length > 0 && <span className="nowrap"> · ⏱ {times.join(", ")}</span>;
   const atCheckin = checkin && <span className="nowrap"> · at check-in</span>;
   const clear = (f: () => void) => () => { f(); setOpen(undefined); };
 
@@ -217,24 +206,6 @@ export function TaskEditPage({ code, session, id, onBack }: { code: string; sess
         <textarea rows={2} value={description} maxLength={600} placeholder={tiebreaker ? "How it's played, and how it's won: one winner." : undefined}
           onChange={(e) => setDescription(e.target.value)} />
       </label>
-      {flip && (
-        <>
-          <label>What they draw
-            <input value={draw} maxLength={120} placeholder={DEFAULT_DRAW} onChange={(e) => setDraw(e.target.value)} />
-          </label>
-          <div className="sb-scoring">
-            <span>Time limit</span>
-            <div className="choices">
-              {MINUTES.map((m) => <button type="button" key={m} className={minutes === m ? "active" : ""} aria-pressed={minutes === m} onClick={() => setMinutes(m)}>{m} min</button>)}
-            </div>
-          </div>
-        </>
-      )}
-      {acetate && (
-        <label>What they draw
-          <input value={draw} maxLength={120} placeholder={ACETATE_DRAW} onChange={(e) => setDraw(e.target.value)} />
-        </label>
-      )}
       {!task.game && !tiebreaker && <ScoringField scoring={scoring} onChange={setScoringDraft} />}
 
       <div className="extras">
@@ -247,8 +218,7 @@ export function TaskEditPage({ code, session, id, onBack }: { code: string; sess
             {parts.length > 0 && <p className="part-label">Part 1</p>}
             <TaskTypeField type={type} fallback={(tiebreaker ? TIEBREAKER_TYPE : typeOf({ game: task.game })) || undefined} onChange={setType} />
             <TaskTextField text={text} onChange={setText} />
-            {/* Flipchart's clock is its own (its time limit above). */}
-            {!flip && <TimeLimitField limit={limit} text={text} part={parts.length > 0 ? 1 : undefined} onChange={setLimit} />}
+            <TimeLimitField limit={limit} text={text} part={parts.length > 0 ? 1 : undefined} onChange={setLimit} />
           </div>
           {parts.map((p, i) => (
             <div className="sb-part" key={p.k}>

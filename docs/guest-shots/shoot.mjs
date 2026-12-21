@@ -24,37 +24,22 @@ const SHOTS = {
   "guest-home-arrival": ["home-arrival"],
   "guest-task-photos": ["task-photos"],
   "guest-task-photos-sent": ["task-photos-sent"],
-  "guest-noisemaster-up": ["noisemaster-up"],
-  "guest-noisemaster-watch": ["noisemaster-watch"],
   // the big screen, 1600x900: same party as the check-in shots
   "main-welcome": ["tv-welcome"],
   "rules-main": ["tv-rules"],
-  "main-noisemaster": ["tv-noisemaster"],
-  "main-noisemaster-done": ["tv-noisemaster-done"],
   "main-secret-tasks": ["tv-secret"],
   "prize-main-photo": ["tv-prize"],
   "prize-host-up": ["host-prize"],
   "prize-host-before": ["host-prize-before"],
   "guest-secret-open": ["home-waiting", "", async (p) => { await p.getByRole("button", { name: /Secret envelope/ }).click(); await p.getByRole("button", { name: /Open your secret task/ }).click(); await p.waitForTimeout(1500); }],
   "secret-tasks-host-who-has-what": ["host-secret", "", async (p) => { await p.getByRole("button", { name: /Sam/ }).first().click(); }],
-  // the host phone, whole page
-  "noisemaster-host-round": ["host-noisemaster"],
-  // the task pages (docs/showcase): Photos, Headshot, Before & After, [BLANK] in a Box and the light
+  // the task pages (docs/showcase): Photos, Headshot and the light
   "photos-main-photo": ["tv-photos"],
   "photos-main-everyone": ["tv-photos-grid", "", async (p) => { await p.waitForTimeout(11000); await readyPics(p); }],
   "photos-host-up": ["host-photos"],
   "headshot-main-photo": ["tv-headshot"],
   "headshot-main-everyone": ["tv-headshot-grid", "", async (p) => { await p.waitForTimeout(11000); await readyPics(p); }],
   "headshot-host-up": ["host-headshot"],
-  "before-after-main-both": ["tv-beforeafter"],
-  "before-after-main-everyone": ["tv-beforeafter-review", "", async (p) => { await p.waitForTimeout(11000); await readyPics(p); }],
-  "before-after-guest": ["task-beforeafter"],
-  "before-after-host-up": ["host-beforeafter"],
-  "box-main-closed": ["tv-box"],
-  "box-main-open": ["tv-box-open"],
-  "box-guest-peek": ["task-box-peek"],
-  "box-guest-decide": ["task-box-decide"],
-  "box-host": ["host-box"],
   "light-main-lit": ["tv-light", "", async (p) => { await p.waitForTimeout(3000); }],
   "light-host-got-it": ["host-light"],
   "light-main-all": ["tv-light-all", "", async (p) => { await p.waitForTimeout(3000); }],
@@ -73,12 +58,6 @@ const SHOTS = {
   "light-host-left-over": ["host-light-left-over"],
   "light-host-trouble": ["host-light-trouble"],
   "light-host-trouble-fix": ["host-light-trouble-fix", "", async (p) => { await p.getByRole("button", { name: "Next: the Hue lamp" }).click(); }],
-  "noisemaster-host-setup": ["host-noisemaster-setup", "", async (p) => {
-    await p.getByRole("button", { name: "Sam", exact: true }).click();
-    await p.getByPlaceholder(/quick brown fox/).fill("I am the Noisemaster");
-    await p.getByPlaceholder(/cat dog banana/).fill("cheese banana wobble Greg sausage trumpet Alex moist duck hello spoon yes");
-    await p.evaluate(() => window.scrollTo(0, 0));
-  }],
   "run-of-show-host": ["host-run"],
   "run-of-show-host-arrivals": ["host-arrivals"],
   // the Up next card for a task that opens with a sting from the Transitions folder
@@ -153,74 +132,7 @@ const SHOTS = {
     await p.getByRole("switch", { name: /Also remove guests/ }).check();
     await p.evaluate(() => window.scrollTo(0, 0)); // the sticky header would otherwise land mid-page
   }],
-  // Flipchart: the guest's phone before the start, drawing, asking to send on the last page, sent; the big screen's clock, one portrait, everyone's; the host's phone
-  "flipchart-guest-front": ["task-flipchart-front"],
-  "flipchart-guest-drawing": ["task-flipchart-drawing"],
-  "flipchart-guest-send": ["task-flipchart-send", "", async (p) => { await p.getByRole("button", { name: /Send my portrait/ }).click(); }],
-  "flipchart-guest-sent": ["task-flipchart-sent"],
-  "flipchart-main-clock": ["tv-flipchart-clock"],
-  "flipchart-main-portrait": ["tv-flipchart-portrait"],
-  "flipchart-main-everyone": ["tv-flipchart-everyone"],
-  "flipchart-host-start": ["host-flipchart"],
-  "flipchart-host-live": ["host-flipchart-live"],
-  "flipchart-host-edit": ["host-flipchart-edit"],
-  // The ⏱ clock: set from Dice tower's 3 minutes, with a song that ends on 0:00, counting, the task page with its strip, Flipchart's clock, a stopwatch; the big screen's two
-  // Acetate: Greg's phone before the clock, drawing, at time; the big screen's clock, the hand putting Alex's down, Alex's, everyone's; the host's phone
-  "acetate-guest-locked": ["task-acetate-locked", "&who=greg"],
-  "acetate-guest-drawing": ["task-acetate-drawing", "&who=greg"],
-  "acetate-guest-sent": ["task-acetate-sent", "&who=greg"],
-  "acetate-main-clock": ["tv-acetate-clock"],
-  "acetate-main-hand": ["tv-acetate-hand", "&motion=1", async (p) => { await p.waitForTimeout(650); }],
-  "acetate-main-projector": ["tv-acetate"],
-  "acetate-main-everyone": ["tv-acetate-everyone"],
-  "acetate-host-start": ["host-acetate"],
-  "acetate-host-live": ["host-acetate-live"],
-  "acetate-host-edit": ["host-acetate-edit"],
-  // Second longest snake: Alex's phone at 3:00 (the hint on the roll), pulling paper, winding up with 0:18 left (the ✂), the
-  // tear at 0:00, and the receipt
-  "snake-guest-start": ["task-snake-start", "&who=alex"],
-  "snake-guest-pulling": ["task-snake-pulling", "&who=alex"],
-  "snake-guest-rollup": ["task-snake-rollup", "&who=alex"],
-  // Alex wound all the way in: nothing hangs
-  "snake-guest-rolled-in": ["task-snake-rollup", "&who=alex", rollIn],
-  "snake-guest-tear": ["task-snake-tear", "&who=alex&motion=1", async (p) => { await p.waitForTimeout(1750); }],
-  "snake-guest-sent": ["task-snake-sent", "&who=alex"],
-  // the TV: the clock, the rolls before the race, mid-race, and the lengths up (Greg's thin spot circled, Alex's +1); a winner with the bonus too
-  "snake-main-clock": ["tv-snake-clock"],
-  "snake-main-race-start": ["tv-snake-race-start", "&motion=1"],
-  "snake-main-race-mid": ["tv-snake-race-mid", "&motion=1"],
-  "snake-main-lengths": ["tv-snake-lengths"],
-  "snake-main-lengths-bonus": ["tv-snake-lengths-both"],
-  // the host: before the start, and the lengths to read out
-  "snake-host-start": ["host-snake"],
-  "snake-host-lengths": ["host-snake-lengths"],
-  // Median duck: Greg's phone drawing, asking before it sends, and the receipt
-  "duck-guest-drawing": ["task-duck-drawing", "&who=greg"],
-  "duck-guest-confirm": ["task-duck-drawing", "&who=greg", async (p) => { await p.getByRole("button", { name: "Send my duck" }).click(); }],
-  "duck-guest-sent": ["task-duck-sent", "&who=greg"],
-  // the TV: a duck's gold wash, the line-up in size order, the first knock-out falling, and the median with the sizes up
-  "duck-main-wash": ["tv-duck-wash", "&motion=1", async (p) => { await p.waitForTimeout(100); }],
-  "duck-main-lineup": ["tv-duck-lineup"],
-  "duck-main-knockout": ["tv-duck-knockout", "&motion=1", async (p) => { await p.waitForTimeout(1050); }],
-  "duck-main-median": ["tv-duck-median"],
-  // the host: the gold knock-out button, and the sizes at the end
-  "duck-host-knockout": ["host-duck-knockout"],
-  "duck-host-sizes": ["host-duck-sizes"],
-  // Fruit selfie, party ABCD: part 1 on Alex's phone (3 typed in) and locked in, and on the TV with three answered; part 2 with
-  // everyone's time; the clock at 2:41 on the TV and the host's page, Alex drawing and Greg's receipt; the host about to start
-  // with Tom unanswered, and at 4:12 ending Tom's time; Greg's picture in the frame, and everyone's.
-  "fruit-guest-question": ["task-fruit-question", "&who=alex", async (p) => { await p.getByLabel("minutes").fill("3"); }],
-  "fruit-guest-answered": ["task-fruit-answered", "&who=alex"],
-  "fruit-main-question": ["tv-fruit-question"],
-  "fruit-main-times": ["tv-fruit-times"],
-  "fruit-main-clock": ["tv-fruit-clock"],
-  "fruit-host-running": ["host-fruit-running"],
-  "fruit-guest-drawing": ["task-fruit-drawing", "&who=alex"],
-  "fruit-guest-sent": ["task-fruit-sent", "&who=greg"],
-  "fruit-host-no-answer": ["host-fruit-start", "", async (p) => { await p.getByRole("button", { name: "Your time starts now" }).click(); await p.evaluate(() => window.scrollTo(0, 0)); }],
-  "fruit-host-end-one": ["host-fruit-end", "", async (p) => { await p.getByRole("button", { name: /^Tom/ }).click(); await p.evaluate(() => window.scrollTo(0, 0)); }],
-  "fruit-main-picture": ["tv-fruit-picture"],
-  "fruit-main-everyone": ["tv-fruit-everyone", "", async (p) => { await p.waitForTimeout(11000); await readyPics(p); }],
+  // The ⏱ clock: set from Dice tower's 3 minutes, with a song that ends on 0:00, counting, and the task page with its strip
   "clock-host-set": ["host-cd-set"],
   "clock-host-song": ["host-cd-song"],
   "clock-host-running": ["host-cd-running"],
@@ -232,14 +144,11 @@ const SHOTS = {
   "clock-host-done": ["host-cd-done"],
   // The clock left up over Dice tower's words: Scores · Clock · Curtain under the line, Clock pressed in
   "stage-chips-host-clock": ["host-cd-stuck"],
-  // The big screen's backup bar, the mouse just moved: the clock up (Clock pressed in); Sam's Before & After, the game's own controls after the chips
+  // The big screen's backup bar, the mouse just moved: the clock up (Clock pressed in)
   "stage-bar-main-clock": ["tv-cd", "&bar=1", async (p) => { await p.mouse.move(800, 300); await p.mouse.move(820, 320); }],
-  "stage-bar-main-before-after": ["tv-beforeafter", "&bar=1", async (p) => { await p.mouse.move(800, 300); await p.mouse.move(820, 320); }],
   // Curtain tapped while Dice tower's transition video held its last frame: it's ended, the curtain is up
   "stage-chips-host-transition-curtain": ["host-sting-held", "", async (p) => { await p.getByRole("group", { name: "Put on the big screen" }).getByRole("button", { name: "Curtain" }).click(); }],
-  // Curtain tapped while Flipchart's guests draw: the round goes on behind it
-  "stage-chips-host-flipchart-curtain": ["host-flipchart-live", "", async (p) => { await p.getByRole("group", { name: "Put on the big screen" }).getByRole("button", { name: "Curtain" }).click(); }],
-  "clock-host-flipchart": ["host-cd-flipchart"],
+  // the stopwatch: Five socks, Alex timed, Greg going
   "clock-host-stopwatch": ["host-sw-running"],
   // a time limit set on a part in ✎: Dice tower's Task text opened (4 min set on part 1, part 2's 2 minutes read from its words), its closed line, and ⏱ offering it
   "time-limit-host-edit": ["host-cd-limit-edit", "", async (p) => { await p.getByRole("button", { name: "Change" }).first().click(); await p.evaluate(() => window.scrollTo(0, 0)); }],
@@ -305,8 +214,8 @@ const SHOTS = {
   "host-pin-send-link": ["host-plan-pin", "", async (p) => { await p.locator(".party-summary").getByRole("button", { name: "Change" }).click(); }, ".party-summary"],
   "host-taken-over": ["start-host-taken"],
   // Asking for the remote on a party with no pin: the iPhone told the iPad has it; asked, showing 472; the iPad's card on Run of show
-  "host-handover-ask": ["start-host-ask", "&who=iphone", async (p) => { await p.getByRole("button", { name: /Halloween party/ }).click(); }],
-  "host-handover-waiting": ["start-host-asked", "&who=iphone", async (p) => { await p.getByRole("button", { name: /Halloween party/ }).click(); }],
+  "host-handover-ask": ["start-host-ask", "&who=iphone", async (p) => { await p.getByRole("button", { name: /Christmas party/ }).click(); }],
+  "host-handover-waiting": ["start-host-asked", "&who=iphone", async (p) => { await p.getByRole("button", { name: /Christmas party/ }).click(); }],
   "host-handover-card": ["host-run-handover", "", undefined, ".move-request"],
   // A completed party (the same night, Priya's haul still up): at 11pm the offer to lock it, under the haul's buttons; the
   // morning after, Run of show with the Completed stamp; Dice tower's points locked, Sam's 4 tapped by mistake; Plan the party;
@@ -329,16 +238,6 @@ const SHOTS = {
   }],
   "lock-guest-join": ["join-locked"],
 };
-// Swipes up on the toilet roll until it's wound all the way in.
-async function rollIn(p) {
-  const bb = await p.locator(".tp-roll").boundingBox();
-  const x = bb.x + bb.width / 2, y = bb.y + bb.height / 2;
-  for (let n = 0; n < 4; n++) {
-    await p.mouse.move(x, y); await p.mouse.down();
-    for (let i = 1; i <= 40; i++) { await p.mouse.move(x, y - i * 12); await p.waitForTimeout(16); }
-    await p.mouse.up();
-  }
-}
 async function openThings(p) { await p.getByRole("button", { name: /Useless conversions/ }).click(); await p.getByRole("button", { name: /a thing/ }).click(); }
 // The grid of everyone's photos waits on each photo's load event, which the in-memory data URLs don't always fire here:
 // once its 10 s fallback has shown the grid, mark the frames ready, as they are once a real photo loads.

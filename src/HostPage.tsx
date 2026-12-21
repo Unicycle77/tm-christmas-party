@@ -387,7 +387,7 @@ function Connect({ takenOver, onConnected }: { takenOver?: TakenOver; onConnecte
         <h1>Host remote</h1>
         <form onSubmit={(e) => void start(e)}>
           <label>Name this party
-            <input value={naming} maxLength={40} autoFocus onChange={(e) => setNaming(e.target.value)} placeholder="Halloween party" />
+            <input value={naming} maxLength={40} autoFocus onChange={(e) => setNaming(e.target.value)} placeholder="Christmas party" />
           </label>
           <button type="submit" className="big" disabled={busy || !naming.trim()}>{busy ? "Starting…" : "Start the party"}</button>
           {error && <p className="error">{error}</p>}

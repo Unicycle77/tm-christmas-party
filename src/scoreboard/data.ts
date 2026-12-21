@@ -1,9 +1,4 @@
 import { push, ref, remove, set, update } from "firebase/database";
-import { flipchartDefaults } from "../games/flipchart/data";
-import { acetateDefaults } from "../games/acetate/data";
-import { snakeDefaults } from "../games/snake/data";
-import { fruitDefaults } from "../games/fruit/data";
-import { duckDefaults } from "../games/duck/data";
 import { db, storage } from "../firebase";
 import { DEFAULT_WORDS } from "../games/secretTasks/data";
 import { shrinkImage } from "../media";
@@ -16,7 +11,7 @@ import { currentPoints } from "./scoring";
 const at = (code: string, path = "") => ref(db(), `sessions/${code}/scoreboard${path ? `/${path}` : ""}`);
 
 /** What the host enters on a task, from which its points are worked out. */
-const ENTERED = ["given", "results", "sheets", "restarts", "dq", "overDq", "dqStays", "bonus"] as const;
+const ENTERED = ["given", "results", "dq", "overDq", "dqStays", "bonus"] as const;
 
 const nextOrder = (items: Record<string, { order: number }> | undefined) =>
   Math.max(-1, ...Object.values(items ?? {}).map((i) => i.order)) + 1;
@@ -85,14 +80,13 @@ export async function setHeadshotCrop(code: string, id: string, crop: HeadshotCr
 export async function addTask(code: string, board: Scoreboard | undefined, task: { name: string; description?: string } | { game: TaskGame }) {
   const key = push(at(code, "tasks")).key!;
   const entry: ScoreboardTask = "game" in task
-    ? { order: nextOrder(board?.tasks), game: task.game, ...(task.game === "secretTasks" && DEFAULT_WORDS), ...(task.game === "flipchart" && flipchartDefaults()), ...(task.game === "acetate" && acetateDefaults()),
-      ...(task.game === "snake" && snakeDefaults()), ...(task.game === "duck" && duckDefaults()), ...(task.game === "fruit" && fruitDefaults()) }
+    ? { order: nextOrder(board?.tasks), game: task.game, ...(task.game === "secretTasks" && DEFAULT_WORDS) }
     : { order: nextOrder(board?.tasks), name: task.name.trim(), ...(task.description?.trim() ? { description: task.description.trim() } : {}) };
   await set(at(code, `tasks/${key}`), entry);
   return key;
 }
 
-/** The task for an app game on the list (the light and Noisemaster are each on it at most once). */
+/** The task for an app game on the list (the light is on it at most once). */
 export const taskFor = (board: Scoreboard | undefined, game: TaskGame) =>
   Object.entries(board?.tasks ?? {}).find(([, t]) => t.game === game)?.[0];
 
@@ -101,21 +95,13 @@ export const lightPlaces = (got: Record<string, number> | undefined, board: Scor
   Object.fromEntries(Object.entries(got ?? {}).filter(([c]) => board?.contestants?.[c]).sort(([, a], [, b]) => a - b).map(([c], i) => [c, i + 1]));
 
 /**
- * Adds the light or Noisemaster to the task list, bringing across what was kept while it wasn't on it:
- * who got the light's secret, in order, or Noisemaster's finished goes.
+ * Adds the light to the task list, bringing across what was kept while it wasn't on it: who got the light's secret, in order.
  */
-export async function addKeptGame(code: string, session: Session, game: "light" | "noisemaster") {
+export async function addKeptGame(code: string, session: Session, game: "light") {
   const board = session.scoreboard;
   const id = await addTask(code, board, { game });
   const entry: TaskEntry = {};
-  if (game === "light") entry.results = lightPlaces(session.light?.got, board);
-  else {
-    const kept = Object.entries(session.games?.noisemaster?.kept ?? {}).filter(([c]) => board?.contestants?.[c]);
-    entry.results = Object.fromEntries(kept.filter(([, k]) => k.ms !== undefined).map(([c, k]) => [c, k.ms!]));
-    entry.restarts = Object.fromEntries(kept.filter(([, k]) => k.restarts !== undefined).map(([c, k]) => [c, k.restarts!]));
-    entry.dq = Object.fromEntries(kept.filter(([, k]) => k.dq).map(([c]) => [c, true as const]));
-    void remove(ref(db(), `sessions/${code}/games/noisemaster/kept`));
-  }
+  entry.results = lightPlaces(session.light?.got, board);
   if (!Object.values(entry).some((v) => Object.keys(v).length)) return;
   const added: ScoreboardTask = { order: nextOrder(board?.tasks), game };
   await enterPoints(code, { ...board, tasks: { ...board?.tasks, [id]: added } }, session.display?.step === "scoreboard", id, entry);
@@ -161,8 +147,6 @@ function catchUp(board: Scoreboard | undefined, task: string, onScreen: boolean)
 export interface TaskEntry {
   given?: Record<string, number | null>;
   results?: Record<string, number | null>;
-  restarts?: Record<string, number | null>;
-  sheets?: Record<string, number | null>;
   dq?: Record<string, true | null>;
   overDq?: Record<string, true | null>;
   dqStays?: true | null;
@@ -190,8 +174,6 @@ export function enterPoints(code: string, board: Scoreboard | undefined, onScree
   const next: ScoreboardTask = isMeasured(task) || task.given || !task.scores ? { ...task } : { ...task, given: task.scores };
   if (entry.given) next.given = merged(next.given, entry.given);
   if (entry.results) next.results = merged(next.results, entry.results);
-  if (entry.restarts) next.restarts = merged(next.restarts, entry.restarts);
-  if (entry.sheets) next.sheets = merged(next.sheets, entry.sheets);
   if (entry.dq) next.dq = merged<true>(next.dq, entry.dq);
   if (entry.overDq) next.overDq = merged<true>(next.overDq, entry.overDq);
   if (entry.dqStays !== undefined) next.dqStays = entry.dqStays ?? undefined;

@@ -12,7 +12,7 @@ Every picture of the app comes from the real components, rendered over one made-
 - The code is **ABCD**. The guests are Alex, Greg, Mei, Priya, Tom and Sam. Alex and Greg are always in, as a nod to the show. Sam is the one checking in last.
 - The TV, the guest phone and the host remote must agree on who's in, who's checked in and what's on. When shots go together (a README set, a showcase section), take them all from the same moment.
 - If a new shot would contradict an old one beside it, re-shoot the old one too. Don't mix them.
-- The party lives in `docs/guest-shots/shots.tsx`: people, faces, secret tasks, the Noisemaster board, prize photos (`prizes/`), and the tasks (Dice tower, Five socks and the others). Add to it rather than starting a second party.
+- The party lives in `docs/guest-shots/shots.tsx`: people, faces, secret tasks, prize photos (`prizes/`), and the tasks (Dice tower, Five socks and the others). Add to it rather than starting a second party.
 
 ## How it works
 
@@ -37,7 +37,7 @@ Every picture of the app comes from the real components, rendered over one made-
 
 ## Where shots go
 
-- **Shipped screens** go in `docs/screens/<area>-<screen>-<state>.jpg`, named like `flipchart-guest-drawing` or `clock-host-running`.
+- **Shipped screens** go in `docs/screens/<area>-<screen>-<state>.jpg`, named like `photos-main-everyone` or `clock-host-running`.
   - Every new or changed screen gets a row in `docs/screens/README.md`, in its section: `| file | what it shows |`.
   - Write the row in the app's own words, quote the copy exactly, and end with `(party ABCD, <date>)`.
   - When a shot replaces an older one, say so in the row.

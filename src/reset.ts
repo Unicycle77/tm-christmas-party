@@ -1,10 +1,9 @@
-import { get, ref, remove, update } from "firebase/database";
+import { get, ref, update } from "firebase/database";
 import { db } from "./firebase";
-import { DRAW_GAMES, GUEST_PARTS } from "./games/drawGames";
 import type { SecretTasks, Session } from "./types";
 
 /** What a task's points page enters and works out, all produced on the night (a task's setup, like `dqStays`, stays). */
-const SCORED = ["scores", "given", "results", "restarts", "dq", "overDq", "bonus"] as const;
+const SCORED = ["scores", "given", "results", "dq", "overDq", "bonus"] as const;
 
 /**
  * Host: resets the party's scores, keeping its setup (contestants, tasks, the tiebreaker task, the Secret Tasks pool,
@@ -31,19 +30,11 @@ export async function resetScores(code: string, session: Session, guests: boolea
     phoneText: null,
     "light/got": null,
     "light/wrong": null,
-    "games/box/round": null,
-    "games/noisemaster/round": null,
     "games/secretTasks/reveal": null,
   };
   for (const t of keys(board?.tasks)) for (const k of SCORED) patch[`scoreboard/tasks/${t}/${k}`] = null;
   for (const id of keys(games?.headshots?.shown)) patch[`games/headshots/shown/${id}`] = null;
   for (const id of keys(games?.prize?.presented)) patch[`games/prize/presented/${id}`] = null;
-  for (const uid of keys(games?.box?.played)) patch[`games/box/played/${uid}`] = null;
-  for (const uid of keys(games?.noisemaster?.played)) patch[`games/noisemaster/played/${uid}`] = null;
-  for (const g of DRAW_GAMES) {
-    for (const k of ["startedAt", "endsAt", "closed", "heldAt", "asked", "told"]) patch[`games/${g}/${k}`] = null;
-    for (const part of GUEST_PARTS) for (const uid of keys(games?.[g]?.[part])) patch[`games/${g}/${part}/${uid}`] = null;
-  }
   for (const id of keys(games?.secretTasks?.picks)) patch[`games/secretTasks/picks/${id}`] = null;
 
   if (guests) {
@@ -55,11 +46,8 @@ export async function resetScores(code: string, session: Session, guests: boolea
       patch[`scoreboard/contestants/${id}/crop`] = null;
     }
     for (const id of keys(games?.prize?.photos)) patch[`games/prize/photos/${id}`] = null;
-    for (const game of ["photos", "beforeAfter"] as const) {
-      const data = games?.[game];
-      for (const part of ["media", "unlocked", "shown"] as const) {
-        for (const uid of keys(data?.[part])) patch[`games/${game}/${part}/${uid}`] = null;
-      }
+    for (const part of ["media", "unlocked", "shown"] as const) {
+      for (const uid of keys(games?.photos?.[part])) patch[`games/photos/${part}/${uid}`] = null;
     }
     if (games?.photos?.sets) patch["games/photos/sets"] = null;
   }
@@ -71,8 +59,5 @@ export async function resetScores(code: string, session: Session, guests: boolea
   await Promise.all([
     update(ref(db(), `sessions/${code}`), patch),
     update(ref(db(), `secretTasks/${code}`), secretPatch),
-    remove(ref(db(), `boxSecrets/${code}`)),
-    // Its own write, as where it's added to the task list (see addKeptGame).
-    remove(ref(db(), `sessions/${code}/games/noisemaster/kept`)),
   ]);
 }

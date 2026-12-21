@@ -52,7 +52,7 @@ export function PartyName({ code, session }: { code: string; session: Session })
     <form className="party-name" onSubmit={save}>
       <label>Party name
         <div className="row">
-          <input value={name} maxLength={40} placeholder="Halloween party"
+          <input value={name} maxLength={40} placeholder="Christmas party"
             onChange={(e) => { setName(e.target.value); setEditing(true); }} />
           <button type="submit" disabled={!changed}>Save</button>
         </div>
@@ -81,7 +81,7 @@ export function UnitsSetting({ code, session }: { code: string; session: Session
 }
 
 /**
- * The party in one line on Plan the party ("Halloween party · portrait set · pin set"), with Change opening its
+ * The party in one line on Plan the party ("Christmas party · portrait set · pin set"), with Change opening its
  * name, portrait and host pin in place. These are set once, days ahead, so they live there and not in Party settings.
  */
 export function PartySummary({ code, session }: { code: string; session: Session }) {

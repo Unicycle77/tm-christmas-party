@@ -11,31 +11,15 @@ import { PinField } from "../../src/HostPin";
 import { GuestCard, NameTag, Quote, Status, TodoList } from "../../src/guest";
 import { SongStrip } from "../../src/SongStrip";
 import { FlipClock } from "../../src/clock/FlipClock";
-import { Portrait } from "../../src/games/flipchart/Portrait";
-import { Sheet as DrawingSheet, SheetStrokes } from "../../src/drawing/surfaces/Sheet";
-import { Projector } from "../../src/games/acetate/Projector";
-import { acetateSheets } from "../guest-shots/acetates";
-import { MARKERS, RAINBOW } from "../../src/drawing/palettes";
-import { Pens } from "../../src/drawing/Pens";
-import { PaperStrip, RollSvg } from "../../src/drawing/surfaces/Roll";
-import { SHEET } from "../../src/games/snake/data";
-import { snakeRolls, duckPages } from "../guest-shots/snakes";
-import { decodePage, LINE } from "../../src/drawing/strokes";
-import { fruitPages } from "../guest-shots/selfies";
 import { GotIt } from "../../src/light/LightRemote";
 import type { Session } from "../../src/types";
-import peach from "../../src/assets/box-objects/peach.svg";
 import frame from "../../src/assets/frame.png";
 import { cropFill } from "../../src/scoreboard/crop";
 import { Mosaic } from "../../src/scoreboard/Mosaic";
-/** Alex's acetate from the shots, his way up (the projector turns it). */
-const ACETATE = decodePage(acetateSheets(["alex"]).alex!.p1, MARKERS.length);
-/** Mei's snake (the second longest, from the shots) and Greg's duck. */
-const SNAKE = decodePage(snakeRolls(["mei"]).mei!.p1, MARKERS.length);
-const DUCK = decodePage(duckPages(["greg"]).greg!.p1, RAINBOW.length);
-const SELFIE = decodePage(fruitPages(["alex"]).alex!.p1, RAINBOW.length);
 
 const noop = () => {};
+// Mei's photo from the ABCD party's Photos task (the most festive thing in the room).
+const tree = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="0 0 120 90"><text x="60" y="62" font-size="48" text-anchor="middle">⛄</text></svg>`)}`;
 // A wide group shot cropped onto the person on the left, as on the crop page.
 const group = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 200 120"><rect width="200" height="120" fill="#3a2a1c"/>${[[40, "#8a7556"], [100, "#5a4a36"], [160, "#5a4a36"]].map(([x, c]) => `<circle cx="${x}" cy="46" r="17" fill="${c}"/><path d="M${+x - 34} 120 C${+x - 30} 88 ${+x - 15} 72 ${x} 72 C${+x + 15} 72 ${+x + 30} 88 ${+x + 34} 120 Z" fill="${c}"/>`).join("")}</svg>`)}`;
 const crop = { x: 0.05, y: 0.08, w: 0.27, h: 0.59 };
@@ -58,12 +42,11 @@ const tokens: [string, string, string][] = [
   ["--ink", "#2b1d12", "text on paper"], ["--fg", "#f6ecd6", "text on curtain"],
   ["--muted", "#c9b48f", "secondary on curtain"], ["--stamp-red", "#a8201a", "the stamp only"],
   ["--bulb-red", "#e8412e", "the light's bulb"], ["--wood", "#9a6634", "the bulb's box"],
-  ["--tm-red", "#c8102e", "Noisemaster"], ["--key", "#1e1d1c", "soundboard keys"],
   ["pen (PDF only)", "#1f389e", "the scores PDF's marks"],
 ];
 const icons: [string, string][] = [
   ["🎮", "Host"], ["🏆", "Run of show"], ["🎵", "Jukebox"], ["✉", "Secret Tasks"], ["💡", "The light"], ["📏", "Useless conversions"], ["⏱", "The clock"], ["⏸ ▶", "Stop / start the clock"], ["🎲", "Dice preset"], ["🔊", "dB meter preset"], ["🎁", "Prizes"],
-  ["☰", "Hidden menu"], ["📺", "Screen"], ["📷", "Scan a QR"], ["◫", "Side by side"], ["▶ ⏸ ↺", "Play, pause, restart"],
+  ["☰", "Hidden menu"], ["📺", "Screen"], ["📷", "Scan a QR"], ["◫", "Everyone at once"], ["▶ ⏸ ↺", "Play, pause, restart"],
   ["←", "Back"], ["→", "Next thing"], ["✕ ×", "Close, remove"], ["✎", "Fix in place"], ["+", "Add"], ["≡", "Drag to reorder"],
   ["★ ☆", "Chosen photo"], ["✓", "Done"], ["🔒 🔓", "Locked, may resubmit"], ["🔇", "Sound blocked"], ["👁", "Show the pin"],
   ["🔑", "Host pin"], ["📤", "Send to yourself"], ["▾ ▸", "Folded section"], ["?", "The rules"], ["||||", "Tally points"], ["…", "In progress"],
@@ -114,7 +97,7 @@ function Sheet() {
             </div>
             <Item cap={<><code>.line-chip-button</code>: a small side action by the line it's about (Run of show's "Show QR" by the code, "Show rules" under the stage chips). <code>.stage-chips</code>: Task · Scores · Clock · Curtain under the big-screen line of every host page, all four always there (Task greyed with no app task on), the one up pressed in</>}>
               <div style={{ display: "grid", gap: "0.8rem" }}>
-                <div className="line-chip"><p className="muted small party-line">Halloween party · ABCD</p><button className="line-chip-button">Show QR</button></div>
+                <div className="line-chip"><p className="muted small party-line">Christmas party · ABCD</p><button className="line-chip-button">Show QR</button></div>
                 <p className="on-screen" style={{ margin: 0 }}>On the big screen: the clock</p>
                 <div className="stage-chips" style={{ marginTop: 0 }}><button className="line-chip-button">Task</button><button className="line-chip-button">Scores</button><button className="line-chip-button pressed-in" aria-pressed>Clock</button><button className="line-chip-button">Curtain</button></div>
                 <button className="line-chip-button" style={{ justifySelf: "start" }}>Show rules</button>
@@ -167,7 +150,7 @@ function Sheet() {
                   <div className="toggles"><Toggle label="Light on" on={false} onChange={noop} /></div>
                 </div>
               </Item>
-              <div className="toggles" style={{ alignContent: "start" }}><label style={{ display: "grid", gap: 4 }}><span className="muted">Party name</span><input defaultValue="Halloween party" /></label><Cap>Inputs: paper, in a <code>&lt;label&gt;</code></Cap></div>
+              <div className="toggles" style={{ alignContent: "start" }}><label style={{ display: "grid", gap: 4 }}><span className="muted">Party name</span><input defaultValue="Christmas party" /></label><Cap>Inputs: paper, in a <code>&lt;label&gt;</code></Cap></div>
             </div>
             <div className="pair">
               <Item cap={<><code>&lt;PinField&gt;</code>: dots, 👁 shows them</>}><PinField value="4821" onChange={noop} /></Item>
@@ -223,7 +206,7 @@ function Sheet() {
             </div>
             <Cap>Locked (a completed party, <code>.sb-points.locked</code>): what was given stays, the rest fades; a tap explains under the row (<code>LockedLine</code>)</Cap>
             <div className="mini-phone" style={{ width: "100%", marginTop: 12, display: "grid", gap: 4 }}>
-              <div className="summary-line"><span>Halloween party<span className="muted small"> · portrait set · pin set</span></span><button className="link">Change</button></div>
+              <div className="summary-line"><span>Christmas party<span className="muted small"> · portrait set · pin set</span></span><button className="link">Change</button></div>
               <div className="summary-line"><span>♪ Song<span className="muted small"> · Eye of the Tiger · 4:05</span></span><button className="link">Change</button></div>
               <div className="extras"><button className="chip-add">+ Task text</button><button className="chip-add">+ 📏 Unit</button></div>
               <section className="extra-open"><span>Song (optional)</span><div className="row"><button>Done</button><button className="link"><span className="link-icon">✕</span>Remove song</button></div></section>
@@ -240,7 +223,7 @@ function Sheet() {
             </div>
             <Cap>The now-playing strip (<code>.now-playing-strip</code>): under "On the big screen" on every page while a song plays; one tap pauses</Cap>
             <div className="clock-strip"><button className="sb-song"><span className="title">⏱ The clock →</span><span className="dur">2:31 left</span></button><button className="clock-hold" aria-label="Stop the clock">⏸</button></div>
-            <Cap>The clock strip (<code>.clock-strip</code>): the same place and shape, on every page while the clock is set going, shown or Flipchart's. The strip opens ⏱ and never touches the room; the ⏸ beside it holds the clock (▶ carries on); at 0:00 the Curtain chip takes it down</Cap>
+            <Cap>The clock strip (<code>.clock-strip</code>): the same place and shape, on every page while the clock is set going or shown. The strip opens ⏱ and never touches the room; the ⏸ beside it holds the clock (▶ carries on); at 0:00 the Curtain chip takes it down</Cap>
             <div className="mini-phone" style={{ width: "100%", marginTop: 12, display: "grid", gap: 6 }}>
               <button className="big">▶ Start the clock · 5 min</button>
               <p className="muted small" style={{ margin: 0 }}>Puts it on the big screen. <button className="link">One player at a time?</button></p>
@@ -336,8 +319,8 @@ function Sheet() {
           </Sec>
           <Sec title="Framed media" note="the stage">
             <div className="stage-box">
-              <div className="frame ready" style={{ ["--bw" as string]: "30px" } as React.CSSProperties}><img src={peach} alt="" style={{ background: "linear-gradient(135deg,#d8b6c9,#86506f)", padding: 40 }} /></div>
-              <div className="stage-label"><span>Before</span> · Sam</div>
+              <div className="frame ready" style={{ ["--bw" as string]: "30px" } as React.CSSProperties}><img src={tree} alt="" style={{ padding: 40, background: "#1a2a1a" }} /></div>
+              <div className="stage-label"><span>Photo</span> · Mei</div>
             </div>
             <Cap>Gold 9-slice frame hugging the media, never cropped; a paper <code>.stage-label</code> under it</Cap>
             <div className="pair" style={{ alignItems: "center" }}>
@@ -356,63 +339,16 @@ function Sheet() {
             </div>
             <Cap>Not checked in yet: the scoreboard's 3 by 4 mosaic of the crop (<code>Mosaic</code>), and the reveal when they check in, a step every 400ms to the photo</Cap>
           </Sec>
-          <Sec title="Flipchart clock &amp; portrait" note="the stage">
+          <Sec title="The ⏱ clock" note="the stage · host">
             <div className="pair" style={{ alignItems: "center" }}>
               <FlipClock ms={14 * 60_000 + 30_000} width="280px" />
-              <div style={{ width: 120 }}><Portrait pages={[]} /></div>
             </div>
             <div className="pair" style={{ alignItems: "center" }}>
               <FlipClock ms={17_300} up width="200px" />
               <div className="clock-go-demo"><button className="big">▶ Start</button><button className="pressed-in clock-go">⏸ Stop</button><button className="big">▶ Start again · 3 min</button></div>
             </div>
             <Cap>The ⏱ clock is the same object (<code>FlipClock</code>), counting down or, as a stopwatch (<code>up</code>), up with a small tenths digit. One button in one place: gold ▶ Start (and to carry on), pressed-in paper ⏸ Stop while it runs, never gold, and gold "▶ Start again" at 0:00</Cap>
-            <Cap>The show's clock (<code>.fc-clock</code>): red seven-segment digits on a black 4:3 screen, white matte, black frame about half the matte's width; the same on the TV and the host's phone, for the whole task. The portrait (<code>.fc-portrait</code>): sixteen pages in the show's pattern as one picture</Cap>
-          </Sec>
-          <Sec title="Acetate &amp; projector" note="phone · stage">
-            <div className="pair" style={{ alignItems: "center" }}>
-              <div className="slot guest-card" style={{ width: 200 }}><DrawingSheet look="acetate"><SheetStrokes strokes={ACETATE} palette={MARKERS} /></DrawingSheet></div>
-              <div className="ohp-demo"><Projector uid="alex" strokes={ACETATE} /></div>
-            </div>
-            <Cap>The acetate (<code>.acetate-sheet</code>): a clear A4 sheet lying on the card, the paper showing through, a faint glare; never white paper. Flipchart's four markers and ↶ Undo; no clock and no send button. The projector (<code>.ohp</code>): the curtain darkened to a third, a keystoned square of warm light with a soft spill, blue and amber edges, the sheet on the glass turned half way round and a degree or two off straight. On the reveal a blurred, see-through hand puts it down and nudges it, a little differently for each guest</Cap>
-          </Sec>
-          <Sec title="Toilet roll, paper &amp; the ranked reveal" note="phone · stage · host">
-            <div className="pair" style={{ alignItems: "start", gridTemplateColumns: "160px 1fr" }}>
-              <div className="slot guest-card">
-                <div className="tp"><RollSvg /><div className="tp-win"><PaperStrip strokes={SNAKE} palette={MARKERS} top={1.6 * SHEET} bottom={0} height={1.1 * SHEET} /></div></div>
-              </div>
-              <div className="slot guest-card">
-                <DrawingSheet look="paper"><SheetStrokes strokes={DUCK} palette={RAINBOW} /></DrawingSheet>
-                <Pens palette={RAINBOW} marker={0} onMarker={noop} canUndo onUndo={noop} />
-              </div>
-            </div>
-            <Cap>The toilet roll (<code>RollSvg</code>, <code>PaperStrip</code>): a white roll across the top, its paper hanging down, 4 inches wide with faint perforations every sheet; swiped down to pull, up to wind back (all the way in if wanted), at the finger's speed with a flick's momentum. At 0:00 it tears at the nearest perforation above what's showing and the piece falls. Plain paper (<code>.paper-sheet</code>): one white A4 page. The drawing core's markers: Flipchart's four (<code>MARKERS</code>) or, past five, two rows of the rainbow (<code>RAINBOW</code>: red, orange, yellow, green, blue, purple, pink, brown, grey, black) with ↶ Undo beside; never a fill tool</Cap>
-            <div className="pair" style={{ alignItems: "center" }}>
-              <ul className="ranked-list" style={{ width: 260 }}>
-                <li><span className="who">Tom</span><span className="len"><b>46½ in · 11 sheets</b><span className="rank">longest · 0</span></span></li>
-                <li><span className="who">Mei</span><span className="len"><b>42½ in · 9 sheets</b><span className="rank win">2nd longest · 5</span></span></li>
-                <li><span className="who">Greg<span className="sub warn">Under ½ inch wide in 1 spot</span></span><span className="len"><b>12½ in · 4 sheets</b><span className="rank">0</span></span></li>
-              </ul>
-              <div style={{ position: "relative", width: 240, height: 120 }}>
-                <span className="five shifted">5</span><span className="plus-one with-five">+1</span>
-              </div>
-            </div>
-            <Cap>The ranked list on the host's page (<code>.ranked-list</code>): the measures to read out, in the TV's order, the winner's outcome in burgundy, notes under the name (a thin spot in red). On the TV the winner gets the gold 5 tile (<code>.five</code>) and the best-picture bonus a round paper +1 (<code>.plus-one</code>), side by side when one guest has both; no 0 stamp. A thin spot is circled in red (<code>.thin-ring</code>) when the host asks</Cap>
-          </Sec>
-          <Sec title="Fruit selfie: one clock, everyone's own time" note="stage · phone">
-            <div className="pair" style={{ alignItems: "start", gridTemplateColumns: "1fr 160px" }}>
-              <aside className="collecting-side" style={{ width: "100%" }}>
-                <h2>Time to eat an orange</h2>
-                <ul className="tiles">
-                  <li><button className="tile static" tabIndex={-1}><span className="name">Greg</span><span className="stamp">✓ Time's up</span></button></li>
-                  <li><button className="tile static" tabIndex={-1}><span className="name">Alex</span><span className="time">3:00</span></button></li>
-                  <li><button className="tile static" tabIndex={-1}><span className="name">Tom</span><span className="time">10:00</span></button></li>
-                </ul>
-              </aside>
-              <div className="slot guest-card">
-                <DrawingSheet look="paper"><SheetStrokes strokes={SELFIE} palette={RAINBOW} width={LINE * 2} /></DrawingSheet>
-              </div>
-            </div>
-            <Cap>The TV's times column (<code>.collecting-side .tile .time</code>): everyone's own limit in burgundy typewriter, shortest first, beside one clock counting up; as each time passes, "✓ Time's up" takes its place. The pen drawn without hands is twice as thick (<code>width</code> on <code>SheetPad</code> and <code>SheetStrokes</code>)</Cap>
+            <Cap>The show's clock (<code>.fc-clock</code>): red seven-segment digits on a black 4:3 screen, white matte, black frame about half the matte's width; the same on the TV and the host's phone, for the whole task</Cap>
           </Sec>
           <Sec title="QR codes &amp; help">
             <div className="pair" style={{ alignItems: "end" }}>
@@ -426,7 +362,7 @@ function Sheet() {
             </div>
             <Cap><code>.corner-code</code>: the join address in the big screen's corner; while the host's "Show QR" is open, the player QR sits above it, with no caption</Cap>
             <div style={{ justifySelf: "start", width: 170, aspectRatio: "8.5 / 11", background: "#fff", color: "#000", fontFamily: "var(--typewriter)", display: "grid", alignContent: "center", justifyItems: "center", gap: 6, textAlign: "center" }}>
-              <span style={{ fontSize: 6 }}>HALLOWEEN PARTY</span>
+              <span style={{ fontSize: 6 }}>CHRISTMAS PARTY</span>
               <QRCodeSVG value="https://example.com/play?code=ABCD" marginSize={0} style={{ width: 80, height: 80 }} />
               <span style={{ fontSize: 6 }}>Contestants scan here</span>
               <span style={{ fontSize: 13 }}>Your time starts now.</span>

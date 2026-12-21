@@ -69,7 +69,7 @@ export function JukeboxRemote({ code, session }: { code: string; session: Sessio
           </li>
         ))}
       </ul>
-      <p className="muted small">Plays the song you pick once, or on repeat. It never moves on by itself, and it pauses while a video plays or the Noisemaster board is up.</p>
+      <p className="muted small">Plays the song you pick once, or on repeat. It never moves on by itself.</p>
     </section>
   );
 }

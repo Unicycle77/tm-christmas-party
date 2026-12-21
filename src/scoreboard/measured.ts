@@ -4,11 +4,11 @@ import { targetPoints, type Target } from "./ranked";
 type Points = Record<string, number>;
 
 /**
- * How a task is won: by hand, or from the numbers (Noisemaster always by the fastest time, the light by who got it first,
- * the snake by being second longest and the duck by being the median: see ranked.ts).
+ * How a task is won: by hand, or from the numbers (the light by who got it first). A one-rank-wins task (the second longest,
+ * the median: see ranked.ts) is a `Target`; none is on the picker yet (tm-party-games' snake and duck were).
  */
 export const scoringOf = (t: ScoreboardTask): "hand" | "highest" | "lowest" | Target =>
-  t.game === "noisemaster" || t.game === "light" ? "lowest" : t.game === "snake" ? "second" : t.game === "duck" ? "median" : t.scoring ?? "hand";
+  t.game === "light" ? "lowest" : t.scoring ?? "hand";
 
 /** The snake and the duck: only one rank wins (see ranked.ts). */
 export const targetOf = (t: ScoreboardTask): Target | undefined => {
@@ -65,7 +65,7 @@ export function workOut(t: ScoreboardTask): Worked {
     const all = Object.keys(results);
     // Places and the points they're worth, among `ids`: by place, or 5 for the target rank and 0 for the rest.
     const rank = (ids: string[]) => {
-      if (target) return targetPoints(target, ids, results, t.sheets);
+      if (target) return targetPoints(target, ids, results);
       const place = places(results, ids, lowest);
       return { place, points: Object.fromEntries(ids.map((c) => [c, pointsForPlace(place[c]!)])) };
     };
@@ -134,11 +134,4 @@ export function ordinal(n: number) {
   const tens = n % 100;
   const suffix = tens >= 11 && tens <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th";
   return `${n}${suffix}`;
-}
-
-/** "0:42.3", "42.3" or "1:05" back to ms; undefined if it isn't a time. */
-export function parseClock(text: string): number | undefined {
-  const m = /^\s*(?:(\d+):)?(\d+(?:[.,]\d*)?)\s*$/.exec(text);
-  if (!m) return undefined;
-  return Math.round(((m[1] ? +m[1] * 60 : 0) + +m[2]!.replace(",", ".")) * 1000);
 }

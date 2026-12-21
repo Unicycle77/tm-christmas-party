@@ -31,9 +31,6 @@ export interface SetupTask {
   dqStays?: true;
   /** The arrival task: its words are the last step of check-in. One task at most. */
   checkin?: true;
-  /** Flipchart and Acetate: what the guests draw. Flipchart: the minutes they get. */
-  draw?: string;
-  minutes?: number;
 }
 
 /** The party's setup: what the host plans before the night. */
@@ -68,8 +65,6 @@ const taskOf = (t: ScoreboardTask): Omit<SetupTask, "id"> => ({
   ...(t.dqOver !== undefined && { dqOver: t.dqOver }),
   ...(t.dqStays && { dqStays: true as const }),
   ...(t.checkin && { checkin: true as const }),
-  ...(t.draw && { draw: t.draw }),
-  ...(t.minutes !== undefined && { minutes: t.minutes }),
 });
 
 /** The setup file's content for a party. `secretTasks` is the pool, which lives outside the session. */

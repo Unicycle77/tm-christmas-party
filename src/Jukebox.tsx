@@ -4,7 +4,6 @@ import {
   readDurations, rememberFolder, requestAccess, scanFolder,
 } from "./musicFolder";
 import { publishDurations, publishTracks, setJukeboxClock, setJukeboxState } from "./session";
-import { loadSounds } from "./games/noisemaster/sounds";
 import { loadTransitions } from "./transitions";
 import { MUSIC_READY } from "./StageGate";
 import type { Jukebox as JukeboxData } from "./types";
@@ -14,7 +13,7 @@ import type { Jukebox as JukeboxData } from "./types";
  * reveal screens); the host phone drives it through `session.jukebox.state`.
  * Only the small "choose folder" chip is ever visible, and only in the lobby (`showUi`).
  */
-export function Jukebox({ code, jukebox, duck, showUi }: { code: string; jukebox?: JukeboxData; duck: boolean; showUi: boolean }) {
+export function Jukebox({ code, jukebox, showUi }: { code: string; jukebox?: JukeboxData; showUi: boolean }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const urlRef = useRef<string>();
   const [library, setLibrary] = useState<Track[]>([]);
@@ -27,7 +26,7 @@ export function Jukebox({ code, jukebox, duck, showUi }: { code: string; jukebox
   const wantPlaying = jukebox?.state?.playing === true;
   const volume = jukebox?.state?.volume ?? 0.8;
   const repeat = jukebox?.state?.repeat === true;
-  const shouldPlay = wantPlaying && !duck; // music pauses while a video plays or the Noisemaster board is up
+  const shouldPlay = wantPlaying;
 
   async function load(dir: DirHandle) {
     setError(undefined);
@@ -37,9 +36,7 @@ export function Jukebox({ code, jukebox, duck, showUi }: { code: string; jukebox
       setSaved(undefined);
       void rememberFolder(dir);
       void publishTracks(code, tracks.map((t) => t.title));
-      // Noisemaster's sounds are a subfolder of the music folder (see games/noisemaster/sounds.ts).
-      void loadSounds(code, dir).catch(() => {});
-      // So are a task's transitions (see transitions.ts).
+      // A task's transitions are subfolders of the music folder (see transitions.ts).
       void loadTransitions(code, dir).catch(() => {});
       // Song lengths are read in the background and published once ready; ignore them if a newer folder was loaded meanwhile.
       const id = ++loadId.current;

@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { placeOf } from "../HostRemote";
 import { asList, asNums, fmt } from "../JukeboxRemote";
-import { useServerOffset } from "../games/noisemaster/data";
+import { useServerOffset } from "../serverTime";
 import { titleOf } from "../scoreboard/tasks";
 import type { ClockState, Session } from "../types";
 import {
-  addMinute, contestantsOf, goingOf, limitFor, ownerClockName, startAgain, pickEveryone, resetClock, setMode, setSong, setTime, songIn, sourceOf, startClock, stopClock,
+  addMinute, contestantsOf, goingOf, limitFor, startAgain, pickEveryone, resetClock, setMode, setSong, setTime, songIn, sourceOf, startClock, stopClock,
   tapContestant, timesOf, useClock, watchLabel, watchTask, type ClockView,
 } from "./data";
 import { FlipClock } from "./FlipClock";
@@ -17,7 +17,6 @@ const QUICK = [60_000, 120_000, 300_000, 600_000];
 /**
  * ⏱ The clock, on the host's phone: a countdown set from the task's time limit (or any time) or a stopwatch, started and held
  * with one button. The Clock stage chip (see StageChips) puts it on the big screen, and Curtain takes it down. The clock keeps running wherever the host goes (see ClockStrip).
- * A drawing task's clock (Flipchart, Acetate), while it runs, is the clock in the party: it shows here, and can only be run from the task.
  */
 export function ClockRemote({ code, session, from }: { code: string; session: Session; from?: string }) {
   const view = useClock(session);
@@ -29,25 +28,15 @@ export function ClockRemote({ code, session, from }: { code: string; session: Se
   // A finished countdown is as good as new: its times can be picked again and ▶ Start again starts a fresh one.
   const done = view.phase === "done";
   const begun = !!state?.begun && !done;
-  const locked = begun || !!view.owner;
+  const locked = begun;
 
   // A different task than the clock was last set for: its time limit (for the part on the big screen) is the time to start with, and its song.
   useEffect(() => {
-    if (!source || view.owner || begun || up || state?.task === source.id) return;
+    if (!source || begun || up || state?.task === source.id) return;
     const pick = limitFor(session, source);
     if (pick) void setTime(code, pick.ms, source.id);
     if ((source.task.song ?? null) !== (state?.song ?? null) && (source.task.song || state?.song)) void setSong(code, source.task.song ?? null);
-  }, [source?.id, begun, up, view.owner]);
-
-  if (view.owner) {
-    return (
-      <section className="remote converter clock-remote">
-        <h2>⏱ The clock</h2>
-        <p className="muted">{ownerClockName(view.owner)} is the one running, on the big screen. Run it from the task.</p>
-        <div className="clock-face"><FlipClock ms={view.ms} width="215px" /></div>
-      </section>
-    );
-  }
+  }, [source?.id, begun, up]);
 
   return (
     <section className="remote converter clock-remote">
