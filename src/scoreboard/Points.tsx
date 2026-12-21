@@ -57,7 +57,7 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
     ? `Fastest wins · order from the light · ${lightCounts(contestants.map(([c]) => c))}`
     : measured
     ? `${target === "second" ? "Second longest wins · lengths from the rolls"
-      : target === "median" ? "The median wins · sizes from the pages" : task.scoring === "lowest" ? "Lowest wins" : "Highest wins"}${
+      : target === "median" ? "The median wins · sizes from the pages" : task.game === "snowflake" ? "Least paper wins · measured from the cuts" : task.scoring === "lowest" ? "Lowest wins" : "Highest wins"}${
       loud && task.dqOver !== undefined ? ` · over ${task.dqOver} dB is a DQ` : ""} · ${
       contestants.filter(([c]) => task.results?.[c] !== undefined || task.dq?.[c]).length} of ${contestants.length} measured`
     : `${contestants.filter(([c]) => worked.points[c] !== undefined).length} of ${contestants.length} scored`;

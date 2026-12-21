@@ -17,7 +17,7 @@ Status: the first five are decided (2026-12-20) and are the first five we build,
 | # | Task | What it is on the phone | Effort | Why it's in |
 |---|---|---|---|---|
 | 1 | [The twelve days](#1-the-twelve-days) | Take a photo | S–M | The most Christmas reveal possible, and it's built on Photos |
-| 2 | [Snowflake](#2-snowflake) | Cut a folded sheet with your finger | M | The unfold on the TV is a big moment, and the scoring rule is very Taskmaster |
+| 2 | [Snowflake](#2-snowflake) ✓ built (2026-12-21) | Cut a folded sheet with your finger | M | The unfold on the TV is a big moment, and the scoring rule is very Taskmaster |
 | 3 | [Christmas cracker](#3-christmas-cracker) | Pull at the same moment as another guest | M–L | A head-to-head that lasts five seconds, and the hat stays on all night |
 | 4 | [Ring the bells](#4-ring-the-bells) | A board of handbells | S | Noisemaster with bells: proven, cheap, loud |
 | 5 | [Gingerbread](#5-gingerbread) | Ice a biscuit | S–M | Measured scoring on the drawing core, like Median duck |

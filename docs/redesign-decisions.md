@@ -540,6 +540,23 @@ At the first party the clock stayed on the TV: whether it's up is saved on the p
 | At the TV | Esc lowers the curtain from anywhere (the games' key already). Moving the mouse shows the same four chips in the existing backup bar, top centre, at its button size; a game's own controls follow them in the same strip (Jeffrey). | A separate bar at the bottom (the bar already lives at the top); the chips apart from the game's controls. |
 | ⏱'s "Show the clock" | Gone: the Clock chip sits right above it and does the same job (Jeffrey). | Keeping it with an inert second tap (two buttons for one thing); "Hide the clock" (a second way down besides Curtain). |
 
+## Snowflake
+
+Backlog task 2, built 2026-12-21. Built on Claude's proposals so the five holiday tasks could go in parallel; nothing here was agreed moment by moment in Pair Design yet, so every row is "proposed, not objected to" until Jeffrey says otherwise on the PR. The working notes are in the project's shared files, `snowflake/decisions.md`.
+
+| Moment | Decision | Rejected, and why |
+|---|---|---|
+| The paper | An 8-inch circle folded into sixths: a 60° wedge, 4 in from point to rim, point down. The whole sheet is 50.3 sq in. | A4 folded: the corners make a jagged rim nobody cuts that way. |
+| Cutting | The finger is the scissors: a drag is a thin slit. Paper only goes when cuts close it off, so the skill is closing loops. | A fat eraser that removes paper where you drag: easy, but it isn't how snowflakes are cut, and "least paper" would just be scribbling. |
+| Falling away | Folded, every piece cut off from the biggest drops off the phone at once; Undo puts it back. | Letting the guest pick which piece to keep: one more control for a rare case. |
+| One piece | Unfolded, the wedges join along the folds, so it's whole only if the kept piece reaches both folds. One fold: 3 pieces. Neither: 6. Either way, a DQ. | Counting a touch at the point as holding: six tips meeting at a point don't hold paper together. |
+| The phone | Never says whether it will hold. | A warning: it takes away the reveal. |
+| Measuring | Paper left = 6 × the kept piece, to 0.1 sq in. Least wins, by place (5, 4, 3…). The host can correct the number or the DQ on Points. | Whole square inches: too many ties on a 50 sq in sheet. |
+| Clock | 3 minutes, from the words "You have 3 minutes."; the host's ✎ time wins. | |
+| Unfold order | The ones that fell apart first, then most paper to least, so the winner unfolds last. | Running order: no build-up. |
+| The TV | One at a time, big: folded, then the six fan out; a DQ drifts into its pieces. Name and "x sq in" on paper labels, "DQ · fell apart". Then "❄ Hang them all": every snowflake falling slowly into place and swaying, the gold 5 on the winner. | |
+| The host | One gold button: "Your time starts now", then "▶ Unfold Alex's" for each, then "❄ Hang them all". The first unfold puts every size and the fell-apart DQs on Points; on a locked party it unfolds without touching points. | |
+
 ## Notes for building
 
 - **Box:** the host's phone opens the boxes but must never show where the object is.

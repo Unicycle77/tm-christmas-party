@@ -237,7 +237,25 @@ const SHOTS = {
     await (await chooser).setFiles([new URL("./prizes/sock-puppet.jpg", import.meta.url).pathname]);
   }],
   "lock-guest-join": ["join-locked"],
+  // Snowflake (task 6): Sam's phone mid-cut, a bit falling away, then sent; the host's page while the clock runs, during
+  // the unfold, and the morning after with the party locked; the TV unfolding Priya's, Greg's fallen apart, and all hanging
+  "snowflake-guest-cutting": ["sf-cutting", "&motion=1", async (p) => { await cutOnPad(p, [[230, 330], [330, 230], [400, 330], [230, 330]]); await p.waitForTimeout(250); }],
+  "snowflake-guest-sent": ["sf-sent"],
+  "snowflake-host-clock": ["host-sf-clock"],
+  "snowflake-host-unfold": ["host-sf-unfold"],
+  "snowflake-host-locked": ["host-sf-locked"],
+  "snowflake-main-unfold": ["tv-sf-unfold"],
+  "snowflake-main-apart": ["tv-sf-apart"],
+  "snowflake-main-hanging": ["tv-sf-hang"],
 };
+// Drags a finger across the guest's folded wedge, through points in wedge units (0 to 1000 each way).
+async function cutOnPad(p, pts) {
+  const box = await p.locator(".sf-pad").boundingBox();
+  const to = ([x, y]) => [box.x + (x / 1000) * box.width, box.y + (y / 1000) * box.height];
+  await p.mouse.move(...to(pts[0])); await p.mouse.down();
+  for (const pt of pts.slice(1)) await p.mouse.move(...to(pt), { steps: 12 });
+  await p.mouse.up();
+}
 async function openThings(p) { await p.getByRole("button", { name: /Useless conversions/ }).click(); await p.getByRole("button", { name: /a thing/ }).click(); }
 // The grid of everyone's photos waits on each photo's load event, which the in-memory data URLs don't always fire here:
 // once its 10 s fallback has shown the grid, mark the frames ready, as they are once a real photo loads.

@@ -1388,3 +1388,52 @@ button.name-tag:focus-visible { outline: 2px solid var(--gold-bright); }
 .task-card.rules .wax-seal { position: static; order: 1; align-self: flex-end; flex: none; margin-top: 1.5vh; }
 .task-card.small.rules { padding-bottom: 1.3rem; }
 .task-card.small.rules .wax-seal { margin-top: 0.6rem; }
+
+/* ---- snowflake ---- */
+/* The guest's folded wedge: white paper on the card, the sheet's outline faint where paper was, the folds dashed. */
+.sf-pad { position: relative; width: min(100%, 22rem); justify-self: center; aspect-ratio: 1; touch-action: none; overflow: visible; }
+.sf-pad.live { cursor: crosshair; }
+.sf-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sf-svg.small { width: 45%; height: auto; justify-self: center; }
+.sf-ghost { fill: none; stroke: #6b5a4466; stroke-width: 4; stroke-dasharray: 2 14; stroke-linecap: round; }
+.sf-paper { filter: drop-shadow(0 6px 6px #0004); }
+.sf-folds line { stroke: #8a7a6399; stroke-width: 5; stroke-dasharray: 22 14; }
+.sf-cutting { fill: none; stroke: var(--ink); stroke-width: 6; stroke-dasharray: 18 10; stroke-linecap: round; }
+/* a bit the scissors cut off drops out of the card and fades */
+.sf-drop { pointer-events: none; transform-box: fill-box; transform-origin: center; animation: sf-drop 1.1s cubic-bezier(0.5, 0, 0.9, 0.6) forwards; }
+@keyframes sf-drop { to { transform: translateY(60%) rotate(18deg); opacity: 0; } }
+.sf-tools .muted { color: #7a6a55; margin: 0; }
+
+/* The TV: one snowflake unfolding big in the middle, then all of them hanging and falling slowly. */
+.sf-stage { display: grid; place-items: center; overflow: hidden; padding-bottom: 8vh; }
+.sf-flake { display: block; width: 100%; height: 100%; overflow: visible; }
+/* the glow and shadow on the whole snowflake, not each wedge, so the folds don't show a seam */
+.sf-flake { filter: drop-shadow(0 0 18px #fff6) drop-shadow(0 10px 14px #0008); }
+.sf-flake .sf-paper { filter: none; }
+.sf-copy { transition: transform var(--fan, 1.8s) cubic-bezier(0.45, 0, 0.2, 1); }
+.sf-one { display: grid; justify-items: center; gap: 2vh; margin: 0; width: 66vh; }
+.sf-one .sf-flake { width: 66vh; height: 66vh; }
+.sf-stage figcaption { display: grid; justify-items: center; gap: 0.6vh; }
+.sf-stage figcaption span {
+  background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.2rem 1rem; font-family: var(--typewriter);
+  font-size: clamp(1rem, 2.6vmin, 2rem); letter-spacing: 0.05em; box-shadow: 0 3px 8px #000a; animation: hang 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+}
+.sf-stage figcaption .length { font-size: clamp(0.8rem, 2vmin, 1.5rem); }
+.sf-line { display: grid; grid-template-columns: repeat(var(--cols), var(--sf)); gap: 3vh 4vw; justify-content: center; align-items: start; }
+.sf-cell { margin: 0; display: grid; justify-items: center; gap: 1vh; animation: sf-fall 3.2s cubic-bezier(0.25, 0.6, 0.35, 1) backwards; animation-delay: calc(var(--i) * 0.45s); }
+.sf-hang { position: relative; width: var(--sf); height: var(--sf); animation: sf-sway 6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.3s); }
+.sf-cell.won figcaption .name { box-shadow: 0 0 0 4px var(--gold-bright), 0 0 32px var(--gold); }
+@keyframes sf-fall { from { transform: translateY(-110vh) rotate(-40deg); } }
+@keyframes sf-sway { from { transform: translateY(-1.2vh) rotate(calc(var(--sway) * 6deg - 4deg)); } to { transform: translateY(1.2vh) rotate(calc(var(--sway) * 6deg + 4deg)); } }
+/* the gold 5 tile stamped on the winner (tm-party-games' Median duck and snake) */
+.five {
+  position: absolute; z-index: 3; display: grid; place-items: center; font-family: var(--typewriter); font-weight: bold; line-height: 1; pointer-events: none;
+  top: 50%; left: 50%; width: clamp(2.4rem, 7vmin, 6rem); aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-6deg);
+  background: var(--gold-gradient); border: 3px solid var(--gold-edge); border-radius: 8px; color: var(--ink); font-size: clamp(1.6rem, 5vmin, 4.2rem);
+  box-shadow: 0 6px 14px #000a; animation: stamp-in 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; animation-delay: 3.6s;
+}
+@keyframes stamp-in { from { transform: translate(-50%, -50%) scale(2.2) rotate(0deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sf-copy, .sf-drop, .sf-cell, .sf-hang, .five, .sf-stage figcaption span { animation: none; transition: none; }
+  .sf-drop { display: none; }
+}
