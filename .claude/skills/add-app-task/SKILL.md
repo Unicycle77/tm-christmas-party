@@ -5,7 +5,7 @@ description: Use when building a new app task (game) for the Taskmaster party ap
 
 # Add an app task
 
-An app task is a game in `src/games/<id>/` that the host starts from Run of show and that plays across the three screens. The model to copy is Flipchart's first commit (`git show --stat 69f18ca`): it touched every place listed here in one change. The completed-party lock came later (`git show --stat 51a778c`).
+An app task is a game in `src/games/<id>/` that the host starts from Run of show and that plays across the three screens. The model to copy is Flipchart's first commit in tm-party-games, where the app was ported from (`git show --stat 69f18ca` in a clone of that repo): it touched every place listed here in one change. The completed-party lock came later (`git show --stat 51a778c` there).
 
 Design comes first. Use the pair-design-feature skill to frame the task, rank its scenarios and agree on each moment. Do not start this checklist until the moments are agreed.
 

@@ -1,0 +1,13 @@
+[
+  {
+    "origin": [
+      "https://tm-christmas-party.web.app",
+      "https://tm-christmas-party.firebaseapp.com",
+      "http://localhost:5173"
+    ],
+    "method": [
+      "GET"
+    ],
+    "maxAgeSeconds": 3600
+  }
+]

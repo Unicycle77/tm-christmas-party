@@ -4,13 +4,13 @@ Ideas for the app tasks in TM Christmas Party. We'll build five, so these are mo
 
 Status: the first five are decided (2026-12-20) and are the first five we build, in this order. The rest stay here to revisit. Nothing is designed or built yet: each one still goes through the pair-design-feature skill before the add-app-task checklist.
 
-**Build effort** assumes the app has already been ported from tm-party-games (this repo has the rules and patterns, not the app code yet):
+**Build effort** is on top of the app ported from tm-party-games, so every sibling below is in this repo:
 
 - **S**: a day or so. Mostly a reskin of an existing sibling game.
 - **M**: two or three days. New screen pieces on top of something the app already does (the drawing core, photo uploads, the clock, measured scoring).
 - **L**: a new capability the app doesn't have yet (phone motion sensors, two phones acting at the same moment, physics).
 
-**Sibling** is the existing game in tm-party-games to copy the shape of (see the table in `.claude/skills/add-app-task/SKILL.md`).
+**Sibling** is the existing game to copy the shape of (see the table in `.claude/skills/add-app-task/SKILL.md`).
 
 ## The first five (decided)
 
