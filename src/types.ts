@@ -1,5 +1,5 @@
 /** Every game a session can play. The players are shared; each game keeps its own submissions. */
-export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "snowflake", "bells", "gingerbread", "cracker"] as const;
+export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "snowflake", "bells", "gingerbread", "cracker", "twelveDays"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 /** What can be on the task list as an app game: a game, or the light (which runs all evening, so it's never started). */
 export type TaskGame = GameId | "light";
@@ -7,13 +7,16 @@ export type TaskGame = GameId | "light";
 /**
  * What the main screen is showing. Only host / first-player may write this.
  * "list" = the lobby. "curtain" = the curtain between contestants (with the portrait, if any). The other steps belong to the active game; a step without a uid shows everyone
- * ("grid" = everyone's photo; "envelopes" = Secret Tasks; "snowflakes" = Snowflake's unfold, one guest at a time, then all hanging; "bells" = Ring the bells; "biscuits" = Gingerbread's trays out of the oven).
+ * ("grid" = everyone's photo; "envelopes" = Secret Tasks; "snowflakes" = Snowflake's unfold, one guest at a time, then all hanging; "bells" = Ring the bells; "biscuits" = Gingerbread's trays out of the oven;
+ * "days" = The twelve days' song and its board).
  * "scoreboard" belongs to no game: the party's scoreboard, which can go up whatever game is on. Nor does "tasktext":
  * a task's text on the paper task card (`task` says which).
  */
 export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "rules" | "photo" | "grid" | "envelopes" | "snowflakes" | "bells" | "biscuits"
   /** Christmas cracker: the two guests pulling, on the big screen. */
-  | "cracker";
+  | "cracker"
+  /** The twelve days: the song and its board. */
+  | "days";
 
 export interface Display {
   uid?: string;
@@ -31,6 +34,8 @@ export interface Display {
   out?: number;
   /** "biscuits": the icing is measured on screen, every biscuit together, most iced first. */
   numbers?: boolean;
+  /** "days": one day's photos on their own, big, after the song (1 to 12), so the host can count them with the room. */
+  day?: number;
   step: Step;
 }
 
@@ -140,6 +145,22 @@ export interface BellsRound {
   doneAt?: number;
   /** The latest ring, for the bell that swings on the stage and the host's copy: right or wrong, and the note it played (for extra screens). */
   last?: { key: string; i: number; ok: boolean; note: string };
+}
+
+/**
+ * The twelve days: every guest is dealt a day of Christmas ("day7" is seven swans a-swimming) and sends one photo of it,
+ * staged with that many things. Keys are "day1" to "day12" (numbered keys would make the database store a list).
+ */
+export interface TwelveDaysData {
+  /** Who has which day, by guest: one each, and a second for some when the host deals out the days nobody got. */
+  dealt?: Record<string, Record<string, true>>;
+  /** Each guest's photo of each of their days (a download URL), by guest then day. */
+  media?: Record<string, Record<string, string>>;
+  /**
+   * The song on the big screen: `at` is when its first note rings (database time), so every screen is at the same line.
+   * Skipping ahead moves `at` back. `stopped`: the host stopped it before the end. Once sung, the guests' photos are final.
+   */
+  sing?: { at: number; stopped?: true };
 }
 
 /** Kept outside the session (at bellsSecrets/{code}) so only the host and the main screen can read it: each bell's note. */
@@ -524,6 +545,7 @@ export interface Session {
     gingerbread?: DrawingData;
     /** Christmas cracker: the pull on now, and who has won and worn what all night (see `CrackerData`). */
     cracker?: CrackerData;
+    twelveDays?: TwelveDaysData;
   };
   display?: Display;
   /** Set once the host has started a first game: from then on, "no game" means between games, not the welcome. */

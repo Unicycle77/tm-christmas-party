@@ -49,3 +49,12 @@
 .gb-sheet .gb-bag::before { width: 1.8rem; height: 1.8rem; }
 .gb-sheet .gb-cell figcaption span { font-size: 0.8rem; padding: 0.1rem 0.5rem; }
 .gb-sheet .gb-biscuit .five { width: 2rem; font-size: 1.3rem; }
+.td-sheet { display: grid; grid-template-columns: 230px auto; gap: 14px; align-items: start; }
+.td-sheet .td-mine-gift { font-size: 1.2rem; }
+.td-sheet .td-tag { padding: 22px 22px 14px; }
+.td-sheet .td-tag::before { top: 10px; width: 12px; height: 12px; }
+.td-sheet .td-tag-n { font-size: 3.4rem; margin-top: 8px; }
+.td-sheet .td-tag-from { font-size: 1rem; }
+.td-sheet .td-days li { height: 26px; font-size: 0.85rem; grid-template-columns: 2em 1fr; padding: 0 8px; }
+.td-sheet .td-days li.now { transform: translateX(-6px) scale(1.04); }
+.td-sheet .td-missing { font-size: 1rem; padding: 14px 16px; max-width: none; }

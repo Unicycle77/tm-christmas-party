@@ -406,6 +406,20 @@ function Sheet() {
             <Cap>The plate (<code>Biscuit</code> with <code>plate</code>, <code>.gb-plate</code>): one gingerbread person, a fixed outline on a white plate, iced with one fat piping bag of white icing (<code>.gb-bag</code> where the swatches would be) and ↶ Undo. Measured against the outline: the share iced, and any icing past its edge is on the plate</Cap>
             <Cap>On the stage: a baking tray of three (<code>.gb-tray</code>, parchment in a steel rim) slides up out of the oven's glow; then every biscuit together, most iced first (<code>.gb-line</code>), the most iced glowing gold with its 5, icing on the plate ringed in <code>--bulb-red</code> (<code>.gb-smear</code>) and labelled DQ</Cap>
           </Sec>
+          <Sec title="The twelve days" note="phone · stage">
+            <div className="td-sheet">
+              <div className="slot guest-card"><div className="td-mine"><p className="td-mine-day">Day 4</p><p className="td-mine-gift">Four calling birds</p><p className="slot-hint">One photo, with exactly 4 of something.</p></div></div>
+              <div className="td-tag"><span className="td-tag-n">7</span><span className="td-tag-from">from Greg</span></div>
+              <ol className="td-days">
+                <li className="later"><span className="td-n">8</span><span className="td-gift">maids a-milking</span></li>
+                <li className="now"><span className="td-n">7</span><span className="td-gift">swans a-swimming</span></li>
+                <li><span className="td-n">6</span><span className="td-gift">geese a-laying</span></li>
+              </ol>
+              <p className="td-missing">Tom didn't bring the lords.</p>
+            </div>
+            <Cap>The phone: the dealt day big in typewriter (<code>.td-mine-gift</code>), under its burgundy day number, then Photos' take-or-choose buttons. A second day sits under a dashed rule on the same card</Cap>
+            <Cap>On the stage, while the carol rings: the verse's new day as a paper gift tag (<code>.td-tag</code>), then each day's photo in the gold frame as its line comes round; down the side the twelve days (<code>.td-days</code>), days to come faded, the line being sung pressed in gold. A day with no photo is a tilted paper notice (<code>.td-missing</code>)</Cap>
+          </Sec>
           <Sec title="QR codes &amp; help">
             <div className="pair" style={{ alignItems: "end" }}>
               <figure className="join-qr"><QRCodeSVG value="https://example.com/play" style={{ width: 150, height: 150 }} /><figcaption style={{ fontSize: "1.1rem" }}>Players scan here</figcaption></figure>

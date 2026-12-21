@@ -1219,6 +1219,76 @@ button.handbell:focus-visible { outline: 2px solid var(--gold-bright); outline-o
   .gb-tray, .gb-line .gb-cell, .gb-biscuit .five, .gb-biscuit .plus-one, .gb-cell.won figcaption .name { animation: none; }
 }
 
+/* ---- The twelve days: a dealt day and its photo on the phone; the carol on the TV, a line at a time, then all twelve on one board ---- */
+.td-mine { display: grid; gap: 0.4rem; }
+.td-mine + .td-mine { border-top: 1px dashed var(--gold-dark); padding-top: 0.8rem; margin-top: 0.2rem; }
+.td-mine p { margin: 0; }
+.td-mine-day { color: var(--burgundy); font-weight: bold; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
+/* the dealt day, big, like the words in a Secret Task's envelope */
+.td-mine-gift { font-family: var(--typewriter); color: #1f1a14; font-size: 1.55rem; line-height: 1.15; }
+.td-mine > .ph { width: 100%; aspect-ratio: 4 / 3; display: grid; place-items: center; background: #000; color: var(--muted); font-family: var(--typewriter); border: 3px dashed var(--gold); border-radius: 2px; }
+.td-round { display: grid; gap: 0.7rem; }
+.td-round > .muted, .td-round > .box-wait { margin: 0; }
+.td-rows b, .td-round .picker b { display: inline-block; min-width: 1.6em; font-family: var(--typewriter); }
+
+.td-stage { display: grid; grid-template-rows: auto 1fr; padding: 3vh 3vw 2vh; gap: 2vh; overflow: hidden; }
+.td-verse { margin: 0; text-align: center; font-family: var(--typewriter); font-weight: normal; color: var(--gold-bright); font-size: clamp(1.5rem, 4.6vmin, 3.4rem); line-height: 1.15; text-shadow: 0 3px 0 #0008; }
+.td-verse b { color: var(--fg); font-weight: normal; }
+.td-verse span { display: block; font-size: 0.7em; color: var(--muted); }
+.td-floor { display: grid; grid-template-columns: 1fr auto; gap: 3vw; min-height: 0; align-items: center; }
+.td-now { display: grid; justify-items: center; align-content: center; gap: 2vh; min-height: 0; animation: td-pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards; }
+@keyframes td-pop { from { opacity: 0; transform: scale(0.9) rotate(-1.5deg); } }
+.td-photos { display: flex; gap: 2vw; justify-content: center; align-items: center; }
+/* a photo in the gold frame, kept whole (never cropped) */
+.td-pic {
+  --bw: clamp(14px, 3.6vmin, 48px);
+  border: var(--bw) solid transparent; border-image: url("./assets/frame.png") 100 / var(--bw) round;
+  background: #1a0f08; background-clip: padding-box; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.7)); line-height: 0;
+}
+.td-pic img { display: block; max-height: 58vh; max-width: 62vw; object-fit: contain; }
+.td-photos.two .td-pic img { max-width: 30vw; }
+.td-caption, .td-missing {
+  margin: 0; background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.3rem 1.3rem;
+  font-family: var(--typewriter); font-size: clamp(1.1rem, 3.2vmin, 2.4rem); box-shadow: 0 4px 10px #000a; text-align: center;
+}
+.td-caption span { color: var(--burgundy); }
+/* a day nobody brought: a paper notice where the photo would hang, tilted */
+.td-missing { padding: 4vh 3vw; transform: rotate(-1.5deg); max-width: 50vw; font-size: clamp(1.3rem, 4.2vmin, 3.2rem); }
+.td-missing.small { padding: 1.2vh 0.8vw; font-size: clamp(0.8rem, 1.8vmin, 1.3rem); max-width: none; transform: rotate(-1deg); }
+/* the verse's new day, still wrapped: a paper gift tag on a gold string */
+.td-tag {
+  position: relative; display: grid; justify-items: center; gap: 1vh; padding: 5vh 5vw 4vh; background: var(--paper); color: var(--ink);
+  border: 3px solid var(--gold-dark); border-radius: 1vh 1vh 1vh 1vh; transform: rotate(-3deg); box-shadow: 0 10px 24px #000c;
+  clip-path: polygon(14% 0, 86% 0, 100% 18%, 100% 100%, 0 100%, 0 18%);
+}
+.td-tag::before { content: ""; position: absolute; top: 3vh; left: 50%; width: 3vh; height: 3vh; transform: translateX(-50%); border-radius: 50%; box-shadow: inset 0 0 0 0.5vh var(--gold-dark); background: #1a0f08; }
+.td-tag-n { font-family: var(--typewriter); font-size: clamp(4rem, 22vmin, 14rem); line-height: 1; color: var(--burgundy); margin-top: 3vh; }
+.td-tag-from { font-family: var(--typewriter); font-size: clamp(1.2rem, 4vmin, 3rem); }
+/* down the side: twelve at the top, the days still to come faded, the line being sung pressed in gold */
+.td-days { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6vh; align-self: center; }
+.td-days li {
+  display: grid; grid-template-columns: 2.2em 1fr 3.2vh; align-items: center; gap: 0.6vw; height: 4.6vh; padding: 0 0.8vw;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); font-family: var(--typewriter); font-size: clamp(0.8rem, 2vmin, 1.4rem);
+  box-shadow: 0 3px 6px #0008; white-space: nowrap; transition: opacity 0.4s, transform 0.2s;
+}
+.td-days li.later { opacity: 0.3; }
+.td-days li.now { background: var(--gold-gradient); border-color: var(--gold-edge); transform: translateX(-1.2vw) scale(1.06); }
+.td-days .td-n { color: var(--burgundy); font-weight: bold; text-align: right; }
+.td-days li.now .td-n { color: var(--ink); }
+.td-days img { width: 3.2vh; height: 3.2vh; object-fit: cover; border: 1px solid var(--gold-dark); }
+/* after the song: all twelve in two rows of six, each framed with its number and who brought it */
+.td-board-stage { grid-template-rows: auto 1fr; }
+.td-title { margin: 0; text-align: center; font-family: var(--typewriter); font-weight: normal; color: var(--gold-bright); font-size: clamp(1.6rem, 5vmin, 3.6rem); text-shadow: 0 3px 0 #0008; }
+.td-board { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3vh 1.6vw; align-content: center; }
+.td-board li { display: grid; justify-items: center; gap: 1vh; animation: hang 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; animation-delay: calc(var(--i) * 90ms); }
+.td-board .td-cell { height: 27vh; width: 100%; display: flex; gap: 0.5vw; align-items: center; justify-content: center; }
+.td-board .td-pic { --bw: clamp(10px, 2.2vmin, 28px); min-width: 0; }
+.td-board .td-pic img { max-height: calc(27vh - 2 * var(--bw)); max-width: calc(14vw - 2 * var(--bw)); }
+.td-board .td-cell:has(.td-pic + .td-pic) .td-pic img { max-width: calc(7vw - 2 * var(--bw)); }
+.td-label { margin: 0; background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.1rem 0.7rem; font-family: var(--typewriter); font-size: clamp(0.8rem, 1.9vmin, 1.4rem); box-shadow: 0 3px 8px #000a; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.td-label b { color: var(--burgundy); }
+@media (prefers-reduced-motion: reduce) { .td-now, .td-board li { animation: none; } .td-days li { transition: none; } }
+
 /* ---- Useless conversions (📏): a measurement in, the useless unit closest to a round number out ---- */
 .converter .choices.tasks button { flex-basis: 100%; text-align: left; }
 .converter .choices.tasks .muted { color: #7a6a55; }
