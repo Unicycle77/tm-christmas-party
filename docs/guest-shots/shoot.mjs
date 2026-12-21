@@ -58,6 +58,15 @@ const SHOTS = {
   "light-host-left-over": ["host-light-left-over"],
   "light-host-trouble": ["host-light-trouble"],
   "light-host-trouble-fix": ["host-light-trouble-fix", "", async (p) => { await p.getByRole("button", { name: "Next: the Hue lamp" }).click(); }],
+  // Ring the bells: Sam's phone mid-go, Greg's phone watching, the big screen mid-go and done, and the host's setup, go, finish and locked page
+  "bells-guest-up": ["bells-up"],
+  "bells-guest-watch": ["bells-watch", "&who=greg"],
+  "bells-main": ["tv-bells"],
+  "bells-main-done": ["tv-bells-done"],
+  "bells-host-setup": ["host-bells-setup", "", async (p) => { await p.getByRole("button", { name: /^Sam/ }).first().click(); }],
+  "bells-host-go": ["host-bells"],
+  "bells-host-done": ["host-bells-done"],
+  "bells-host-locked": ["host-bells-locked", "", async (p) => { await p.getByRole("button", { name: /Start Ring the bells/ }).click(); }],
   "run-of-show-host": ["host-run"],
   "run-of-show-host-arrivals": ["host-arrivals"],
   // the Up next card for a task that opens with a sting from the Transitions folder

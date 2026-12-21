@@ -1,5 +1,5 @@
 /** Every game a session can play. The players are shared; each game keeps its own submissions. */
-export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize"] as const;
+export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "bells"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 /** What can be on the task list as an app game: a game, or the light (which runs all evening, so it's never started). */
 export type TaskGame = GameId | "light";
@@ -7,11 +7,11 @@ export type TaskGame = GameId | "light";
 /**
  * What the main screen is showing. Only host / first-player may write this.
  * "list" = the lobby. "curtain" = the curtain between contestants (with the portrait, if any). The other steps belong to the active game; a step without a uid shows everyone
- * ("grid" = everyone's photo; "envelopes" = Secret Tasks).
+ * ("grid" = everyone's photo; "envelopes" = Secret Tasks; "bells" = Ring the bells).
  * "scoreboard" belongs to no game: the party's scoreboard, which can go up whatever game is on. Nor does "tasktext":
  * a task's text on the paper task card (`task` says which).
  */
-export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "rules" | "photo" | "grid" | "envelopes";
+export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "rules" | "photo" | "grid" | "envelopes" | "bells";
 
 export interface Display {
   uid?: string;
@@ -107,6 +107,33 @@ export interface SecretTasks {
   /** Players who have opened their envelope at least once (written by the player's phone). */
   seen?: Record<string, true>;
 }
+
+/** One ring of a handbell, by the player's phone: which bell (0–15, row by row) and when (server time). */
+export interface BellsPress { i: number; at: number }
+
+/**
+ * A go at Ring the bells: one player rings 16 handbells to play a carol's first line, in order. Which note is on
+ * which bell is secret (see `BellsSecret`): the player only sends rings, and the main screen, which can read the
+ * secret, plays each one and checks it. A wrong note starts the line again.
+ */
+export interface BellsRound {
+  player: string;
+  /** The carol's id (see games/bells/carols.ts). */
+  carol: string;
+  /** When the go was set up (tells goes and restarts apart). */
+  startedAt: number;
+  presses?: Record<string, BellsPress>;
+  /** Written by the main screen as it checks each ring: notes right so far, wrong notes, and the first and last ring's time. */
+  progress?: number;
+  mistakes?: number;
+  firstAt?: number;
+  doneAt?: number;
+  /** The latest ring, for the bell that swings on the stage and the host's copy: right or wrong, and the note it played (for extra screens). */
+  last?: { key: string; i: number; ok: boolean; note: string };
+}
+
+/** Kept outside the session (at bellsSecrets/{code}) so only the host and the main screen can read it: each bell's note. */
+export interface BellsSecret { board: string[] }
 
 /**
  * The light, which runs all evening alongside the games: a computer at /light watches the room and
@@ -428,6 +455,8 @@ export interface Session {
      * id → uid; the main screen turns each into a dealt task) and the reveal.
      */
     secretTasks?: { pile?: Record<string, PileSpot>; picks?: Record<string, string>; reveal?: SecretReveal };
+    /** Ring the bells: the go on now (the board is secret, at bellsSecrets/{code}) and who has had a go. */
+    bells?: { round?: BellsRound; played?: Record<string, boolean> };
   };
   display?: Display;
   /** Set once the host has started a first game: from then on, "no game" means between games, not the welcome. */

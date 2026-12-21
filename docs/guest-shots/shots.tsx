@@ -57,6 +57,9 @@ const env = (n: number) => {
   return Object.fromEntries(Array.from({ length: n }, (_, i) => [`e${i}`, { x: 6 + rnd() * 78, y: 4 + rnd() * 76, r: Math.round(rnd() * 70 - 35) }]));
 };
 
+// Ring the bells' table for Sam's go: Jingle Bells' C, D, E and G among twelve decoys.
+const BELLS_BOARD = ["A4", "E4", "C#5", "G4", "F4", "D#4", "C4", "A#3", "B4", "D4", "F#4", "G#4", "A3", "D5", "B3", "F5"];
+
 function build() {
   const ids = Object.keys(people);
   // Mid-arrival for the pixelate shots: Alex, Greg and Priya are in; Mei, Sam and Tom (no headshot yet) aren't.
@@ -213,6 +216,31 @@ function build() {
     // A live task with one part: the same two rows, "The task" in place of Part 1.
     case "host-plan": case "host-plan-crop": case "host-plan-cropped": case "host-crop": case "host-plan-add": case "host-plan-ipad": case "host-plan-edit": case "host-plan-pile": case "host-adhoc": set("begun", true); break;
     case "host-plan-pin": set("hostPin", true); break;
+    // Ring the bells, as task 6: Sam at the bells, ringing Jingle Bells. On his phone, on Greg's, on the big screen and on the
+    // host's page: mid-go (7 of 11 notes, 1 restart), and done (41.7 s, 2nd fastest after Greg). Before a go, the host's setup
+    // with Alex and Greg already played; and the morning after, the party locked.
+    case "bells-up": case "bells-watch": case "tv-bells": case "tv-bells-done": case "host-bells": case "host-bells-done": case "host-bells-setup": case "host-bells-locked": {
+      picked(); set("begun", true);
+      tasks.t6 = { order: 6, game: "bells", results: { alex: 52300, greg: 38900 } };
+      if (shot.startsWith("bells")) q.set("later", "1");
+      const done = shot.endsWith("done");
+      if (shot === "host-bells-locked") {
+        Object.assign(tasks.t6 as object, { results: { alex: 52300, greg: 38900, mei: 61200, priya: 47800, sam: 41700, tom: 75400 } });
+        Object.assign(session.scoreboard as object, { locked: new Date(2026, 11, 19, 23, 40).getTime() });
+        g.bells = { played: Object.fromEntries(Object.keys(people).map((id) => [id, true])) };
+        break;
+      }
+      task("bells");
+      g.bells = { played: { alex: true, greg: true, ...(shot === "host-bells-setup" ? {} : { sam: true }) } };
+      if (shot === "host-bells-setup") break;
+      const now = Date.now();
+      g.bells.round = done
+        ? { player: "sam", carol: "jingle", startedAt: 1, progress: 11, mistakes: 2, firstAt: now - 42100, doneAt: now - 400, last: { key: "r20", i: 1, ok: true, note: "E4" } }
+        : { player: "sam", carol: "jingle", startedAt: 1, progress: 7, mistakes: 1, firstAt: now - 23400, last: { key: "r9", i: 1, ok: true, note: "E4" } };
+      if (done) Object.assign(tasks.t6 as object, { results: { alex: 52300, greg: 38900, sam: 41700 } });
+      set("display", { step: "bells" });
+      break;
+    }
     // Photos: the most festive thing is on, and three entries are in.
     case "host-app-game":
       picked(); task("photos"); g.photos!.task = "t2"; set("begun", true);
@@ -386,6 +414,8 @@ if (joined && shot.startsWith("checkin")) {
 }
 if (shot === "checkin-list" || shot === "checkin-confirm") localStorage.setItem("ba.playCode", shot === "checkin-list" ? "" : "");
 if (shot.startsWith("host-")) { localStorage.setItem("ba.remoteCode", CODE); localStorage.setItem("ba.hostTab", JSON.stringify(shot === "host-run" || shot === "host-run-handover" || shot === "host-run-transition" || shot === "host-run-transition-missing" || shot === "host-haul" || shot === "host-arrivals" || shot === "host-reset" || shot === "host-lock-offer" || shot === "host-locked" ? { view: "show" } : shot === "host-locked-points" ? { view: "task", task: "t6" } : shot === "host-locked-plan" ? { view: "plan" } : shot === "host-app-game" ? { view: "task", task: "t2" } : shot === "host-sting" || shot === "host-sting-held" || shot === "host-replay" ? { view: "task", task: "t6" } : shot === "host-edit-transition" || shot === "host-edit-transition-try" ? { view: "edit", task: "t6" } : shot === "host-adhoc" ? { view: "task", task: "adhoc" } : shot === "host-secret" ? { view: "tasks" } : shot === "host-secret-title" ? { view: "task", task: "t4" } : shot === "host-secret-edit" ? { view: "edit", task: "t4" } : shot === "host-parts-edit" ? { view: "edit", task: "t6" } : shot.startsWith("host-parts") ? { view: "task", task: "t6" } : shot.startsWith("host-onepart") ? { view: "task", task: "t7" } : shot === "host-edit-arrival" ? { view: "edit", task: "t0" } : shot === "host-plan-edit" ? { view: "edit", task: "t8" } : shot.startsWith("host-plan") ? { view: "plan" } : shot === "host-crop" ? { view: "crop", contestant: "greg" } : shot === "host-prize" || shot === "host-points" || shot === "host-prize-before" ? { view: "task", task: "t3" } : shot === "host-photos" ? { view: "task", task: "t2" } : shot === "host-headshot" ? { view: "task", task: "t1" } : shot === "host-light-flash" ? { view: "show" } : shot === "host-score-light" ? { view: "task", task: "t8" } : shot.startsWith("host-light") ? { view: "light" } : { view: "task", task: "t5" })); }
+// Ring the bells' shots open on its task page, task 6.
+if (shot.startsWith("host-bells")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
 // The ⏱ clock's shots open on ⏱ (the task page for one), with the task they came from behind it.
 if (/^host-(cd|sw)-/.test(shot)) {
   localStorage.setItem("ba.hostTab", JSON.stringify(shot === "host-cd-task" || shot === "host-cd-stuck" ? { view: "task", task: "t6" } : shot === "host-cd-turns" ? { view: "task", task: "t8" } : shot === "host-cd-untimed" ? { view: "task", task: "t7" } : shot === "host-cd-limit-edit" || shot === "host-cd-limit-summary" ? { view: "edit", task: "t6" } : { view: "clock" }));
@@ -396,7 +426,7 @@ if (shot === "alone-convert") localStorage.setItem("ba.convertSystem", "imperial
 if (shot.startsWith("start-host")) localStorage.setItem("ba.recentRemote", JSON.stringify([{ code: CODE, at: Date.now() - 2 * 86400000, name: "Christmas party" }]));
 // The iPad at home after the host's iPhone took the remote, in the car, with the pin.
 if (shot === "start-host-taken") localStorage.setItem("ba.remoteTakenOver", JSON.stringify({ code: CODE, name: "Christmas party" }));
-seed({ ...(shot === "host-plan-pin" ? { pins: { [CODE]: "4821" } } : {}), sessions: { [CODE]: session }, secretTasks: { [CODE]: secret } });
+seed({ ...(shot === "host-plan-pin" ? { pins: { [CODE]: "4821" } } : {}), sessions: { [CODE]: session }, secretTasks: { [CODE]: secret }, bellsSecrets: { [CODE]: { board: BELLS_BOARD } } });
 if (shot === "checkin-list" || shot === "checkin-confirm" || shot === "join-locked") history.replaceState(null, "", `?code=${CODE}&shot=${shot}`);
 
 const root = createRoot(document.getElementById("root")!);

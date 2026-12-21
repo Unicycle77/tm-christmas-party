@@ -331,3 +331,16 @@ A completed party (2026-10-28, the same last night: Priya won the tiebreaker, he
 | `lock-guest-home.jpg` | Sam's phone: "The party is over. Thanks for playing!" under his name tag; the to-do list with "Prize photos · presented · + add more" |
 | `lock-guest-prize-add.jpg` | Sam adding to his presented prize: "Prize task · presented", "Add to your prize"; the goat and jerky flowers already sent (no ✕, no ≡, the ★ stays), the sock puppet new with ✕; "🔒 The party is completed. New photos join the end of your prize, and can't be taken off once they're sent.", gold "Add 1 photo" |
 | `lock-guest-join.jpg` | A new phone on the party's code: "Christmas party is over, so nobody new can join.", "Here on another phone? Tap your name tag." and only the checked-in guests' faded tags |
+
+Ring the bells (task 6 on the run of show, `docs/guest-shots`: `bells-*`): Sam at the bells, ringing Jingle Bells, after Alex and Greg have had their goes (party ABCD, 2026-12-21):
+
+| File | What it shows |
+|---|---|
+| `bells-guest-up.jpg` | Sam's phone mid-go: "You're up! Ring the carol on the big screen.", the card "Task 6 of 8 · Ring the bells" titled "Jingle Bells", the line's words with "Jingle bells, jingle bells, jingle" gold, the bell table (blank bells) and "⏱ 0:23… Keep ringing!" |
+| `bells-guest-watch.jpg` | Greg's phone meanwhile: "Sam is at the bells. Listen to the big screen." |
+| `bells-main.jpg` | The big screen mid-go: "Jingle Bells" and its words, five gold; the table with the latest bell glowing; Sam on paper, the clock at 0:23, "7 of 11 notes", "1 restart" |
+| `bells-main-done.jpg` | The big screen once the line is done: every word gold, the clock stopped at 0:41.7, "2 restarts" and the ✓ Done stamp |
+| `bells-host-setup.jpg` | The task's page before a go: "1. Who rings?" (Alex and Greg "played", Sam picked), "2. Which carol?" with Jingle Bells chosen and its notes, gold "Start Ring the bells", and Points: "Fastest wins · times from the bells · 2 of 6 played" |
+| `bells-host-go.jpg` | The same page mid-go: "Sam at the bells", the carol's notes, "⏱ 0:23… · 7 of 11 notes · 1 restart", "Let me ring the bells" off, the host's copy of the table with each note on a tag, ↺ Restart and Next go |
+| `bells-host-done.jpg` | Sam's go done: "✓ Done in 0:41.7, with 2 restarts.", "Saved for the scoreboard: 2nd fastest of 3 so far.", and his time on the points rows (Greg 0:38.9 first) |
+| `bells-host-locked.jpg` | The morning after, the party locked: everyone's time, faded, "· 🔒 locked"; tapping Start says "🔒 The party is completed, so Ring the bells stays as it ended. Unlock Ring the bells to start it again." |
