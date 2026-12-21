@@ -8,6 +8,7 @@ import { headshotsGame } from "./headshots";
 import { photos } from "./photos";
 import { prize } from "./prize";
 import { secretTasks } from "./secretTasks";
+import { twelveDays } from "./twelveDays";
 
 /**
  * What a game plugs into the shared screens. The session, its players, the lobby, the jukebox and
@@ -85,7 +86,7 @@ export interface Game {
 }
 
 /** In the order the game picker shows them. */
-export const GAMES: Record<GameId, Game> = { photos, secretTasks, headshots: headshotsGame, prize, bells, gingerbread };
+export const GAMES: Record<GameId, Game> = { photos, secretTasks, headshots: headshotsGame, prize, bells, gingerbread, twelveDays };
 
 /** The games on the game picker (the rest only start from the scoreboard's task list). */
 export const PICKER_GAMES = Object.values(GAMES).filter((g) => !g.scoreboardOnly);

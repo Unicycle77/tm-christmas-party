@@ -269,6 +269,32 @@ const SHOTS = {
     await p.getByRole("button", { name: /^Bonus points for Greg/ }).click(); await p.evaluate(() => window.scrollTo(0, 0));
   }],
   "gingerbread-host-locked": ["host-gb-locked"],
+  // The twelve days, from the ABCD party (docs/guest-shots/twelve-days.ts). Sam's phone: waiting for a day, dealt one, a photo
+  // picked, a second day dealt, both sent, the song on. The TV: the task card, the song's gift tag, a line (Greg's six
+  // swans), five gold rings in the last verse, the board, and Greg's swans up to count. The host: deal, second days, ready,
+  // singing, counting, and the locked party.
+  "twelve-days-guest-wait": ["td-wait"],
+  "twelve-days-guest-dealt": ["td-one"],
+  "twelve-days-guest-picked": ["td-one", "", async (p) => {
+    const chooser = p.waitForEvent("filechooser");
+    await p.getByRole("button", { name: "Choose a photo" }).click();
+    await (await chooser).setFiles(new URL("./twelve-days/day4.jpg", import.meta.url).pathname);
+  }],
+  "twelve-days-guest-second": ["td-two"],
+  "twelve-days-guest-sent": ["td-sent"],
+  "twelve-days-guest-final": ["td-final"],
+  "twelve-days-main-collecting": ["tv-td-collect"],
+  "twelve-days-main-tag": ["tv-td-tag"],
+  "twelve-days-main-line": ["tv-td-line"],
+  "twelve-days-main-five": ["tv-td-five"],
+  "twelve-days-main-board": ["tv-td-board", "", async (p) => { await p.waitForTimeout(800); }],
+  "twelve-days-main-count": ["tv-td-day7", "", async (p) => { await p.waitForTimeout(800); }],
+  "twelve-days-host-deal": ["host-td-deal"],
+  "twelve-days-host-dealt": ["host-td-dealt"],
+  "twelve-days-host-ready": ["host-td-ready"],
+  "twelve-days-host-singing": ["host-td-singing"],
+  "twelve-days-host-count": ["host-td-count"],
+  "twelve-days-host-locked": ["host-td-locked", "", async (p) => { await p.getByRole("button", { name: /as second days/ }).click(); }],
 };
 async function openThings(p) { await p.getByRole("button", { name: /Useless conversions/ }).click(); await p.getByRole("button", { name: /a thing/ }).click(); }
 // The grid of everyone's photos waits on each photo's load event, which the in-memory data URLs don't always fire here:

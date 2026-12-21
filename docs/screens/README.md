@@ -364,3 +364,26 @@ Gingerbread (holiday task 5), from the ABCD party's Christmas night with Gingerb
 | `gingerbread-host-tray-2.jpg` | The second tray up: gold "Show the icing" (party ABCD, 2026-12-21) |
 | `gingerbread-host-icing.jpg` | "Show the icing" pressed in, the same list, and Greg's +1 for best biscuit tapped on Points (party ABCD, 2026-12-21) |
 | `gingerbread-host-locked.jpg` | The same page on the completed party: "· 🔒 locked" after the list's line and on Points; Out of the oven enters nothing while locked (party ABCD, 2026-12-21) |
+
+The twelve days (holiday task 1), from the ABCD party's Christmas night with The twelve days as task 6 of 8, drawn by `docs/guest-shots/twelve-days.ts` (a day each, then the other six as second days; Greg's seven swans are six mugs; Tom never sent his lords). The photos are drawn stand-ins (`docs/guest-shots/twelve-days/draw.py`), not real ones:
+
+| File | What it shows |
+|---|---|
+| `twelve-days-guest-wait.jpg` | Sam's phone before the host deals: "It's task time. Your day is on its way.", "The twelve days", "The host is dealing the days of Christmas. Yours will show up here." (party ABCD, 2026-12-21) |
+| `twelve-days-guest-dealt.jpg` | Dealt day 4: "Your day of Christmas", DAY 4, "Four calling birds" in big typewriter, "One photo, with exactly 4 of something.", the empty "4 things" slot, 📷 Take a photo and Choose a photo (party ABCD, 2026-12-21) |
+| `twelve-days-guest-picked.jpg` | A photo picked (four phones): "Not submitted yet. Count them: is it 4?", gold Submit, "Use a different photo" (party ABCD, 2026-12-21) |
+| `twelve-days-guest-second.jpg` | The host dealt the other six as second days: "Your days of Christmas", day 4 sent ("✓ Sent. You can swap it until the song starts."), day 11, Eleven pipers piping, under a dashed rule, still to send; "1 of 2 photos to send." (party ABCD, 2026-12-21) |
+| `twelve-days-guest-sent.jpg` | Both sent, before the song: "Photos sent. 1 thing left to do.", each day's photo with "Use a different photo" (party ABCD, 2026-12-21) |
+| `twelve-days-guest-final.jpg` | Once the song starts: the receipt, "Your days", ✓ Submitted, both photos, "🔒 Your day is in the song. Watch the big screen." (party ABCD, 2026-12-21) |
+| `twelve-days-main-collecting.jpg` | The TV while photos come in: the task's words on the paper card, "3 of 6 submitted" (party ABCD, 2026-12-21) |
+| `twelve-days-main-tag.jpg` | The song, seventh verse opening: "On the seventh day of Christmas / my true love sent to me", the paper gift tag "7 from Greg", the twelve days down the side, 8 to 12 faded (party ABCD, 2026-12-21) |
+| `twelve-days-main-line.jpg` | The seventh verse's first line: Greg's "swans" (six mugs on a bath mat) in the gold frame, "Seven swans a-swimming · Greg", day 7 pressed in gold on the side (party ABCD, 2026-12-21) |
+| `twelve-days-main-five.jpg` | The twelfth verse at "five gold rings": Alex's five bangles, every day lit, 5 in gold (party ABCD, 2026-12-21) |
+| `twelve-days-main-board.jpg` | After the song: all twelve days in two rows of six, each framed with its number and who brought it; day 10 a paper notice, "Tom didn't bring the lords." (party ABCD, 2026-12-21) |
+| `twelve-days-main-count.jpg` | The host put Greg's swans up to count: six mugs, framed, "DAY 7 · Seven swans a-swimming · Greg" (party ABCD, 2026-12-21) |
+| `twelve-days-host-deal.jpg` | The host's task page before dealing: gold "Deal the days", the twelve days, "Nobody yet" (party ABCD, 2026-12-21) |
+| `twelve-days-host-dealt.jpg` | A day each: who has which, ✓ in or waiting, gold "▶ Sing it", and further down "Deal the other 6 as second days" with "Or leave them blank: the TV says “Nobody brought the turtle doves.”" (party ABCD, 2026-12-21) |
+| `twelve-days-host-ready.jpg` | Every day dealt, every photo in but Tom's lords: gold "▶ Sing it" (party ABCD, 2026-12-21) |
+| `twelve-days-host-singing.jpg` | During the song: "On the big screen: the song", "♪ The seventh day of Christmas · 1:46 left", "⏭ Skip to the twelfth day", "⏹ Stop the song", each day with who and "count 7" (party ABCD, 2026-12-21) |
+| `twelve-days-host-count.jpg` | After the song, Greg's swans up: "On the big screen: day 7, seven swans a-swimming", gold "◫ All twelve on the big screen", day 7 pressed in (party ABCD, 2026-12-21) |
+| `twelve-days-host-locked.jpg` | The completed party: tapping "Deal the other 6 as second days" says "🔒 The party is completed, so the days stay as they were dealt. Unlock The twelve days to deal them." (party ABCD, 2026-12-21) |

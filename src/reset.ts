@@ -33,6 +33,8 @@ export async function resetScores(code: string, session: Session, guests: boolea
     "light/wrong": null,
     "games/secretTasks/reveal": null,
     "games/bells/round": null,
+    // The twelve days' song: the photos stay (they're the guests' entries, like Photos'), and can be changed again.
+    "games/twelveDays/sing": null,
   };
   for (const t of keys(board?.tasks)) for (const k of SCORED) patch[`scoreboard/tasks/${t}/${k}`] = null;
   for (const id of keys(games?.headshots?.shown)) patch[`games/headshots/shown/${id}`] = null;
@@ -57,6 +59,9 @@ export async function resetScores(code: string, session: Session, guests: boolea
       for (const uid of keys(games?.photos?.[part])) patch[`games/photos/${part}/${uid}`] = null;
     }
     if (games?.photos?.sets) patch["games/photos/sets"] = null;
+    for (const part of ["dealt", "media"] as const) {
+      for (const uid of keys(games?.twelveDays?.[part])) patch[`games/twelveDays/${part}/${uid}`] = null;
+    }
   }
 
   const secret = ((await get(ref(db(), `secretTasks/${code}`))).val() ?? {}) as SecretTasks;

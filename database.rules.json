@@ -215,13 +215,38 @@
               ".validate": false
             }
           },
+          "twelveDays": {
+            "dealt": {
+              ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+              "$uid": {
+                "$day": { ".validate": "newData.val() === true && $day.matches(/^day([1-9]|1[0-2])$/)" }
+              }
+            },
+            "media": {
+              "$uid": {
+                ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+                "$day": {
+                  ".write": "auth != null && auth.uid === $uid && !root.child('sessions').child($code).child('scoreboard').child('locked').isNumber() && !root.child('sessions').child($code).child('games').child('twelveDays').child('sing').exists() && root.child('sessions').child($code).child('games').child('twelveDays').child('dealt').child($uid).child($day).val() === true",
+                  ".validate": "newData.isString() && newData.val().length < 2000"
+                }
+              }
+            },
+            "sing": {
+              ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+              ".validate": "newData.hasChildren(['at'])",
+              "at": { ".validate": "newData.isNumber()" },
+              "stopped": { ".validate": "newData.val() === true" },
+              "$other": { ".validate": false }
+            },
+            "$other": { ".validate": false }
+          },
           "$other": {
             ".validate": false
           }
         },
         "game": {
           ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
-          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize' || newData.val() === 'bells' || newData.val() === 'gingerbread'"
+          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize' || newData.val() === 'bells' || newData.val() === 'gingerbread' || newData.val() === 'twelveDays'"
         },
         "jukebox": {
           "tracks": {

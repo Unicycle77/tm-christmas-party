@@ -568,6 +568,21 @@ Holiday backlog task 5, built on 2026-12-21 on the drawing round ported from tm-
 | Bonus | The best-biscuit bonus is the host's, on Points, and shows on the TV as the +1. | |
 | The zip | Each guest's iced biscuit on its plate, as a 1000-pixel PNG. | |
 
+## The twelve days
+
+Holiday backlog task 1, built on 2026-12-21 on Photos' upload and Secret Tasks' dealing. Designed from the backlog's pitch without a pair-design session: the user asked for the five to be started, so these are first choices, open to change on the PR.
+
+| Moment | Decision | Rejected, and why |
+|---|---|---|
+| Dealing | The host taps "Deal the days": every guest without a day gets one at random from the days nobody has (more than twelve guests: the days go round again, so two can share one, side by side on the TV). A guest who arrives late gets one on the next tap. | Guests picking an envelope like Secret Tasks: twelve envelopes for six guests is slow, and picking adds nothing to a photo task. Dealing at check-in: the task isn't on yet, and the host decides when. |
+| A small party | "Deal the other 6 as second days" gives the days nobody has, one each, to the guests with fewest. Leaving them is a choice too: the TV says "Nobody brought the turtle doves." | Always dealing all twelve: the backlog wants the blank as an option, and it's funny. |
+| The phone | The day big ("Four calling birds"), one photo with Photos' take-or-choose buttons; a second day under it on the same card. Photos can be swapped until the song starts, then they're final. | Photos' lock-and-ask-the-host: a guest staging seven mugs wants a retake, and nothing has been shown yet. |
+| The song | The main screen rings the carol itself on Ring the bells' handbells (Austin's 1909 tune, about three minutes at a brisk pace), so the app knows exactly when each line comes round and every screen agrees, read off the database's clock. The jukebox pauses for it. | A track from the music folder (the backlog's idea): the app can't know where the verses fall in someone's recording, so the photos couldn't be timed to it without the host marking every verse by hand. Worth adding later as an option with marks. |
+| The reveal | Each verse opens on a paper gift tag ("7 from Greg"), then each day's photo in the gold frame as its line is sung, counting down to the partridge, so day 1 comes back every verse. The twelve days down the side, lit up to this verse. A missing photo is a paper notice ("Tom didn't bring the lords."). | Showing every photo so far on one grid that grows: at 1.2 seconds a line, a big photo reads from the sofa, a grid of twelve doesn't. |
+| The host | "▶ Sing it" (asking first if photos are missing), "⏭ Skip to the twelfth day" for a long night, "⏹ Stop the song". After it, "◫ All twelve" and each day to put up big and count, the list reminding "count 7". | Auto-scoring the count: the app can't count mugs, and the host's "how many swans was that, Greg?" is the point. |
+| Scoring | By hand on Points, as the host likes; the task's words say a point off for a wrong count. | A built-in −1 toggle: Points already lets the host give one fewer. |
+| The zip | Each guest's photos, named "day 7 - seven swans a-swimming". | |
+
 ## Notes for building
 
 - **Box:** the host's phone opens the boxes but must never show where the object is.
