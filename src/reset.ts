@@ -1,4 +1,4 @@
-import { get, ref, update } from "firebase/database";
+import { get, ref, remove, update } from "firebase/database";
 import { db } from "./firebase";
 import { DRAW_GAMES, GUEST_PARTS, drawingOf } from "./games/drawGames";
 import type { SecretTasks, Session } from "./types";
@@ -32,11 +32,13 @@ export async function resetScores(code: string, session: Session, guests: boolea
     "light/got": null,
     "light/wrong": null,
     "games/secretTasks/reveal": null,
+    "games/bells/round": null,
   };
   for (const t of keys(board?.tasks)) for (const k of SCORED) patch[`scoreboard/tasks/${t}/${k}`] = null;
   for (const id of keys(games?.headshots?.shown)) patch[`games/headshots/shown/${id}`] = null;
   for (const id of keys(games?.prize?.presented)) patch[`games/prize/presented/${id}`] = null;
   for (const id of keys(games?.secretTasks?.picks)) patch[`games/secretTasks/picks/${id}`] = null;
+  for (const uid of keys(games?.bells?.played)) patch[`games/bells/played/${uid}`] = null;
   for (const g of DRAW_GAMES) {
     for (const k of ["startedAt", "endsAt", "closed", "heldAt"]) patch[`games/${g}/${k}`] = null;
     for (const part of GUEST_PARTS) for (const uid of keys(drawingOf(session, g)[part])) patch[`games/${g}/${part}/${uid}`] = null;
@@ -64,5 +66,7 @@ export async function resetScores(code: string, session: Session, guests: boolea
   await Promise.all([
     update(ref(db(), `sessions/${code}`), patch),
     update(ref(db(), `secretTasks/${code}`), secretPatch),
+    // Ring the bells' table for the go that was on.
+    remove(ref(db(), `bellsSecrets/${code}`)),
   ]);
 }

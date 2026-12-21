@@ -58,6 +58,15 @@ const SHOTS = {
   "light-host-left-over": ["host-light-left-over"],
   "light-host-trouble": ["host-light-trouble"],
   "light-host-trouble-fix": ["host-light-trouble-fix", "", async (p) => { await p.getByRole("button", { name: "Next: the Hue lamp" }).click(); }],
+  // Ring the bells: Sam's phone mid-go, Greg's phone watching, the big screen mid-go and done, and the host's setup, go, finish and locked page
+  "bells-guest-up": ["bells-up"],
+  "bells-guest-watch": ["bells-watch", "&who=greg"],
+  "bells-main": ["tv-bells"],
+  "bells-main-done": ["tv-bells-done"],
+  "bells-host-setup": ["host-bells-setup", "", async (p) => { await p.getByRole("button", { name: /^Sam/ }).first().click(); }],
+  "bells-host-go": ["host-bells"],
+  "bells-host-done": ["host-bells-done"],
+  "bells-host-locked": ["host-bells-locked", "", async (p) => { await p.getByRole("button", { name: /Start Ring the bells/ }).click(); }],
   "run-of-show-host": ["host-run"],
   "run-of-show-host-arrivals": ["host-arrivals"],
   // the Up next card for a task that opens with a sting from the Transitions folder
@@ -247,6 +256,29 @@ const SHOTS = {
   "snowflake-main-unfold": ["tv-sf-unfold"],
   "snowflake-main-apart": ["tv-sf-apart"],
   "snowflake-main-hanging": ["tv-sf-hang"],
+  // Gingerbread, from the ABCD party (docs/guest-shots/gingerbread.ts). Sam's phone: before the clock, halfway through icing
+  // (Send my biscuit), asking to send, and sent. The TV: the clock, the first and second trays out of the oven, every biscuit
+  // measured (Tom's icing on the plate ringed, Priya's 5, Greg's bonus). The host's task page: before, while they ice, time's
+  // up, each tap of the gold button in turn (then Greg's bonus on Points), and the same page on the completed party.
+  "gingerbread-guest-before": ["gb-before"],
+  "gingerbread-guest-icing": ["gb-icing"],
+  "gingerbread-guest-confirm": ["gb-icing", "", async (p) => { await p.getByRole("button", { name: "Send my biscuit" }).click(); }],
+  "gingerbread-guest-sent": ["gb-sent"],
+  "gingerbread-main-clock": ["tv-gb-clock"],
+  "gingerbread-main-tray": ["tv-gb-tray"],
+  "gingerbread-main-tray-2": ["tv-gb-tray2"],
+  "gingerbread-main-icing": ["tv-gb-icing"],
+  "gingerbread-host-start": ["host-gb-start"],
+  "gingerbread-host-running": ["host-gb-running"],
+  "gingerbread-host-done": ["host-gb-done"],
+  "gingerbread-host-tray": ["host-gb-done", "", async (p) => { await p.getByRole("button", { name: "▶ Out of the oven" }).click(); }],
+  "gingerbread-host-tray-2": ["host-gb-done", "", async (p) => { await p.getByRole("button", { name: "▶ Out of the oven" }).click(); await p.getByRole("button", { name: /Next tray/ }).click(); }],
+  "gingerbread-host-icing": ["host-gb-done", "", async (p) => {
+    await p.getByRole("button", { name: "▶ Out of the oven" }).click(); await p.getByRole("button", { name: /Next tray/ }).click(); await p.getByRole("button", { name: "Show the icing" }).click();
+    // Greg's bonus point for the best biscuit, on Points.
+    await p.getByRole("button", { name: /^Bonus points for Greg/ }).click(); await p.evaluate(() => window.scrollTo(0, 0));
+  }],
+  "gingerbread-host-locked": ["host-gb-locked"],
 };
 // Drags a finger across the guest's folded wedge, through points in wedge units (0 to 1000 each way).
 async function cutOnPad(p, pts) {

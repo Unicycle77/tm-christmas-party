@@ -40,7 +40,14 @@ export function onValue(r: Ref, cb: (s: Snapshot) => void) {
   queueMicrotask(() => cb(new Snapshot(r.key, read(r.path))));
   return () => listeners.delete(l);
 }
-export const onChildAdded = () => () => {};
+// Each child once, as it first appears (the ones already there first), like the real one.
+export function onChildAdded(r: Ref, cb: (s: Snapshot) => void) {
+  const seen = new Set<string>();
+  const l = { path: r.path, cb: (s: Snapshot) => { for (const [k, v] of Object.entries((s.val() as Tree | null) ?? {})) if (!seen.has(k)) { seen.add(k); cb(new Snapshot(k, v)); } } };
+  listeners.add(l);
+  queueMicrotask(() => l.cb(new Snapshot(r.key, read(r.path))));
+  return () => listeners.delete(l);
+}
 export const get = async (r: Ref) => new Snapshot(r.key, read(r.path));
 export const set = async (r: Ref, v: unknown) => { write(r.path, v); fire(); };
 export const remove = async (r: Ref) => { write(r.path, null); fire(); };

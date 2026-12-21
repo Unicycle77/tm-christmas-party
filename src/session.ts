@@ -253,6 +253,9 @@ export async function allowMove(code: string, session: Session, to: string) {
   if (seen.exists()) await update(ref(db(), `secretTasks/${code}/seen`), { [to]: true, [from]: null });
   const order = session.games?.secretTasks?.reveal?.order;
   if (order?.includes(from)) u["games/secretTasks/reveal/order"] = order.map((id) => (id === from ? to : id));
+  // Ring the bells: whether they've had a go, and the go they're in the middle of.
+  carry("games/bells/played", session.games?.bells?.played?.[from]);
+  if (session.games?.bells?.round?.player === from) u["games/bells/round/player"] = to;
   if (session.display?.uid === from) u["display/uid"] = to;
   // Their place on the guest list moves too, so the scoreboard's headshot stays theirs.
   for (const [id, c] of Object.entries(session.scoreboard?.contestants ?? {})) if (c.uid === from) u[`scoreboard/contestants/${id}/uid`] = to;
@@ -419,6 +422,7 @@ export const removePlayer = async (code: string, uid: string) => {
     // Their secret task goes back in the pool, for whoever arrives next.
     remove(ref(db(), `secretTasks/${code}/assigned/${uid}`)),
     remove(ref(db(), `secretTasks/${code}/seen/${uid}`)),
+    remove(ref(db(), `sessions/${code}/games/bells/played/${uid}`)),
   ]);
 };
 

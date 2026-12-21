@@ -344,3 +344,36 @@ Snowflake (task 6 in the ABCD party; drawn with `docs/guest-shots` from `snowfla
 | `snowflake-main-unfold.jpg` | The TV, Priya's unfolded: the wedge six times round its point, alternate ones flipped, on the curtain with a soft glow, "Priya" and "44.1 sq in" on paper labels, "SNOWFLAKE · 3 of 6" (party ABCD, 2026-12-21) |
 | `snowflake-main-apart.jpg` | The TV, Greg's first: unfolded, then drifted into its three pieces, "DQ · fell apart" (party ABCD, 2026-12-21) |
 | `snowflake-main-hanging.jpg` | "❄ Hang them all": all six in the unfold order, each with its name and paper, Alex's with the gold 5 and his name ringed in gold, "SNOWFLAKE · least paper wins" (party ABCD, 2026-12-21) |
+
+Ring the bells (task 6 on the run of show, `docs/guest-shots`: `bells-*`): Sam at the bells, ringing Jingle Bells, after Alex and Greg have had their goes (party ABCD, 2026-12-21):
+
+| File | What it shows |
+|---|---|
+| `bells-guest-up.jpg` | Sam's phone mid-go: "You're up! Ring the carol on the big screen.", the card "Task 6 of 8 · Ring the bells" titled "Jingle Bells", the line's words with "Jingle bells, jingle bells, jingle" gold, the bell table (blank bells) and "⏱ 0:23… Keep ringing!" |
+| `bells-guest-watch.jpg` | Greg's phone meanwhile: "Sam is at the bells. Listen to the big screen." |
+| `bells-main.jpg` | The big screen mid-go: "Jingle Bells" and its words, five gold; the table with the latest bell glowing; Sam on paper, the clock at 0:23, "7 of 11 notes", "1 restart" |
+| `bells-main-done.jpg` | The big screen once the line is done: every word gold, the clock stopped at 0:41.7, "2 restarts" and the ✓ Done stamp |
+| `bells-host-setup.jpg` | The task's page before a go: "1. Who rings?" (Alex and Greg "played", Sam picked), "2. Which carol?" with Jingle Bells chosen and its notes, gold "Start Ring the bells", and Points: "Fastest wins · times from the bells · 2 of 6 played" |
+| `bells-host-go.jpg` | The same page mid-go: "Sam at the bells", the carol's notes, "⏱ 0:23… · 7 of 11 notes · 1 restart", "Let me ring the bells" off, the host's copy of the table with each note on a tag, ↺ Restart and Next go |
+| `bells-host-done.jpg` | Sam's go done: "✓ Done in 0:41.7, with 2 restarts.", "Saved for the scoreboard: 2nd fastest of 3 so far.", and his time on the points rows (Greg 0:38.9 first) |
+| `bells-host-locked.jpg` | The morning after, the party locked: everyone's time, faded, "· 🔒 locked"; tapping Start says "🔒 The party is completed, so Ring the bells stays as it ended. Unlock Ring the bells to start it again." |
+
+Gingerbread (holiday task 5), from the ABCD party's Christmas night with Gingerbread as task 6 of 8, drawn by `docs/guest-shots/gingerbread.ts` (Priya ices the lot, Alex and Mei most of it, Sam the top half, Greg decorates, Tom spills onto the plate):
+
+| File | What it shows |
+|---|---|
+| `gingerbread-guest-before.jpg` | Sam's phone before the clock: "TASK 6 OF 8 · BISCUIT", "Gingerbread", the biscuit on its plate, "Your time starts when the host says." (party ABCD, 2026-12-21) |
+| `gingerbread-guest-icing.jpg` | 35 seconds in: "It's task time. 0:55 left.", Sam's top half iced, "White icing" and ↶ Undo, gold "Send my biscuit" (party ABCD, 2026-12-21) |
+| `gingerbread-guest-confirm.jpg` | After "Send my biscuit": "Send your biscuit? You can't change it after.", "Keep icing" and gold "Yes, send it" (party ABCD, 2026-12-21) |
+| `gingerbread-guest-sent.jpg` | The receipt: "Biscuit sent. 1 thing left to do.", the biscuit small, "✓ Submitted", "🔒 Your biscuit is in the oven. You'll see it on the big screen." (party ABCD, 2026-12-21) |
+| `gingerbread-main-clock.jpg` | The TV while they ice: the show's clock (party ABCD, 2026-12-21) |
+| `gingerbread-main-tray.jpg` | "▶ Out of the oven": the first tray (Alex, Greg, Mei) on parchment in its steel rim, "Tray 1 of 2" (party ABCD, 2026-12-21) |
+| `gingerbread-main-tray-2.jpg` | "Next tray": Priya, Sam and Tom, Tom's icing over his left hand onto the tray, "Tray 2 of 2" (party ABCD, 2026-12-21) |
+| `gingerbread-main-icing.jpg` | "Show the icing": all six most iced first, "86% iced" to "16% iced", Priya glowing with the gold 5, Greg's +1 for best biscuit, Tom last, "DQ · icing on the plate", his spill ringed red (party ABCD, 2026-12-21) |
+| `gingerbread-host-start.jpg` | The host's task page before the clock: the task's words, the clock at 1:30 and gold "Your time starts now" (party ABCD, 2026-12-21) |
+| `gingerbread-host-running.jpg` | While they ice: "On the big screen: the clock", the clock and "End now: send everyone's" (party ABCD, 2026-12-21) |
+| `gingerbread-host-done.jpg` | Time's up: "the task, 6 of 6 submitted", gold "▶ Out of the oven", Points "0 of 6 measured" (party ABCD, 2026-12-21) |
+| `gingerbread-host-tray.jpg` | After the tap: "Next tray (2 of 2)", "Most iced first · 5, 4, 3, 2, 1 on Points", each biscuit's percent and place, Tom "0.3 sq in on the plate" and DQ; Points filled in (party ABCD, 2026-12-21) |
+| `gingerbread-host-tray-2.jpg` | The second tray up: gold "Show the icing" (party ABCD, 2026-12-21) |
+| `gingerbread-host-icing.jpg` | "Show the icing" pressed in, the same list, and Greg's +1 for best biscuit tapped on Points (party ABCD, 2026-12-21) |
+| `gingerbread-host-locked.jpg` | The same page on the completed party: "· 🔒 locked" after the list's line and on Points; Out of the oven enters nothing while locked (party ABCD, 2026-12-21) |

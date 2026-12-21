@@ -175,7 +175,7 @@ export function MainScreen() {
       {raised && <StingDriver code={code} session={session} />}
       {/* The light, when the host starts it here: out of sight, whatever is on screen. */}
       <StageLight code={code} session={session} />
-      <Jukebox code={code} jukebox={session.jukebox} showUi={raised && !onStage} />
+      <Jukebox code={code} jukebox={session.jukebox} duck={session.display?.step === "bells"} showUi={raised && !onStage} />
     </>
   );
 }

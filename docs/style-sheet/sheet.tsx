@@ -19,6 +19,8 @@ import { Mosaic } from "../../src/scoreboard/Mosaic";
 import { SnowflakeArt, WedgeSmall } from "../../src/games/snowflake/Wedge";
 import { paperOf } from "../../src/games/snowflake/paper";
 import { CUTS } from "../guest-shots/snowflakes";
+import { Handbells } from "../../src/games/bells/Handbells";
+import { Biscuit } from "../../src/games/gingerbread/Biscuit";
 
 const noop = () => {};
 // Mei's photo from the ABCD party's Photos task (the most festive thing in the room).
@@ -31,6 +33,11 @@ const headshotCrop = { left: "5%", top: "8%", width: "27%", height: "59%" };
 const jukebox = (playing: boolean, open = true) => ({
   jukebox: { tracks: ["Entry of the Gladiators", "Hall of the Mountain King"], durations: [160, 151], open: open || undefined, state: { current: 1, playing } },
 }) as unknown as Session;
+// Gingerbread's icing (as in docs/guest-shots/gingerbread.ts, shorter): rows across, cuffs and buttons, and a dollop on the plate.
+const iced = (...ys: number[]) => ys.map((y) => ({ c: 0, p: [440, y, 560, y] }));
+const ICING_ROWS = iced(250, 300, 420, 470, 520, 570);
+const ICING_CUFFS = [{ c: 0, p: [318, 470, 300, 530] }, { c: 0, p: [682, 470, 700, 530] }, { c: 0, p: [455, 320, 500, 340, 545, 320] }];
+const ICING_SPILL = [...iced(260, 430, 520), { c: 0, p: [250, 520, 215, 545, 200, 575, 230, 590] }];
 const Sec = ({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) => (
   <section className="sec"><h2>{title}{note && <small>{note}</small>}</h2>{children}</section>
 );
@@ -294,6 +301,12 @@ function Sheet() {
               </div>
             </Item>
             <Item cap={<><code>.stamp</code>: the one look for "done", with ✓ and words</>}><div style={{ display: "flex", gap: 16 }}><span className="stamp" style={{ fontSize: "1.2rem" }}>✓ Submitted</span><span className="stamp" style={{ fontSize: "1.2rem" }}>✓ You're in</span></div></Item>
+            <Item cap={<><code>Handbells</code> (<code>.handbells</code>): brass bells on a wooden tray; the latest ring glows; the host's copy tags each note; <code>.bells-words</code> turn gold as they're rung</>}>
+              <div style={{ display: "grid", gap: 10, justifyItems: "center" }}>
+                <ol className="bells-words"><li className="sung">Jingle</li><li className="sung">bells,</li><li>jingle</li><li>bells</li></ol>
+                <div style={{ width: 240 }}><Handbells notes={["A4", "E4", "C#5", "G4", "F4", "D#4", "C4", "A#3", "B4", "D4", "F#4", "G#4", "A3", "D5", "B3", "F5"]} last={{ key: "k", i: 1, ok: true, note: "E4" }} /></div>
+              </div>
+            </Item>
             <Item cap={<><code>.slot.party-lock</code>: a locked party's slot on Run of show, the stamp on paper, a quiet way to unlock</>}>
               <div className="slot party-lock">
                 <span className="stamp">✓ Completed</span>
@@ -360,6 +373,23 @@ function Sheet() {
               <div style={{ position: "relative", width: 160, height: 160, background: "#2a0807" }}><SnowflakeArt cuts={CUTS.alex!} paper={paperOf(CUTS.alex!)} /><span className="five">5</span></div>
             </div>
             <Cap>The folded wedge on the guest's card: white paper (<code>#fbf8f0</code>), the folds dashed, the sheet's outline dotted where paper was; a cut is a slit, never a line. Unfolded on the TV: six wedges round the point, every other one flipped, one glow on the whole snowflake. The gold 5 (<code>.five</code>) stamps the one winner of a measured reveal</Cap>
+          </Sec>
+          <Sec title="Gingerbread" note="phone · stage">
+            <div className="gb-sheet">
+              <div className="slot guest-card"><div className="gb-plate"><Biscuit strokes={ICING_ROWS} plate /></div>
+                <div className="fc-tools gb-tools"><span className="gb-bag">White icing</span><button className="undo">↶ Undo</button></div></div>
+              <div className="gb-tray" style={{ "--bs": "64px" } as React.CSSProperties}>
+                <figure className="gb-cell"><div className="gb-biscuit"><Biscuit strokes={ICING_ROWS} /></div><figcaption><span className="name">Alex</span></figcaption></figure>
+                <figure className="gb-cell"><div className="gb-biscuit"><Biscuit strokes={ICING_CUFFS} /></div><figcaption><span className="name">Greg</span></figcaption></figure>
+                <figure className="gb-cell"><div className="gb-biscuit"><Biscuit strokes={ICING_SPILL} /></div><figcaption><span className="name">Tom</span></figcaption></figure>
+              </div>
+              <div className="gb-line" style={{ "--bs": "80px", gridTemplateColumns: "repeat(2, auto)" } as React.CSSProperties}>
+                <figure className="gb-cell won"><div className="gb-biscuit"><Biscuit strokes={ICING_ROWS} /><span className="five">5</span></div><figcaption><span className="name">Alex</span><span className="length">40% iced</span></figcaption></figure>
+                <figure className="gb-cell dq"><div className="gb-biscuit"><Biscuit strokes={ICING_SPILL} smears={[{ x: 222, y: 560, r: 60 }]} /></div><figcaption><span className="name">Tom</span><span className="length">DQ · icing on the plate</span></figcaption></figure>
+              </div>
+            </div>
+            <Cap>The plate (<code>Biscuit</code> with <code>plate</code>, <code>.gb-plate</code>): one gingerbread person, a fixed outline on a white plate, iced with one fat piping bag of white icing (<code>.gb-bag</code> where the swatches would be) and ↶ Undo. Measured against the outline: the share iced, and any icing past its edge is on the plate</Cap>
+            <Cap>On the stage: a baking tray of three (<code>.gb-tray</code>, parchment in a steel rim) slides up out of the oven's glow; then every biscuit together, most iced first (<code>.gb-line</code>), the most iced glowing gold with its 5, icing on the plate ringed in <code>--bulb-red</code> (<code>.gb-smear</code>) and labelled DQ</Cap>
           </Sec>
           <Sec title="QR codes &amp; help">
             <div className="pair" style={{ alignItems: "end" }}>

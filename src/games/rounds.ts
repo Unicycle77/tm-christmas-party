@@ -1,10 +1,14 @@
 import type { Session } from "../types";
 import type { DrawRound } from "./drawRound";
 import type { DrawGame } from "./drawGames";
+import { gingerbreadRound } from "./gingerbread/data";
 import { snowflakeRound } from "./snowflake/data";
 
 /** Every drawing task's round (see drawRound), one line each. */
-export const ROUNDS: Partial<Record<DrawGame, DrawRound>> = { snowflake: snowflakeRound };
+export const ROUNDS: Partial<Record<DrawGame, DrawRound>> = {
+  snowflake: snowflakeRound,
+  gingerbread: gingerbreadRound,
+};
 
 /** The drawing round whose clock is the one in the party: its game is on and its time runs. */
 export function roundOwningClock(session: Session): DrawRound | undefined {
