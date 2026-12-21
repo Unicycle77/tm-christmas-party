@@ -12,7 +12,7 @@ export function ClockStage({ session }: { session: Session }) {
   return (
     <main className="clock-stage">
       <FlipClock ms={view.ms} up={view.up} width="93vh" className="tv" />
-      {who && <div className="stage-label"><span>{who.name}</span>'s turn</div>}
+      {who && !view.owner && <div className="stage-label"><span>{who.name}</span>'s turn</div>}
     </main>
   );
 }
