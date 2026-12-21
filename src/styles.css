@@ -1,0 +1,1356 @@
+/* Look: a Taskmaster-style studio — sepia typewriter backdrop, deep burgundy, gold frames, paper cards. */
+@font-face {
+  font-family: "Typewriter";
+  src: url("./assets/veteran_typewriter-webfont.woff2") format("woff2"), url("./assets/veteran_typewriter-webfont.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --burgundy: #580f0d;
+  --burgundy-deep: #2a0807;
+  --gold: #d9b24c;
+  --gold-bright: #f3d37a;
+  --gold-dark: #8a6a1f;
+  --gold-edge: #7a5a14;
+  --gold-gradient: linear-gradient(#f3d37a, #d9b24c 55%, #b8902f);
+  --paper: #efe6d2;
+  --ink: #2b1d12;
+  --fg: #f6ecd6;
+  --muted: #c9b48f;
+  --bulb-red: #e8412e;
+  --stamp-red: #a8201a;
+  --wood: #9a6634;
+  --wood-dark: #5e3a18;
+  --ok: #9be08a;
+  --typewriter: "Typewriter", "Courier New", monospace;
+  --bg-image: url("./assets/curtains.webp");
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--fg);
+  font: 16px/1.4 system-ui, sans-serif;
+  background: var(--burgundy-deep);
+}
+/* the curtain: a fixed layer behind the page, so only the content scrolls (iOS Safari ignores background-attachment: fixed) */
+body::before {
+  content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(20, 0, 0, 0.25), rgba(20, 0, 0, 0.45)), var(--bg-image) center / cover no-repeat;
+}
+h1, h2 { margin: 0 0 0.5rem; font-family: var(--typewriter); font-weight: normal; letter-spacing: 0.04em; }
+h1 { color: var(--gold-bright); text-shadow: 0 2px 0 #0007; }
+h2 { color: var(--gold); }
+.amp { color: var(--gold); }
+code { font-family: var(--typewriter); color: var(--gold-bright); }
+
+/* buttons: paper by default, gold for the main action */
+button {
+  font: inherit;
+  font-family: var(--typewriter);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--gold-dark);
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #0006;
+  transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+}
+button:not(:disabled):active { transform: translateY(2px); box-shadow: 0 1px 0 #0006; }
+button:not(:disabled):hover { filter: brightness(1.06); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+/* gold: the main action (.big) and whatever is currently selected (.active) */
+button.big, button.active {
+  background: var(--gold-gradient);
+  border-color: var(--gold-edge);
+  font-weight: bold;
+}
+button.big {
+  color: #2a1a05;
+  font-size: 1.25rem;
+  padding: 1rem 1.5rem;
+  width: 100%;
+  text-transform: uppercase;
+}
+/* a button's second line: what else the tap does, in quiet sentence case under the label */
+button .button-sub { display: block; font-size: 0.8rem; font-weight: normal; text-transform: none; letter-spacing: 0; opacity: 0.8; margin-top: 0.2rem; }
+button .button-sub.missing, button .button-sub .missing { opacity: 0.55; }
+button.link { background: none; border: 0; box-shadow: none; color: var(--muted); text-decoration: underline; padding: 0.3rem; }
+/* A quiet link's icon isn't underlined: only the words are (an inline-block doesn't take its parent's underline). */
+.link-icon { display: inline-block; margin-right: 0.35em; }
+
+input {
+  font: inherit;
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 6px;
+  border: 2px solid var(--gold-dark);
+  background: var(--paper);
+  color: var(--ink);
+}
+input::placeholder { color: #8b7a63; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.error { color: #ff9c8a; }
+.center { min-height: 100vh; display: grid; place-content: center; gap: 1rem; text-align: center; padding: 1rem; }
+.center h1 { font-size: 3rem; }
+.resume { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.5rem; margin-top: 1.5rem; text-align: left; }
+.recent { display: grid; gap: 0.4rem; }
+.recent h2 { margin: 0; font-weight: normal; }
+.recent ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.recent button { display: grid; gap: 0.1rem; min-width: 7rem; }
+.recent-code { font-family: var(--typewriter); font-size: 1.3rem; letter-spacing: 0.2em; }
+.resume input { font-family: var(--typewriter); letter-spacing: 0.3em; text-transform: uppercase; }
+.row { display: flex; gap: 0.5rem; }
+.row > * { flex: 1; }
+.row input { flex: 3; }
+
+/* ---- main screen: lobby ---- */
+.code {
+  font-family: var(--typewriter);
+  font-size: 5.5rem;
+  letter-spacing: 0.3em;
+  margin: 0;
+  color: var(--gold-bright);
+  text-shadow: 0 3px 0 #0008, 0 0 24px #d9b24c55;
+}
+/* welcome: two halves, joining on the left, the contestants on the right */
+.welcome { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3vw; padding: 3vh 3vw; align-items: start; }
+.welcome-join { display: grid; justify-items: center; align-content: center; gap: 1rem; min-height: 90vh; text-align: center; }
+.welcome-join h1 { font-size: clamp(3rem, 7vh, 5rem); margin: 0; }
+.welcome-join p { margin: 0; }
+.welcome-join .code { font-size: clamp(5.5rem, 12vh, 9rem); }
+.welcome-join .muted { font-size: clamp(1rem, 2.2vh, 1.5rem); }
+.join-qr { margin: 0; display: grid; gap: 0.4rem; justify-items: center; }
+.join-qr svg { width: 40vh; height: auto; border-radius: 4px; border: 6px solid var(--gold); background: #fff; box-shadow: 0 6px 18px #000a; }
+.join-qr figcaption, .host-qr figcaption { font-family: var(--typewriter); color: var(--gold-bright); letter-spacing: 0.05em; }
+.join-qr figcaption { font-size: clamp(1.3rem, 3vh, 2rem); }
+.welcome-contestants h2 { font-size: clamp(2.2rem, 5vh, 3.4rem); margin: 2vh 0 1rem; }
+.welcome-contestants .tiles { grid-template-columns: repeat(auto-fill, minmax(clamp(200px, 15vw, 320px), 1fr)); }
+.welcome-contestants .tile .name { font-size: clamp(1.5rem, 3.4vh, 2.4rem); }
+/* a new contestant drops onto the board with a gold glow */
+.welcome-contestants .tiles li { animation: hang 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
+.welcome-contestants .tile { animation: arrive 2.4s ease-out; }
+@keyframes arrive { 0%, 30% { box-shadow: 0 0 0 4px var(--gold-bright), 0 0 32px var(--gold); } 100% { box-shadow: 0 0 0 0 transparent, 0 6px 14px #0009; } }
+@media (prefers-reduced-motion: reduce) { .welcome-contestants .tiles li, .welcome-contestants .tile { animation: none; } }
+@media (max-width: 800px) { .welcome { grid-template-columns: 1fr; } .welcome-join { min-height: 0; } }
+.host-qr { margin: 0; display: grid; gap: 0.4rem; justify-items: start; }
+.host-qr svg { border-radius: 4px; border: 6px solid var(--paper); background: #fff; }
+/* collecting: the task card is the star, the contestants a column on the right */
+.collecting { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 22vw, 380px); gap: 3vw; padding: 4vh 3vw 6vh; align-items: center; }
+.collecting-main { display: grid; place-items: center; }
+.collecting-title { font-size: clamp(4rem, 12vh, 8rem); margin: 0; }
+.collecting-side { align-self: start; display: grid; gap: 1rem; }
+.collecting-side h2 { margin: 0; font-size: clamp(1.6rem, 3.6vh, 2.4rem); font-variant-numeric: tabular-nums; }
+.collecting-side .tiles { grid-template-columns: 1fr; gap: 0.7rem; }
+.collecting-side .tile { flex-direction: row; justify-content: space-between; align-items: center; padding: 0.6rem 1rem; }
+.collecting-side .tile .name { font-size: clamp(1.3rem, 2.8vh, 1.9rem); }
+/* Photos has no task card: its tiles stay large, as on the welcome screen */
+.collecting.no-task { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+.collecting.no-task .collecting-main { min-height: 80vh; }
+.collecting.no-task .collecting-side .tiles { grid-template-columns: repeat(auto-fill, minmax(clamp(200px, 15vw, 320px), 1fr)); }
+.collecting.no-task .collecting-side .tile { flex-direction: column; align-items: flex-start; padding: 1.1rem; }
+.collecting.no-task .collecting-side .tile .name { font-size: clamp(1.5rem, 3.4vh, 2.4rem); }
+.corner-code { position: fixed; right: 1.2rem; bottom: 0.8rem; display: grid; justify-items: end; gap: 0.6rem; }
+.corner-code p { margin: 0; color: var(--muted); font-size: clamp(0.9rem, 1.8vh, 1.2rem); }
+/* the host remote's "Show QR", mirrored above the address: big enough to scan from a sofa */
+.corner-code svg { width: 24vh; height: auto; border-radius: 4px; border: 6px solid var(--gold); background: #fff; box-shadow: 0 6px 18px #000a; }
+.corner-code strong { font-family: var(--typewriter); color: var(--gold-bright); letter-spacing: 0.2em; }
+/* the big screen's zip while it runs (started from the ☰ Menu), over whatever is on, the scoreboard's fixed layer too */
+.corner-download { position: fixed; left: 1.2rem; bottom: 0.8rem; z-index: 2; }
+.corner-error { max-width: 30rem; padding: 0; background: none; border: 0; box-shadow: none; text-align: left; cursor: pointer; }
+.lobby-menu-panel .menu-download { margin-top: 0.8rem; }
+/* the task card: aged, torn paper in typewriter with the red TM wax seal */
+.task-card {
+  position: relative; width: min(100%, 120vh); padding: 6vh 7vh 15vh;
+  background: radial-gradient(ellipse at 30% 20%, #f4ecd6, #e9dcbc 60%, #d9c79c);
+  color: #1f1a14; font-family: var(--typewriter); font-size: clamp(1.1rem, 3vh, 2.1rem); line-height: 1.35;
+  box-shadow: 0 14px 40px #000c;
+  /* torn edges */
+  clip-path: polygon(0% 2%, 4% 0%, 9% 1.5%, 15% 0.3%, 22% 1.8%, 30% 0.5%, 38% 1.4%, 46% 0%, 55% 1.6%, 63% 0.4%, 71% 1.7%, 79% 0.2%, 87% 1.5%, 94% 0.3%, 100% 1.8%,
+    99.3% 12%, 100% 25%, 99.1% 40%, 100% 55%, 99.4% 70%, 100% 86%, 99.2% 98%,
+    93% 100%, 86% 98.6%, 78% 100%, 70% 98.4%, 61% 99.8%, 52% 98.5%, 44% 100%, 35% 98.7%, 27% 99.9%, 18% 98.4%, 10% 99.8%, 3% 98.6%, 0% 100%,
+    0.7% 85%, 0% 70%, 0.9% 55%, 0.2% 40%, 0.8% 25%, 0% 12%);
+}
+.task-card p { margin: 0 0 1.1em; }
+.task-card .task-label { text-transform: uppercase; }
+.wax-seal {
+  position: absolute; right: 6vh; bottom: 3vh; width: 13vh; height: 13vh; border-radius: 50%;
+  display: grid; place-items: center; font-family: Georgia, serif; font-size: 5vh; color: #7d0f0b;
+  background: radial-gradient(circle at 38% 32%, #e2433a, #b51d17 45%, #7d0f0b 75%);
+  box-shadow: inset 0 0 0 1.4vh #a81a14, inset 0 0 0 1.7vh #6c0c08, 0 4px 10px #0007;
+  text-shadow: 1px 1px 0 #e0574e, -1px -1px 0 #5a0906;
+}
+/* everyone's in: a big red stamp lands across the card */
+.task-card .all-in { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(-8deg); font-size: clamp(2.4rem, 9vh, 6rem); padding: 0.2rem 1.4rem; border-width: 0.6vh; background: rgba(168, 32, 26, 0.06); white-space: nowrap; animation: stamp-down 0.35s cubic-bezier(0.3, 1.6, 0.6, 1) backwards; }
+@keyframes stamp-down { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1.8); } 100% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .task-card .all-in { animation: none; } }
+@media (max-width: 800px) { .collecting, .collecting.no-task { grid-template-columns: 1fr; } }
+/* the setup gate: the closed curtain, one gold click, and what it will do */
+.gate { min-height: 100vh; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 1.6rem; padding: 2rem; text-align: center; }
+.gate h1 { font-size: clamp(3rem, 9vh, 6rem); margin: 0; }
+.gate .raise { font-size: clamp(1.4rem, 3.4vh, 2.2rem); padding: 0.9rem 2.6rem; width: auto; }
+.gate-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; justify-items: start; font-family: var(--typewriter); color: var(--fg); font-size: 1.15rem; }
+.gate-checks li { display: flex; gap: 0.6rem; align-items: baseline; }
+.gate-checks li.done { color: var(--gold-bright); }
+.gate-checks li.failed { color: var(--muted); }
+.gate-checks li.gate-sub { font-size: 0.95rem; padding-left: 1.6rem; }
+.gate .host-qr { justify-items: center; }
+.gate-quiet { margin: 0; }
+/* the lobby's hidden menu (setup hints, End session): a paper button in the top-left corner, invisible until the
+   mouse comes near (the padding is an invisible hover buffer); it opens a burgundy panel with gold trim */
+.lobby-menu { position: fixed; top: 0.75rem; left: 0.75rem; z-index: 6; padding: 1.5rem; margin: -1.5rem; }
+.lobby-menu-button { padding: 0.45rem 0.9rem; opacity: 0; transition: opacity 0.2s, transform 0.08s, box-shadow 0.08s, filter 0.15s; }
+.lobby-menu:hover .lobby-menu-button, .lobby-menu:focus-within .lobby-menu-button, .lobby-menu.open .lobby-menu-button { opacity: 1; }
+.lobby-menu-panel {
+  margin-top: 0.6rem; width: min(30rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 5rem); overflow-y: auto;
+  display: grid; gap: 0.6rem; justify-items: start; padding: 1rem 1.2rem;
+  background: linear-gradient(rgba(20, 0, 0, 0.35), rgba(20, 0, 0, 0.6)), var(--burgundy);
+  border: 3px solid var(--gold); border-radius: 6px; box-shadow: 0 10px 30px #000b;
+}
+.lobby-menu-panel p { margin: 0; }
+.lobby-menu-panel a { color: var(--gold-bright); }
+@media (prefers-reduced-motion: reduce) { .lobby-menu-button { transition: none; } }
+.tiles, .picker { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.tiles { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; padding-top: 0.5rem; }
+
+/* player cards: index cards, slightly askew, like pinned-up envelopes */
+.tile {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+  padding: 1.1rem;
+  border-radius: 3px;
+  background: var(--paper);
+  border: 2px solid var(--gold-dark);
+  box-shadow: 0 6px 14px #0009;
+  transform: rotate(-1deg);
+}
+.tiles li:nth-child(even) .tile { transform: rotate(1.2deg); }
+.tiles li:nth-child(3n) .tile { transform: rotate(-0.4deg); }
+.tile:disabled { opacity: 0.7; }
+/* on a view-only screen: looks the same, but nothing reacts to the mouse */
+.tile.static { pointer-events: none; }
+.tile:not(:disabled):hover { transform: rotate(0deg) scale(1.04); border-color: var(--gold-bright); box-shadow: 0 10px 22px #000c, 0 0 0 3px var(--gold); }
+.tile .name { font-size: 1.5rem; }
+.status { font-size: 0.85rem; color: #7a6a55; text-transform: uppercase; letter-spacing: 0.06em; }
+/* a red-ink rubber stamp, slightly tilted: something is done (joined, submitted) */
+.stamp {
+  align-self: flex-start;
+  padding: 0.05rem 0.7rem;
+  border: 3px solid var(--stamp-red);
+  border-radius: 4px;
+  color: var(--stamp-red);
+  background: rgba(168, 32, 26, 0.08);
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transform: rotate(-4deg);
+}
+.submitted-count { color: var(--muted); font-size: 0.8em; }
+
+/* ---- main screen: reveal stage ---- */
+.stage {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+/* a stage keeps body's one fixed curtain, lit for the show: lighter, with a vignette (painting it on .stage too doubled it on scroll) */
+body:has(.stage)::before {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.6)), linear-gradient(rgba(20, 0, 0, 0.1), rgba(20, 0, 0, 0.25)), var(--bg-image) center / cover no-repeat;
+}
+
+/*
+ * The frame is a 9-slice border-image, so it stretches around any aspect ratio.
+ * The media is sized from its ratio (--ratio, set on load) to fill as much of the
+ * screen as fits inside the frame.
+ */
+.frame {
+  --bw: clamp(24px, 6vmin, 84px);
+  --pad: 16px;
+  border: var(--bw) solid transparent;
+  border-image: url("./assets/frame.png") 100 / var(--bw) round;
+  background: #1a0f08;
+  background-clip: padding-box;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.7));
+  line-height: 0;
+  opacity: 0;
+}
+.frame.ready { opacity: 1; animation: hang 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
+.frame img, .frame video {
+  display: block;
+  aspect-ratio: var(--ratio, 1);
+  width: min(calc(100vw - 2 * var(--bw) - var(--pad)), calc((100vh - 2 * var(--bw) - var(--pad)) * var(--ratio, 1)));
+  height: auto;
+}
+@supports (height: 100dvh) {
+  .frame img, .frame video {
+    width: min(calc(100vw - 2 * var(--bw) - var(--pad)), calc((100dvh - 2 * var(--bw) - var(--pad)) * var(--ratio, 1)));
+  }
+}
+/* side by side: two frames share the width; each is sized to fit its half */
+.stage.both { display: flex; align-items: center; justify-content: center; gap: 1vw; padding: 0 1vw; }
+.stage.both .frame { --bw: clamp(18px, 4.5vmin, 64px); --pad: 12px; }
+.stage.both .frame img {
+  width: min(calc((100vw - 4vw) / 2 - 2 * var(--bw) - var(--pad)), calc((100vh - 2 * var(--bw) - var(--pad)) * var(--ratio, 1)));
+}
+.stage.both .frame.ready:nth-child(2) { animation-delay: 0.25s; }
+@keyframes hang {
+  0% { opacity: 0; transform: translateY(-6vh) rotate(-2.5deg) scale(0.94); }
+  60% { opacity: 1; transform: translateY(0.6vh) rotate(0.6deg) scale(1.01); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .frame.ready { animation: none; } }
+
+.stage-label {
+  position: absolute;
+  bottom: 1.2vh;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--gold-dark);
+  padding: 0.35rem 1.4rem;
+  font-family: var(--typewriter);
+  font-size: clamp(1.1rem, 2.6vmin, 2rem);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 10px #000a;
+  z-index: 1;
+}
+.stage-label span { text-transform: uppercase; color: var(--burgundy); font-weight: bold; }
+/* ---- main screen: a task's sting picture and video ---- */
+.sting-video { position: fixed; inset: 0; z-index: 50; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.sting-stage { position: fixed; inset: 0; background: #000; display: grid; place-items: center; }
+.sting-stage img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ---- main screen: the prize haul ---- */
+/* a gallery wall (each frame hugs its photo, never cropped): the winner's headshot in the centre column, the prizes hung in the columns either side */
+.stage.haul {
+  grid-template-columns: repeat(var(--side), minmax(0, 1fr)) minmax(0, 1.5fr) repeat(var(--side), minmax(0, 1fr)); grid-template-rows: auto repeat(2, minmax(0, 1fr));
+  place-items: center; gap: 2vh 2.5vw; padding: 3vh 4vw 5vh; box-sizing: border-box;
+}
+.haul figure { margin: 0; display: grid; justify-items: center; gap: 1.2vh; animation: hang 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; animation-delay: calc(var(--i) * 0.6s); }
+.haul-winner { grid-row: 2 / span 2; }
+.haul-title { grid-column: 1 / -1; margin: 0; font-size: clamp(2.5rem, 9vmin, 7rem); animation: hang 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
+.haul .haul-winner figcaption { font-size: clamp(1.2rem, 3.4vmin, 2.6rem); padding: 0.3rem 1.4rem; }
+.haul-frame { --bw: clamp(12px, 2.4vmin, 32px); border: var(--bw) solid transparent; border-image: url("./assets/frame.png") 100 / var(--bw) round; background: #1a0f08; background-clip: padding-box; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.7)); line-height: 0; }
+.haul-frame img { display: block; width: auto; height: auto; max-height: 23vh; max-width: calc(88vw / (2 * var(--side) + 1.5) - 2 * var(--bw)); object-fit: contain; }
+.haul-winner .haul-frame { --bw: clamp(18px, 4vmin, 56px); }
+.haul-winner .haul-frame img { max-height: 52vh; max-width: calc(88vw * 1.5 / (2 * var(--side) + 1.5) - 2 * var(--bw) - 2.5vw); }
+/* the gallery placard under each prize */
+.haul figcaption { background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.2rem 0.9rem; font-family: var(--typewriter); font-size: clamp(0.9rem, 2vmin, 1.5rem); box-shadow: 0 3px 8px #000a; }
+@media (prefers-reduced-motion: reduce) { .haul figure, .haul-title { animation: none; } }
+.sound-hint { position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); z-index: 2; background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.4rem 1rem; font-family: var(--typewriter); box-shadow: 0 4px 10px #000a; }
+
+/* ---- phones ---- */
+.join, .phone { max-width: 480px; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem; align-content: start; }
+.join { padding-top: 2.5rem; text-align: center; }
+.join h1 { font-size: 2.4rem; }
+.join.watch h1 { font-size: 2rem; }
+.nowrap { white-space: nowrap; }
+.join form { display: grid; gap: 1rem; text-align: left; }
+/* the code from the QR, shown as a paper label rather than a field */
+.joining {
+  justify-self: center;
+  margin: 0;
+  padding: 0.4rem 1rem;
+  font-family: var(--typewriter);
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--gold-dark);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 #0006;
+}
+.joining strong { font-size: 1.2rem; letter-spacing: 0.3em; }
+.joining strong.party-name { letter-spacing: 0.02em; }
+/* why the phone is back on the join form (removed, party ended): a plain line, not an error */
+.notice { margin: 0; text-align: center; color: var(--fg); }
+/* sits right under the name field it explains */
+.join-hint { margin: -0.6rem 0 0; }
+/* a pin with an 👁 inside the field's right end that shows the digits */
+.pin-field { position: relative; display: grid; flex: 3; }
+.pin-field input { font-family: var(--typewriter); letter-spacing: 0.3em; padding-right: 3rem; }
+.pin-field.centred input { font-size: 1.4rem; text-align: center; padding-left: 3rem; }
+.pin-field .eye {
+  position: absolute; right: 0.3rem; top: 50%; transform: translateY(-50%);
+  padding: 0.3rem; font-size: 1.3rem; line-height: 1; background: none; border: 0; box-shadow: none; opacity: 0.55;
+}
+.pin-field .eye[aria-pressed="true"] { opacity: 1; }
+.pin-field .eye:active { transform: translateY(-50%); }
+/* the big screen's pin step: the phone's, centred on the TV */
+.center.pin-step form, .center.pin-step .extra-screen { display: grid; gap: 1rem; width: min(26rem, 90vw); justify-self: center; text-align: left; }
+.center.pin-step .extra-screen { gap: 0.4rem; text-align: center; }
+.center.pin-step .extra-screen p { margin: 0; }
+label { display: grid; gap: 0.3rem; color: var(--muted); }
+.phone > header { font-family: var(--typewriter); font-size: 1.3rem; color: var(--gold-bright); }
+.slot {
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--gold-dark);
+  border-radius: 4px;
+  padding: 1rem;
+  display: grid;
+  gap: 0.6rem;
+  box-shadow: 0 6px 14px #0008;
+}
+.slot h2 { color: var(--burgundy); margin: 0; }
+/* the phone's resting card: joined, or between games */
+.slot.waiting { justify-items: center; text-align: center; padding: 1.5rem 1rem; }
+.slot.waiting .stamp { align-self: center; }
+.slot > .stamp { justify-self: start; font-size: 1.2rem; }
+.slot.waiting .stamp { justify-self: center; }
+/* problems on paper: plain burgundy text, never stamp-shaped */
+.slot .error { color: var(--burgundy); margin: 0; }
+/* quiet links on paper (the curtain's --muted is too faint there) */
+.slot button.link { color: #6b5a44; justify-self: center; }
+/* a task card: the main button keeps its spot while the card changes state */
+.slot.task .frame-play { padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; }
+/* two equal choices side by side (Photos: take or choose) */
+.slot.task .row button { white-space: nowrap; padding-inline: 0.4rem; }
+/* the picked video is only ever watched full screen */
+.offscreen { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.sending { display: grid; gap: 0.3rem; justify-items: center; font-family: var(--typewriter); color: var(--burgundy); font-variant-numeric: tabular-nums; }
+/* the progress bar takes the Submit button's place and size */
+.sending progress { appearance: none; -webkit-appearance: none; height: 3rem; border: 2px solid var(--gold-dark); border-radius: 6px; background: #e3d6ba; overflow: hidden; }
+.sending progress::-webkit-progress-bar { background: #e3d6ba; }
+.sending progress::-webkit-progress-value { background: var(--burgundy); }
+.sending progress::-moz-progress-bar { background: var(--burgundy); }
+.slot img, .slot video { width: 100%; max-height: 40vh; object-fit: contain; border: 3px solid var(--gold); border-radius: 2px; background: #000; }
+/* ---- prize task: the guest's picks ---- */
+/* whole photos on a dark mat (never cropped), three to a row; "+ Add more" is the last tile */
+.prize-picks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.prize-picks li { position: relative; aspect-ratio: 1; }
+.slot .prize-picks img { box-sizing: border-box; width: 100%; height: 100%; max-height: none; object-fit: contain; background: #1a0f08; }
+.prize-picks .x { position: absolute; top: 0.3rem; right: 0.3rem; width: 2rem; height: 2rem; padding: 0; display: grid; place-items: center; font-size: 0.9rem; }
+/* the run of show's ≡, in the tile's other top corner; the dragged photo goes faint like a dragged task */
+.prize-picks .handle { position: absolute; top: 0.3rem; left: 0.3rem; width: 2rem; height: 2rem; padding: 0; display: grid; place-items: center; font-size: 1.1rem; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.prize-picks li.dragging { opacity: 0.7; }
+/* the host's prize task: the list beside the picked prize's previews (stacked on phones) */
+.prize-host { display: grid; gap: 1.25rem; }
+@media (min-width: 900px) { .prize-host { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: 2.5rem; align-items: start; } }
+.prize-previews { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.prize-previews li { display: grid; gap: 0.25rem; justify-items: center; }
+.prize-preview { position: relative; width: 100%; }
+.prize-previews button:first-child { width: 100%; aspect-ratio: 1; padding: 0; background: #1a0f08; border: 3px solid var(--gold); border-radius: 2px; }
+.prize-previews img { width: 100%; height: 100%; object-fit: contain; display: block; }
+/* a photo the host is adding: an empty tile with its progress until it's sent */
+.prize-sending { width: 100%; aspect-ratio: 1; display: grid; place-items: center; padding: 1rem; box-sizing: border-box; background: #1a0f08; border: 3px dashed var(--gold); border-radius: 2px; }
+/* the photo on the big screen: gold, like the stage step that's on */
+.prize-previews .x { position: absolute; top: 0.4rem; right: 0.4rem; width: 2.2rem; height: 2.2rem; padding: 0; display: grid; place-items: center; }
+/* ☆ sits where the ★ would: tapping it moves the ★ here */
+.prize-previews .unstar { position: absolute; bottom: 0.3rem; right: 0.3rem; width: 2rem; height: 2rem; padding: 0; display: grid; place-items: center; border-radius: 50%; font-size: 1.1rem; }
+.prize-previews button.active { border-color: var(--gold-edge); box-shadow: 0 0 0 4px var(--gold-bright), 0 0 16px var(--gold-bright); }
+/* the main photo, the one the winner's haul shows: gold, since it's the chosen one */
+.prize-previews .star, .prize-picks .star { position: absolute; bottom: 0.3rem; right: 0.3rem; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--gold-gradient); border: 2px solid var(--gold-edge); color: var(--ink); font-size: 1rem; box-shadow: 0 2px 0 #0006; pointer-events: none; }
+.prize-add { width: 100%; height: 100%; padding: 0.3rem; background: #1a0f08; color: var(--muted); border: 3px dashed var(--gold); border-radius: 2px; box-shadow: none; }
+progress { width: 100%; accent-color: var(--burgundy); }
+.remote, .remote-game, .remote-players { display: grid; gap: 0.75rem; align-content: start; }
+.remote.split { row-gap: 1.25rem; }
+/* a section heading with a quiet action on its right (e.g. "Game" · "← All games") */
+.remote-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.remote-head h2 { margin: 0; }
+/* wide screens (an iPad in landscape): the game and settings on the left, players on the right */
+@media (min-width: 900px) {
+  .phone.host { max-width: 1100px; }
+  .remote.split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); grid-template-rows: auto 1fr;
+    grid-template-areas: "game players" "settings players"; column-gap: 2.5rem; align-items: start;
+  }
+  .remote-game { grid-area: game; }
+  .remote-players { grid-area: players; }
+  .remote-settings { grid-area: settings; }
+}
+.picker li { display: flex; gap: 0.5rem; }
+.picker li > button:first-child { flex: 1; display: flex; flex-direction: column; text-align: left; }
+.picker .x, .picker .lock { padding: 0.7rem 1rem; }
+.qr-overlay, .start-overlay { position: fixed; inset: 0; background: #000e; display: grid; place-content: center; gap: 1rem; text-align: center; padding: 1rem; z-index: 10; }
+.qr-overlay video { width: min(90vw, 420px); }
+button .muted { color: #7a6a55; }
+
+/* host remote: what the main screen is showing */
+.steps { display: grid; gap: 0.6rem; }
+.steps.two { grid-template-columns: 1fr 1fr; }
+.steps button { padding: 0.9rem 0.5rem; font-size: 1.15rem; }
+/* choosing one of several settings (the game, the light's mode, its secret): a compact row of paper chips, the chosen one gold.
+   Smaller than .steps, which are for what the stage shows right now. Wraps onto two columns when there are many. */
+.choices { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.choices button { flex: 1 1 6rem; padding: 0.5rem 0.5rem; font-size: 0.95rem; line-height: 1.2; }
+.choices.two button { flex-basis: 9rem; }
+/* marking several things true (Secret Tasks' scoring): a marked chip stays pressed in with a ✓, never gold, so gold stays on the next action */
+.choices.marks button[aria-pressed="true"], .choices.marks button[aria-checked="true"] { transform: translateY(2px); box-shadow: inset 0 2px 3px #0005; background: #e6d6b0; font-weight: bold; }
+
+/* a section the host can fold away: the h2 is the handle, with a gold ▸ / ▾ in front */
+.fold > summary { list-style: none; cursor: pointer; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h2 { display: inline; }
+.fold > summary::before { content: "▸"; display: inline-block; width: 1.2em; color: var(--gold); font-family: var(--typewriter); font-size: 1.2rem; }
+.fold[open] > summary::before { content: "▾"; }
+.fold[open] > summary { margin-bottom: 0.6rem; }
+
+/* toggles: an on/off setting is a label with a switch (a wooden slot; on, it fills gold and the paper knob slides right) */
+.toggles { display: grid; gap: 0.25rem; }
+.toggle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; cursor: pointer;
+  font-family: var(--typewriter); letter-spacing: 0.03em; font-size: 1.1rem; }
+.toggle.disabled { opacity: 0.45; cursor: not-allowed; }
+.toggle input {
+  appearance: none; flex: none; position: relative; width: 3.2rem; height: 1.8rem; margin: 0; padding: 0; cursor: inherit;
+  border: 2px solid var(--gold-dark); border-radius: 999px; background: var(--wood-dark); box-shadow: inset 0 2px 3px #0008;
+  transition: background 0.2s, border-color 0.2s;
+}
+.toggle input::after {
+  content: ""; position: absolute; top: 0.12rem; left: 0.15rem; width: 1.3rem; height: 1.3rem; border-radius: 50%;
+  background: var(--paper); box-shadow: 0 2px 2px #0006; transition: transform 0.2s;
+}
+.toggle input:checked { background: var(--gold-gradient); border-color: var(--gold-edge); }
+.toggle input:checked::after { transform: translateX(1.4rem); }
+.toggle input:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+.stage-controls .toggle { font-size: 1rem; padding: 0 0.3rem; }
+@media (prefers-reduced-motion: reduce) { .toggle input, .toggle input::after { transition: none; } }
+
+.download { margin-top: 2rem; display: grid; gap: 0.4rem; justify-items: start; }
+
+/* backup main-screen controls: invisible until the mouse moves */
+body.idle-cursor .stage { cursor: none; }
+.stage-controls {
+  position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); z-index: 5;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem;
+  padding: 0.5rem; border-radius: 10px; background: rgba(20, 0, 0, 0.7);
+  opacity: 0; pointer-events: none; transition: opacity 0.25s;
+}
+.stage-controls.show { opacity: 1; pointer-events: auto; }
+.stage-controls button { padding: 0.5rem 0.9rem; }
+/* the stage chips lead the bar, at its size; a game's own controls follow, after a rule */
+.stage-controls:has(.stage-chips) { width: max-content; max-width: calc(100vw - 2rem); }
+.stage-controls .stage-chips { margin: 0; grid-template-columns: repeat(4, 7.5rem); }
+.stage-controls .stage-chips .line-chip-button { font-size: 1rem; padding: 0.5rem 0.9rem; }
+.stage-controls .game-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.stage-controls .game-bar:not(:empty) { padding-left: 0.5rem; border-left: 1px solid var(--gold-dark); }
+
+/* jukebox */
+.jukebox-chip { position: fixed; left: 1rem; bottom: 1rem; z-index: 3; display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; max-width: 60vw;
+  background: rgba(20, 0, 0, 0.65); color: var(--fg); padding: 0.4rem 0.8rem; border-radius: 8px; font-family: var(--typewriter); font-size: 0.9rem; }
+.jukebox-chip button:not(.link) { padding: 0.4rem 0.8rem; }
+.steps.three { grid-template-columns: 1fr 1.3fr 1fr; }
+.now-playing { font-family: var(--typewriter); color: var(--gold-bright); font-size: 1.15rem; margin: 0; min-height: 1.5em; overflow-wrap: anywhere; }
+.volume { display: grid; gap: 0.3rem; }
+.volume input[type="range"] { padding: 0; height: 2rem; accent-color: var(--gold); background: none; border: 0; }
+.tracklist { list-style: none; margin: 0; padding: 0; max-height: 45vh; overflow: auto; display: grid; gap: 0.4rem; }
+.tracklist button { width: 100%; text-align: left; padding: 0.6rem 0.8rem; }
+.tracklist button { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; }
+.tracklist .title { min-width: 0; overflow-wrap: anywhere; }
+.tracklist .dur { flex-shrink: 0; font-variant-numeric: tabular-nums; opacity: 0.75; }
+
+/* review: everyone's photos on one screen (--s = layout unit, --cw = cell width in s, both set from JS) */
+.review { align-content: center; }
+.review-grid { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; box-sizing: content-box; }
+.review-cell { width: calc(var(--s) * var(--cw)); flex: none; display: flex; flex-direction: column; align-items: center; }
+.review-grid { opacity: 0; }
+.review-grid.revealed { opacity: 1; }
+.review-grid.revealed .review-cell { animation: hang 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
+.review-loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.6rem 1.6rem; font-family: var(--typewriter); font-size: 1.4rem; box-shadow: 0 4px 10px #000a; }
+.review-slot {
+  width: calc(var(--s) * var(--sw, 4.6));
+  height: calc(var(--s) * var(--sh, 3.6));
+  display: grid;
+  place-items: center;
+}
+.review .pic.ready { opacity: 1; }
+.review-pair { display: flex; gap: calc(var(--s) * 0.4); }
+.review .pic {
+  --bw: calc(var(--s) * 0.3);
+  box-sizing: content-box;
+  width: calc(var(--s) * var(--pw, 4)); /* set per photo, so the frame hugs it */
+  height: calc(var(--s) * var(--ph, 3));
+  opacity: 0;
+  transition: opacity 0.25s;
+  border: var(--bw) solid transparent;
+  border-image: url("./assets/frame.png") 100 / var(--bw) round;
+  background: #1a0f08;
+  background-clip: padding-box;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-family: var(--typewriter);
+  font-size: calc(var(--s) * 0.4);
+}
+/* absolutely positioned so a portrait/huge photo can never stretch the frame */
+.review .pic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.review-name {
+  margin-top: calc(var(--s) * 0.1);
+  height: calc(var(--s) * 0.8);
+  max-width: 100%;
+  padding: 0 calc(var(--s) * 0.6);
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--gold-dark);
+  font-family: var(--typewriter);
+  font-size: calc(var(--s) * 0.5);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 3px 8px #000a;
+}
+@media (prefers-reduced-motion: reduce) { .review-cell { animation: none; } }
+.img-failed { display: grid; place-items: center; width: 100%; height: 100%; min-width: 12rem; min-height: 8rem; color: var(--muted); font-family: var(--typewriter); }
+.slot .slot-hint { color: #6b5a44; margin: 0; }
+/* The 3 digits a phone asking for the host remote shows, and the host phone's card repeats: typewriter, spaced like a party code. */
+.handover-pair { font-family: var(--typewriter); font-size: 1.3em; letter-spacing: 0.3em; font-weight: bold; white-space: nowrap; }
+.handover-pair.big { font-size: 3rem; color: var(--burgundy); margin: 0.2rem 0 0; padding-left: 0.3em; text-align: center; }
+.pair-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; align-items: start; }
+.pair-preview figure { margin: 0; display: grid; gap: 0.3rem; justify-items: center; text-align: center; }
+/* each preview takes the shape of its own image (landscape stays landscape, portrait stays portrait) */
+.pair-preview img { display: block; width: auto; height: auto; max-width: 100%; max-height: 40vh; background: #000; border: 3px solid var(--gold); border-radius: 2px; }
+.pair-preview .ph, .slot > .ph { width: 100%; aspect-ratio: 4 / 3; display: grid; place-items: center; background: #000; color: var(--muted); font-family: var(--typewriter); border: 3px dashed var(--gold); border-radius: 2px; }
+.pair-preview figcaption { font-family: var(--typewriter); color: var(--burgundy); }
+.slot .tech-detail { color: #6b5a44; font-family: monospace; font-size: 0.7rem; overflow-wrap: anywhere; margin: 0; }
+
+/* ---- The light (/light): a red bulb on a wooden box that lights up for a second ---- */
+/* just the bulb, full screen; the bar with its status and buttons appears while the mouse moves */
+.stage.light-stage .bulb { height: 80vh; }
+/* switching the light on: the bulb fades in onto the bare curtain */
+.light-show { display: contents; }
+.light-show > .bulb, .light-show > .light-bulbs { animation: light-in 1.6s ease-out; }
+@keyframes light-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .light-show > * { animation: none; } }
+.gate.light-check { min-height: 0; }
+/* modes with a bulb per trigger: up to three across (columns set inline), as big as fits */
+.light-bulbs { display: grid; gap: 2vh 6vw; justify-content: center; align-content: center; }
+.stage.light-stage .light-bulbs .bulb { height: 40vh; }
+.stage.light-stage .light-bulbs.few .bulb { height: 66vh; }
+.light-bar { max-width: min(94vw, 900px); }
+.light-bar-status { flex-basis: 100%; margin: 0; text-align: center; color: var(--fg); font-family: var(--typewriter); }
+.light-bar-status.small { font-family: system-ui, sans-serif; color: var(--muted); }
+/* sized by its height; the width follows from the drawing's shape */
+.bulb { position: relative; aspect-ratio: 240 / 300; justify-self: center; }
+.bulb svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+/* the glow: a halo in the bulb's colour (red, or --bulb) that fades up while the light is on */
+.bulb::before {
+  content: ""; position: absolute; left: 50%; top: 30%; width: 130%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%; background: radial-gradient(circle, var(--bulb, var(--bulb-red)), transparent 62%);
+  opacity: 0; transition: opacity 0.12s;
+}
+.bulb.on::before { opacity: 0.9; }
+.bulb-glass { fill: color-mix(in srgb, var(--bulb, var(--bulb-red)) 22%, transparent); stroke: var(--bulb, var(--bulb-red)); stroke-opacity: 0.6; stroke-width: 3; transition: fill 0.12s; }
+.bulb-wire, .bulb-filament { fill: none; stroke: #7a6a55; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bulb-base { fill: var(--gold-dark); stroke: var(--gold-edge); stroke-width: 2; }
+.bulb.on .bulb-glass { fill: var(--bulb, var(--bulb-red)); stroke: #fff; stroke-opacity: 0.8; }
+.bulb.on .bulb-filament { stroke: #fff; }
+.bulb-box { fill: var(--wood); stroke: var(--wood-dark); stroke-width: 2; }
+.bulb-box-lid { fill: var(--wood-dark); }
+.bulb-box-grain { fill: none; stroke: var(--wood-dark); stroke-opacity: 0.5; stroke-width: 1.5; }
+.bulb-box-hole { fill: #1a0f08; }
+/* the camera's picture is only read, never shown */
+.light-camera { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .bulb::before, .bulb-glass { transition: none; } }
+
+/* the host phone's light controls */
+.light-remote p { margin: 0; }
+/* a mode with several bulbs: each action beside a dot of its bulb's colour, two to a row */
+.light-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.light-key { display: flex; align-items: center; gap: 0.5rem; text-align: left; padding: 0.6rem 0.7rem; line-height: 1.2; }
+.light-key.wide { grid-column: 1 / -1; }
+/* everyone's one guess at the light's secret: a row per contestant, Right and Wrong until they've guessed, then the place and points or "wrong" */
+.light-got { display: grid; gap: 0.5rem; margin-top: 1rem; }
+.light-got h3 { margin: 0; }
+.light-got ul { list-style: none; padding: 0; margin: 0; }
+.light-got li { border-bottom: 1px solid #d9b24c44; }
+.light-got li.open { background: #0003; }
+.light-got-row { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 1fr auto 4rem; align-items: baseline; padding: 0.4rem 0.2rem; font-size: 1.05rem; color: var(--fg); }
+.light-got-row:focus-visible { outline: 2px solid var(--gold-bright); }
+.light-got-pts { color: var(--gold-bright); text-align: right; }
+/* not guessed yet: Right and Wrong in place of the place and points */
+.light-got-row.light-got-ask { cursor: default; grid-template-columns: 1fr auto; align-items: center; }
+.light-got-buttons { display: flex; gap: 0.4rem; }
+.light-got-buttons button { padding: 0.35rem 0.7rem; font-size: 0.95rem; }
+.light-got-fix { display: grid; gap: 0.4rem; padding: 0 0.2rem 0.6rem; }
+.light-got-fix .link { justify-self: start; }
+.light-key .swatch { flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--bulb); border: 2px solid var(--gold-dark); }
+
+/* the light: setting up a real Hue lamp, on the /light page */
+.hue-setup { width: min(92vw, 520px); text-align: left; }
+.hue-setup label { color: var(--ink); }
+.hue-setup .row { align-items: center; }
+.hue-setup button.link { color: #7a6a55; }
+/* the curtain's error pink is too light on paper */
+.hue-error { color: var(--burgundy); font-weight: bold; margin: 0; }
+/* the light: camera settings, with the only place the camera's picture is shown */
+.camera-setup { max-height: 92vh; overflow-y: auto; }
+/* grid items would otherwise grow to the video's full width */
+.camera-setup > * { min-width: 0; }
+.camera-preview { position: relative; background: #1a0f08; border: 3px solid var(--gold); border-radius: 2px; display: grid; place-items: center; overflow: hidden; }
+.camera-preview video { width: 100%; height: 100%; max-height: none; object-fit: contain; border: 0; }
+/* the heads being read: solid green where a face is read, dashed where only the head is found */
+.camera-head { position: absolute; border: 2px dashed var(--gold-bright); border-radius: 4px; pointer-events: none; }
+.camera-head.read { border: 3px solid #34c759; }
+.camera-count { position: absolute; bottom: 0.4rem; left: 50%; transform: translateX(-50%); background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.1rem 0.8rem; font-family: var(--typewriter); white-space: nowrap; }
+
+/* host phone: header with the music and light one tap away */
+.host-head { display: flex; align-items: center; gap: 0.5rem; }
+.host-head { justify-content: flex-end; }
+/* it stays at the top while the page scrolls, on a band of the deep burgundy that reaches the phone's edges so rows slide under it */
+.host-head {
+  position: sticky; top: 0; z-index: 4;
+  margin: -1rem -1rem 0; padding: 0.75rem 1rem;
+  background: rgb(42 8 7 / 0.95); box-shadow: 0 6px 10px -6px #000c;
+}
+.party-line { margin: -0.4rem 0 0; }
+.head-icon { padding: 0.35rem 0.6rem; font-size: 1.2rem; line-height: 1; filter: grayscale(0.7); opacity: 0.75; }
+.head-icon.lit { filter: none; opacity: 1; box-shadow: 0 3px 0 var(--gold-dark), 0 0 12px var(--gold-bright); }
+/* 💡 for the second the light flashes (the big screen shows nothing): filled and glowing in the bulb's colour */
+.head-icon.flash { filter: none; opacity: 1; background: color-mix(in srgb, var(--bulb, var(--bulb-red)) 35%, var(--paper)); box-shadow: 0 3px 0 var(--gold-dark), 0 0 18px 6px var(--bulb, var(--bulb-red)); }
+.head-icon.open { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+.phone.host .link.back { justify-self: start; }
+/* host phone: what the big screen shows right now, in one line */
+.on-screen { margin: 0; font-family: var(--typewriter); color: var(--gold-bright); }
+/* the running order: shown contestants dimmed, the next one outlined in gold */
+.picker.running li.shown > button:first-child { opacity: 0.55; }
+.picker.running li.next > button:first-child { outline: 3px solid var(--gold); outline-offset: 1px; }
+/* the one on the big screen right now (Headshot task): pressed in, like a marked chip */
+.picker.running li.up > button:first-child { transform: translateY(2px); box-shadow: inset 0 2px 3px #0005; background: #e6d6b0; font-weight: bold; }
+.picker.running li > button:first-child { flex-direction: row; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.picker.running .stamp { font-size: 0.75rem; align-self: center; }
+/* the resubmit column keeps its width on every row, so names line up */
+.picker .lock { width: 3.4rem; flex: none; display: grid; place-items: center; }
+span.lock { padding: 0; }
+.party-settings { display: grid; gap: 0.6rem; justify-items: start; }
+.party-settings .toggles { justify-self: stretch; }
+.party-settings .download { margin-top: 0; }
+.party-settings .download p { margin: 0; }
+.party-settings .party-name { justify-self: stretch; }
+.party-settings .host-pin { display: grid; gap: 0.3rem; justify-items: start; }
+.party-settings .host-pin label { justify-self: stretch; }
+.party-settings .host-pin p { margin: 0; }
+.party-settings .units-setting { display: grid; gap: 0.3rem; justify-self: stretch; }
+/* "Reset scores…" opened in place: what it clears and keeps, the guests switch, then its button */
+.reset-scores { justify-self: stretch; }
+.reset-scores h3, .reset-scores p { margin: 0; }
+.reset-scores .row { align-items: center; gap: 1rem; }
+/* host phone, a contestant on the big screen */
+h2.contestant { font-size: 1.8rem; margin: 0.2rem 0 0; }
+h2.contestant .muted { font-size: 0.6em; }
+.phone.host button.lower { padding: 0.8rem; margin-top: 0.75rem; }
+.box-setup h3 { margin: 0.4rem 0 0; font-family: var(--typewriter); font-weight: normal; color: var(--gold); font-size: 1.05rem; }
+.box-setup .remote-head h3 { margin: 0; }
+.box-setup h3.fold-head button { all: unset; cursor: pointer; display: block; width: 100%; padding: 0.3rem 0; }
+.box-setup h3.fold-head button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.box-setup .choices .played { margin-left: 0.4rem; font-size: 0.75rem; color: #7a6a55; text-transform: uppercase; letter-spacing: 0.06em; }
+.box-setup .choices .active .played { color: var(--ink); }
+.box-setup .choices > p { margin: 0.3rem 0; }
+.box-wait { font-family: var(--typewriter); color: var(--fg); font-size: 1.15rem; }
+.box-setup .remote-head .link { white-space: nowrap; }
+/* join form: the name is taken, maybe by this guest on another phone (plain text, not an error) */
+.same-name { display: grid; gap: 0.5rem; }
+.same-name p { margin: 0; }
+/* host phone: a guest asking to move to a new phone. Paper with a burgundy edge; blocks nothing */
+.move-request { background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); border-top: 6px solid var(--burgundy); border-radius: 6px; padding: 0.8rem; display: grid; gap: 0.6rem; box-shadow: 0 4px 10px #0008; }
+.move-request p { margin: 0; }
+.move-request .row button { flex: 1; }
+/* between games: the party's Taskmaster portrait, centred, the frame half the screen's height */
+.between-games { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; }
+.between-games .frame img { width: auto; height: calc(50vh - 2 * var(--bw)); max-width: calc(100vw - 2 * var(--bw) - var(--pad)); }
+.portrait-setting { display: flex; gap: 0.8rem; align-items: center; justify-self: stretch; }
+.portrait-setting img, .portrait-setting .ph { width: 5rem; height: 6.5rem; object-fit: cover; border: 3px solid var(--gold); border-radius: 2px; flex: none; }
+.portrait-setting .ph { display: grid; place-items: center; text-align: center; font-size: 0.8rem; color: var(--muted); border-style: dashed; }
+.portrait-text { display: grid; gap: 0.3rem; justify-items: start; font-family: var(--typewriter); }
+
+/* ---- Secret Tasks: a white envelope sealed with the TM wax seal; opened, the task is typed on paper ---- */
+.secret-tab { justify-self: start; }
+.envelope {
+  position: relative; display: block; width: min(100%, 22rem); aspect-ratio: 3 / 2; margin: 0.5rem auto; padding: 0;
+  border: 0; background: none; box-shadow: none; border-radius: 0; filter: drop-shadow(0 6px 10px #0008);
+}
+button.envelope { cursor: pointer; }
+button.envelope:active { transform: none; box-shadow: none; }
+.envelope > span { position: absolute; inset: 0; }
+.env-back { background: #ece7dc; }
+/* the front is the two lower folds meeting in a V */
+.env-front { background: linear-gradient(#fff, #f3f0e8); clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); }
+.env-flap {
+  background: linear-gradient(#fff, #efebe0); clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top center; transition: transform 0.5s ease-in, background 0.3s;
+}
+/* closed, the flap is folded down over the front: a slightly larger, darker copy of its shape peeks out below its edges as the fold's shadow */
+.env-flap-shade { background: linear-gradient(#ddd6c4, #c9c1ad); clip-path: polygon(0 0, 100% 0, 50% 63%); transition: opacity 0.2s; }
+.envelope.open .env-flap-shade { opacity: 0; }
+.envelope.open .env-flap { transform: rotateX(180deg); background: #e6e0d2; }
+/* the seal sits where the flap's point meets the front; opened, it breaks and falls away */
+.wax-seal.env-seal {
+  inset: auto; left: 50%; top: 58%; right: auto; bottom: auto; width: 4.4rem; height: 4.4rem; font-size: 1.7rem;
+  transform: translate(-50%, -50%);
+  box-shadow: inset 0 0 0 0.35rem #a81a14, inset 0 0 0 0.42rem #6c0c08, 0 3px 6px #0007;
+  transition: transform 0.5s ease-in, opacity 0.5s;
+}
+/* the fallen seal is invisible but would still sit over "Seal it again" below the envelope and catch taps meant for it */
+.envelope.open .env-seal { transform: translate(-50%, 140%) rotate(25deg) scale(0.9); opacity: 0; pointer-events: none; }
+/* the pile: sealed envelopes scattered where they fell, to pick from */
+.env-pile { position: relative; aspect-ratio: 1 / 1.1; width: 100%; background: #0000000d; border-radius: 4px; overflow: hidden; }
+.pile-spot { position: absolute; width: 22%; display: block; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+button.pile-spot:active { box-shadow: none; }
+.pile-spot:disabled { opacity: 1; cursor: default; }
+.pile-spot.lifted { cursor: grabbing; scale: 1.08; }
+.pile-spot.lifted .envelope.mini { filter: drop-shadow(0 8px 10px #0009); }
+.pile-spot .envelope.mini { width: 100%; margin: 0; filter: drop-shadow(0 2px 3px #0008); }
+.pile-spot.picked { z-index: 1; filter: drop-shadow(0 0 6px var(--gold)); animation: picked 0.6s ease-out forwards; }
+@keyframes picked { to { transform: scale(1.5) rotate(0deg); } }
+.envelope.mini .env-seal { width: 1.5rem; height: 1.5rem; font-size: 0.55rem; top: 56%; box-shadow: inset 0 0 0 0.12rem #a81a14, 0 1px 2px #0007; }
+/* the task lies in front of the envelope, anchored to its lower edge and growing upward, so it adds no height */
+.env-stack { position: relative; width: min(100%, 22rem); margin: 1.6rem auto 0.5rem; }
+.env-stack > .envelope { width: 100%; margin: 0; }
+.env-letter {
+  position: absolute; left: 5%; right: 5%; bottom: 8%; z-index: 1; box-sizing: border-box;
+  background: radial-gradient(ellipse at 30% 20%, #f4ecd6, #e9dcbc 60%, #d9c79c); color: #1f1a14;
+  font-family: var(--typewriter); font-size: 1.15rem; line-height: 1.4; padding: 0.9rem 1rem;
+  box-shadow: 0 4px 10px #0008; animation: letter-out 0.6s ease-out backwards;
+}
+.env-letter p { margin: 0; position: relative; overflow-wrap: anywhere; }
+.env-ghost { visibility: hidden; }
+.env-typed { position: absolute; inset: 0; }
+@keyframes letter-out { from { opacity: 0; transform: translateY(2rem) scale(0.92); } }
+.envelope-slot { justify-items: stretch; }
+.envelope-slot h2 { text-align: center; }
+.envelope-slot .slot-hint { text-align: center; }
+/* the name stays at the top; the envelope centres in the room below it, which leaves space for the open flap to rise without covering the name */
+.stage.envelopes { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2vh; padding-top: 5.5rem; box-sizing: border-box; }
+.stage.envelopes:has(.finale) { justify-content: flex-start; padding: 5.5rem 1vw 2vh; gap: 1.5vh; }
+.stage.envelopes .env-stack { width: min(50vw, 52vh); flex: none; margin: auto 0; }
+.env-letter.big { left: 50%; right: auto; bottom: auto; top: 50%; translate: -50% -50%; width: min(86vw, 110vh); font-size: clamp(1.4rem, 5vh, 3.4rem); padding: 3vh 4vh; }
+.stage.envelopes .env-seal { width: 9vh; height: 9vh; font-size: 3.6vh; }
+.task-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.task-list li { display: flex; gap: 0.5rem; align-items: baseline; justify-content: space-between; overflow-wrap: anywhere; }
+.task-list button { padding: 0.1rem 0.5rem; flex: none; }
+@media (prefers-reduced-motion: reduce) {
+  .env-flap, .env-flap-shade, .wax-seal.env-seal { transition: none; }
+  .env-letter { animation: none; }
+}
+
+/* Secret Tasks' finish screen: opened envelopes tossed in a pile, each with its task card on it. Sizes follow the board's width and the number of columns. */
+.finale { position: relative; flex: 1; min-height: 0; width: min(98vw, 190vh); container-type: size; }
+.finale-spot { position: absolute; width: 13em; translate: -50% -50%; font-size: min(calc(100cqw / var(--cols) / 16.5), calc(100cqh / var(--rows) / 11)); }
+.finale-envelope { position: absolute; left: 50%; top: 50%; width: 96%; margin: -12% 0 0 -48%; }
+/* born open: no flap swinging, no seal */
+.finale-envelope .envelope * { transition: none; }
+.finale-envelope .env-seal { display: none; }
+.finale-envelope .envelope { width: 100%; margin: 0; }
+.finale-card {
+  position: relative; box-sizing: border-box; padding: 0.7em 0.8em; color: #1f1a14; font-family: var(--typewriter); line-height: 1.3;
+  background: radial-gradient(ellipse at 30% 20%, #f4ecd6, #e9dcbc 60%, #d9c79c); box-shadow: 0 0.3em 0.7em #000a; overflow-wrap: anywhere;
+}
+.finale-card strong { display: block; margin-bottom: 0.3em; font-weight: normal; text-transform: uppercase; letter-spacing: 0.08em; color: var(--burgundy); font-size: 0.85em; }
+
+/* Secret Tasks: scoring one turn on the host phone */
+.turn { display: grid; gap: 0.5rem; }
+.turn h3 { margin: 0.25rem 0 0; font-size: 1rem; }
+.picker li.stacked { flex-direction: column; }
+.picker li.stacked .turn { padding: 0 0.25rem 0.5rem; }
+
+/* tally marks: four strokes, the fifth struck across them */
+.tally { display: inline-flex; gap: 0.45em; font-family: var(--typewriter); font-weight: bold; letter-spacing: 0.08em; white-space: nowrap; }
+.tally-group { position: relative; }
+.tally-group.five::after { content: ""; position: absolute; left: -0.15em; right: -0.15em; top: 50%; border-top: 0.12em solid currentColor; transform: rotate(-22deg); }
+.finale-card strong .tally { margin-left: 0.4em; color: var(--ink); }
+
+/* Secret Tasks' ✉ page: a task you tap to fix, the box it becomes, and the receipt that fades */
+.task-list button.task-text { flex: 1; padding: 0; background: none; border: 0; box-shadow: none; color: inherit; text-align: left; font: inherit; letter-spacing: normal; }
+.task-edit { flex: 1; display: grid; gap: 0.4rem; }
+.task-edit textarea { width: 100%; box-sizing: border-box; }
+.leftovers { display: grid; gap: 0.5rem; }
+.leftovers h3 { margin: 0; }
+.fade-note { animation: fade-note 4s forwards; }
+@keyframes fade-note { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fade-note { animation: none; } }
+
+/* a header icon that needs the host (✉: someone hasn't looked, or is waiting for an envelope): a burgundy dot, not the gold "running" glow */
+.head-icon.alert { position: relative; filter: none; opacity: 1; }
+.head-icon.alert::after { content: ""; position: absolute; top: -0.2rem; right: -0.2rem; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--burgundy); border: 2px solid var(--paper); }
+
+/* Secret Tasks' "Who has what": a task shows in its row only while the name is held */
+.picker button.peek { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.picker button.peek.holding { transform: translateY(2px); box-shadow: inset 0 2px 3px #0005; }
+.peek-task { flex-basis: 100%; display: grid; gap: 0.2rem; font-weight: bold; overflow-wrap: anywhere; }
+.peek-task small { font-weight: normal; color: #7a6a55; }
+.picker li.stacked { gap: 0.4rem; }
+.picker.running .tally { margin-left: 0.6rem; margin-right: auto; }
+.picker.running li.now > button:disabled { opacity: 1; font-weight: bold; }
+.move-request .muted { color: #7a6a55; }
+
+/* the task card on a phone: sized for the hand, not the room */
+.task-card.small { width: 100%; box-sizing: border-box; padding: 1.4rem 1.3rem 4.6rem; font-size: 1rem; line-height: 1.4; box-shadow: 0 6px 16px #000a; }
+.task-card.small p { margin-bottom: 0.9em; }
+.task-card.small .wax-seal { right: 1.1rem; bottom: 0.9rem; width: 3.4rem; height: 3.4rem; font-size: 1.3rem; box-shadow: inset 0 0 0 0.35rem #a81a14, inset 0 0 0 0.45rem #6c0c08, 0 3px 8px #0007; }
+
+/* Secret Tasks on a guest's phone: arriving (stamp, welcome, rules card, pile) and the envelope */
+.envelope-slot.arrival > .stamp { justify-self: center; }
+.envelope-slot.arrival > h2 { text-align: center; }
+.envelope-slot > .link { justify-self: center; }
+/* the heading's circled ?: unfolds the rules card right under it */
+.envelope-slot h2.with-help { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+.help-q {
+  flex: none; width: 1.7rem; height: 1.7rem; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  border: 2px solid currentColor; background: none; box-shadow: none; color: inherit;
+  font-family: var(--typewriter); font-size: 1rem; font-weight: bold; line-height: 1;
+}
+.help-q[aria-expanded="true"] { background: var(--burgundy); color: var(--paper); border-color: var(--burgundy); }
+button.help-q:active { transform: none; box-shadow: none; }
+
+/* Secret Tasks' reveal opening: the same pile as the finish screen, still sealed, each envelope hanging in */
+.finale-spot.sealed { animation: hang 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
+.finale-spot.sealed .finale-envelope { margin-top: -30%; }
+.finale-spot.sealed .env-seal { display: grid; }
+@media (prefers-reduced-motion: reduce) { .finale-spot.sealed { animation: none; } }
+
+/* The scoreboard on the host remote (🏆) */
+.scoreboard-remote section { display: grid; gap: 0.5rem; }
+.sb-note { white-space: pre-wrap; }
+.sb-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+/* names are short, so a narrow name column keeps each contestant on one line, with "now N" under the name; DQ sits by the name */
+.sb-rows li { display: grid; grid-template-columns: 4.5rem 3rem 1fr 3rem; align-items: center; gap: 0.6rem; }
+/* A locked party (partyLock.tsx): the points given stay at full strength, the rest fade back; a tap's line goes under the row */
+.sb-points.locked .sb-rows .choices button:not([aria-pressed="true"]), .sb-points.locked .sb-result { opacity: 0.35; }
+.sb-rows li.sb-locked { display: block; }
+.locked-line { margin: 0; }
+button.link.locked { opacity: 0.55; }
+.sb-name { display: grid; line-height: 1.2; font-family: var(--typewriter); color: var(--fg); overflow-wrap: anywhere; }
+.sb-chips { flex-wrap: nowrap; }
+.sb-chips button { flex: 1 1 0; min-width: 2.4rem; padding: 0.55rem 0; text-align: center; font-size: 1.05rem; }
+.sb-now { white-space: nowrap; font-family: var(--typewriter); }
+.sb-next { justify-self: end; }
+/* DQ in the chips: what a DQ'd contestant was given, struck through; a dashed chip is what someone had before a DQ moved them up */
+.sb-chips button.was { text-decoration: line-through; opacity: 0.55; }
+.sb-chips button.before, .sb-before { border: 2px dashed var(--gold-dark); background: transparent; color: var(--fg); box-shadow: none; }
+.sb-before { display: inline-block; margin-left: 0.25em; padding: 0 0.25em; border-width: 1.5px; border-radius: 4px; font-size: 0.55em; vertical-align: middle; color: var(--muted); }
+.sb-before-key { margin: 0; }
+.sb-before-key .sb-before { width: 1.4rem; height: 1.4rem; margin: 0 0.3rem 0 0; }
+.sb-dq-line .link { padding: 0; }
+/* a measured task: one line per contestant, DQ, the number box, the unit (or Noisemaster's restarts), the points over the place */
+/* one grid for every row (subgrid), so the columns line up whatever each row's unit or restarts say */
+/* six columns on a phone, so the gaps are tight enough for a Noisemaster time to fit its box */
+.sb-rows.sb-measured { grid-template-columns: 4.2rem 3rem minmax(0, 1fr) auto 3.2rem 3rem; column-gap: 0.35rem; }
+.sb-rows.sb-measured li { grid-column: 1 / -1; grid-template-columns: subgrid; row-gap: 0.35rem; column-gap: 0.35rem; }
+.sb-measure { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
+.sb-override { grid-column: 1 / -1; }
+.sb-result { min-width: 0; padding: 0.5rem 0.4rem; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.sb-measured li.dq .sb-result { opacity: 0.45; text-decoration: line-through; }
+/* the light: where it came in the order, in place of the number box (it's marked on 💡) */
+.sb-got { min-width: 0; padding: 0.5rem 0; font-size: 1.05rem; }
+.sb-measured li.dq .sb-got { opacity: 0.45; text-decoration: line-through; }
+.sb-unit { font-family: var(--typewriter); white-space: nowrap; }
+.sb-pts { display: grid; justify-items: center; padding: 0.15rem 0; line-height: 1.1; background: none; border: 0; border-radius: 6px; box-shadow: none; color: var(--fg); }
+.sb-pts b { font-size: 1.5rem; font-weight: normal; white-space: nowrap; }
+.sb-pts .small { color: var(--muted); }
+.sb-pts.open { outline: 2px solid var(--gold); }
+.sb-pts:disabled { opacity: 1; cursor: default; }
+.sb-hand { margin-left: 0.1em; font-size: 0.55em; color: var(--muted); }
+/* DQ: the same small chip on every points row, by the name */
+.sb-dq { flex-wrap: nowrap; }
+.sb-dq button { width: 100%; padding: 0.55rem 0; font-size: 0.95rem; }
+/* the bonus point: the DQ chip's size, at the far end of the row since it goes on top of the score */
+.sb-bonus { flex-wrap: nowrap; }
+.sb-bonus button { width: 100%; padding: 0.55rem 0; font-size: 0.95rem; }
+.sb-override { display: grid; gap: 0.3rem; }
+.sb-override > :last-child { justify-self: end; }
+/* LO, under a dB box while it's typed in: one small chip, since it's rarely needed */
+.sb-lo { grid-template-columns: auto 1fr; align-items: center; gap: 0.6rem; }
+.sb-lo > :last-child { justify-self: start; }
+.sb-lo .sb-chips button { flex: none; width: 4.5rem; }
+.sb-scoring { display: grid; gap: 0.5rem; }
+.sb-scoring p { margin: 0; }
+.sb-scoring .choices button { flex: 1 1 5rem; white-space: nowrap; }
+/* iPad in landscape: the name column fits the longest name and the box keeps its width, so DQ and the points stay by the name */
+@media (min-width: 900px) {
+  .sb-rows.sb-measured { grid-template-columns: fit-content(14rem) 3rem 16rem auto 3.4rem 3rem; justify-content: start; column-gap: 1rem; }
+  .sb-rows.sb-measured li { column-gap: 1rem; }
+  .sb-measured .sb-name { grid-auto-flow: column; justify-content: start; align-items: baseline; column-gap: 0.6rem; }
+  .sb-override { max-width: 36rem; }
+}
+.sb-task-list, .sb-contestant-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.sb-task-list li, .sb-contestant-list li { display: flex; gap: 0.5rem; align-items: stretch; }
+.sb-task-list li.dragging { opacity: 0.7; }
+/* a task's song: a slim strip under its row, in line with the task card (see SongStrip.tsx) */
+.sb-song { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; width: 100%; text-align: left; padding: 0.45rem 0.8rem; font-size: 0.95rem; }
+.sb-song .title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-song .dur { flex: none; font-variant-numeric: tabular-nums; opacity: 0.75; }
+.sb-song:disabled { opacity: 0.55; }
+.sb-song-field { display: grid; gap: 0.3rem; }
+.sb-song-field .label { color: var(--muted); }
+.sb-song-pick { display: flex; gap: 0.5rem; }
+.sb-song-field .pick { flex: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; min-width: 0; text-align: left; padding: 0.7rem; }
+.sb-song-field .pick .title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-song-field .pick .dur { flex: none; opacity: 0.75; }
+.sb-song-field .tracklist { max-height: 15rem; }
+.sb-song-field p { margin: 0; }
+.sb-task-list li > .sb-add { flex: 1; }
+.sb-handle { flex: none; padding: 0 0.7rem; font-size: 1.3rem; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.sb-task { flex: 1; display: grid; gap: 0.15rem; text-align: left; min-width: 0; }
+.sb-task:disabled { opacity: 1; cursor: default; }
+/* The tiebreaker task is played only on a tie, so until then it looks disabled, as the style guide says (its ✎ still works). */
+.sb-task.sb-tiebreaker:disabled, .sb-task.sb-declare:disabled { opacity: 0.45; cursor: not-allowed; }
+.sb-task-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-task .muted, .sb-contestant-name .muted { color: #7a6a55; }
+.sb-start { flex: none; white-space: nowrap; }
+.sb-add { display: grid; gap: 0.5rem; }
+.sb-add textarea { font: inherit; width: 100%; padding: 0.7rem; border-radius: 6px; border: 2px solid var(--gold-dark); background: var(--paper); color: var(--ink); }
+/* the scoreboard's window, 140 by 184 inside its gold frame, so the thumbnail shows what the TV will */
+.sb-photo { flex: none; align-self: center; width: 2.8rem; height: calc(2.8rem * 184 / 140); padding: 0; display: grid; place-items: center; overflow: hidden; font-size: 1.4rem; }
+.sb-photo img { width: 100%; height: 100%; object-fit: cover; }
+/* the headshot as the scoreboard crops it */
+.sb-photo-fill { width: 100%; height: 100%; background-repeat: no-repeat; }
+.sb-contestant-name { flex: 1; text-align: left; }
+.sb-rename { flex: 1; display: flex; gap: 0.4rem; align-items: center; }
+.sb-contestant-name { display: flex; align-items: baseline; gap: 0.6rem; }
+.sb-contestant-name .muted { margin-left: auto; }
+/* someone who joined before there was a guest list: plain text, not a button */
+.sb-loose { display: flex; align-items: center; padding: 0.6rem 0.9rem; font-family: var(--typewriter); color: var(--fg); }
+.sb-loose .muted { color: var(--muted); }
+/* run of show: the game in progress, and the way into the next task's points */
+.sb-now-playing { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; font-family: var(--typewriter); color: var(--fg); }
+.sb-now-playing button { flex: none; }
+.sb-give { text-align: left; }
+.sb-rename button { flex: none; }
+.sb-photo-choice { flex: 1; display: grid; gap: 0.3rem; }
+.sb-photo-choice .row { gap: 0.4rem; align-items: center; }
+.sb-photo-choice .row > * { flex: none; white-space: nowrap; }
+@media (min-width: 1000px) {
+  /* Plan the party on a wide iPad: tasks on the left, contestants on the right, the rest across */
+  .scoreboard-remote.plan:not(.task-edit-page) { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; align-items: start; }
+  .scoreboard-remote.plan > h2, .scoreboard-remote.plan > button, .scoreboard-remote.plan > .party-summary, .scoreboard-remote.plan > .rules-setup, .scoreboard-remote.plan > .envelopes { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .sb-chips { gap: 0.3rem; }
+  .sb-chips button { min-width: 0; }
+}
+.recent-name { font-family: var(--typewriter); }
+/* Checking in from the guest list */
+
+/* ---- Useless conversions (📏): a measurement in, the useless unit closest to a round number out ---- */
+.converter .choices.tasks button { flex-basis: 100%; text-align: left; }
+.converter .choices.tasks .muted { color: #7a6a55; }
+.converter .choices.tasks button.active .muted { color: inherit; }
+/* the common units while a task's unit is in use: still tappable, but plainly not the one in use */
+.converter .choices.idle button { opacity: 0.55; }
+/* the five kinds sit three and two, never four and a lone one; a unit ("fl oz") never breaks over two lines */
+.converter .choices.kinds button { flex-basis: 5.5rem; }
+.converter .choices.units button { flex-basis: 3rem; white-space: nowrap; }
+.converter .choices.units button.thing { flex-basis: 100%; }
+.converter .find-thing { display: grid; gap: 0.5rem; }
+.converter .feet-in, .time-limit { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.8rem; }
+.converter .feet-in > span, .time-limit > span { grid-column: 1 / -1; color: var(--muted); }
+.converter .feet-in label, .time-limit label { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; align-items: center; }
+/* a part's time limit in ✎: labelled like the task text above it, its line under both boxes */
+.time-limit > span { color: inherit; }
+.time-limit > p { grid-column: 1 / -1; margin: 0; }
+.slot.conversion p { margin: 0; color: #6b5a44; }
+.slot.conversion .lead { font-family: var(--typewriter); color: #1f1a14; font-size: 1.05rem; }
+.slot.conversion .main { font-family: var(--typewriter); color: var(--burgundy); font-size: 2rem; line-height: 1.1; }
+.slot.conversion .tracklist { max-height: 15rem; }
+.slot.conversion .summary-links { justify-content: center; flex-wrap: wrap; }
+.unit-field { display: grid; gap: 0.5rem; }
+.unit-field .unit-size { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem; align-items: center; }
+.unit-field .unit-size.after { grid-template-columns: 1fr auto; }
+.unit-field .choices.units button { flex: 1 1 3.5rem; white-space: nowrap; }
+.unit-field p { margin: 0; }
+/* the big screen: the same three lines on a paper card, hung on the curtain */
+.conversion-card { background: var(--paper); border: 3px solid var(--gold-dark); border-radius: 6px; box-shadow: 0 18px 28px rgba(0, 0, 0, 0.7);
+  padding: 5vh 6vw; max-width: 80vw; text-align: center; font-family: var(--typewriter); color: #1f1a14; display: grid; gap: 2vh;
+  animation: hang 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
+.conversion-card p { margin: 0; }
+.conversion-card .lead { font-size: clamp(1.4rem, 5vh, 3.2rem); }
+.conversion-card .main { font-size: clamp(2.6rem, 13vh, 9rem); color: var(--burgundy); line-height: 1; }
+@media (prefers-reduced-motion: reduce) { .conversion-card { animation: none; } }
+
+/* Task text: a task's words on the paper task card, its type centred on top. On the host's phone a step bigger for
+   reading aloud in a dim room; on the big screen centred on the curtain, the type shrinking until it all fits. */
+.task-card.centred .task-label { text-align: center; }
+.task-card.small.reading { font-size: 1.15rem; line-height: 1.45; }
+.task-card.small.reading p { margin-bottom: 0.75em; }
+.task-text-stage { padding: 4vh 6vw; box-sizing: border-box; }
+.task-text-stage .task-card { width: min(100%, 130vh); box-sizing: border-box; padding: 5vh 7vh 13vh; font-size: var(--text-size, 3vh); }
+.task-text-stage .task-card p { margin: 0 0 0.55em; }
+.task-text-stage .task-card .task-label { margin-bottom: 1em; }
+/* a part of a task's words in its ✎ (host remote only: the word "part" never reaches the big screen, a phone or the PDF) */
+.sb-part { display: grid; gap: 0.6rem; }
+.sb-part > .link, .extra-open > .link { justify-self: start; }
+.part-pick { display: grid; gap: 0.3rem; }
+.part-pick-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.part-pick .choices button { flex: 1 1 4rem; }
+.part-label { margin: 0; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sb-type { display: grid; gap: 0.5rem; }
+.sb-type .choices button { flex: 1 1 5rem; }
+.sb-type p { margin: 0; }
+.sb-task-text textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 0.7rem; border-radius: 6px; border: 2px solid var(--gold-dark); background: var(--paper); color: var(--ink);
+  field-sizing: content; min-height: 4.5rem; line-height: 1.4; }
+/* the tiebreaker's "Tap who won.": fixed to the bottom, so the winner is one tap away however far the story has scrolled */
+.sb-won-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; padding: 0.6rem 1rem calc(1.2rem + env(safe-area-inset-bottom)); background: var(--burgundy);
+  border-top: 3px solid var(--gold); box-shadow: 0 -8px 20px #0009; display: grid; gap: 0.5rem; }
+.sb-won-bar > * { width: 100%; max-width: 1068px; margin: 0 auto; }
+.sb-won-bar p { margin: 0; }
+.sb-won-bar .picker { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
+.sb-points.has-bar { padding-bottom: 9rem; }
+.task-page.has-bar { padding-bottom: 9rem; }
+/* "Show the task" while its text is up: gold, pressed in like a marked chip */
+button.big.pressed { transform: translateY(2px); box-shadow: inset 0 3px 6px #0008; filter: brightness(0.85); }
+
+/* A completed party (see LockedSlot): the red stamp on paper, under the party line; and the offer to lock it after the haul. */
+.party-lock { gap: 0.5rem; padding: 0.8rem 1rem; }
+.party-lock > button:not(.link) { justify-self: start; }
+
+/* Run of show: the next task on a paper card, with the night's gold button */
+.up-next { background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); border-radius: 6px; padding: 0.9rem 1rem 1rem; display: grid; gap: 0.4rem; box-shadow: 0 4px 10px #0008; }
+.up-next p { margin: 0; }
+.up-next .up-next-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7a6a55; }
+.up-next h3 { margin: 0; font-family: var(--typewriter); font-weight: normal; color: var(--ink); font-size: 1.3rem; }
+.up-next .up-next-note { color: #6b5a44; font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.up-next button { margin-top: 0.4rem; }
+/* the read-only task list: a number, the name, one short state; scored ones quiet, the next one gold */
+.run-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #ffffff22; }
+.run-list li { border-bottom: 1px solid #ffffff22; }
+.run-list button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 1.6rem 1fr auto; gap: 0.6rem; align-items: baseline; padding: 0.65rem 0.2rem; font-family: var(--typewriter); color: var(--fg); }
+.run-list button:focus-visible { outline: 2px solid var(--gold); }
+.run-list .n { color: var(--muted); }
+.run-list .state { font-size: 0.8rem; color: var(--muted); text-align: right; }
+.run-list li.done button { color: var(--muted); }
+.run-list li.next button, .run-list li.next .state { color: var(--gold-bright); }
+.run-links { display: grid; justify-items: center; gap: 0.2rem; margin-top: 1rem; }
+.run-links .party-settings { justify-self: stretch; }
+/* a task's page: the task as the title, its number and kind under it */
+.task-head h1 { margin: 0; font-size: 1.9rem; line-height: 1.15; }
+.task-head p { margin: 0.2rem 0 0; }
+.task-page .sb-points { display: grid; gap: 0.5rem; margin-top: 1rem; }
+.task-page .sb-points h2 { margin: 0; }
+.task-page .sb-points p { margin: 0; }
+.task-page > p { margin: 0; }
+
+/* ---- Plan the party, and a task's ✎ page ---- */
+/* a summary line: what's set, with "Change" to open just that part in place */
+.summary-line { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; padding: 0.6rem 0; border-top: 1px solid #ffffff22; font-family: var(--typewriter); }
+/* Print on Plan the party: the task count under the Task pages switch belongs to it, so no rule above it */
+.print .toggle-options > .summary-line { border-top: 0; padding: 0.1rem 0; }
+/* a switch's own options hang off it: indented under its label, on a gold rule, so they read as that switch's */
+.toggle-options { display: grid; gap: 0.5rem; margin: 0 0 0.6rem 0.4rem; padding: 0.15rem 0 0.15rem 0.9rem; border-left: 2px solid var(--gold-dark); }
+.summary-line > span { min-width: 0; overflow-wrap: anywhere; }
+.summary-line .link { flex: none; }
+.summary-links { display: flex; gap: 1.2rem; flex: none; }
+.summary-line .x { flex: none; }
+.party-summary .party-settings { padding: 0.5rem 0 0.8rem; }
+.plan .sb-task-list li .sb-task { opacity: 1; cursor: default; }
+.chip-add { justify-self: start; }
+.extras { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.extras > .summary-line, .extras > .extra-open { flex-basis: 100%; }
+.task-edit-page.sb-add { gap: 0.8rem; }
+.extra-open { display: grid; gap: 0.6rem; padding: 0.7rem 0.8rem; border: 2px dashed var(--gold-dark); border-radius: 6px; }
+.extra-open .row { align-items: center; }
+.save-row { display: grid; gap: 0.4rem; justify-items: center; }
+.save-row .big { justify-self: stretch; }
+.end-night { justify-self: center; }
+.pile-setup { display: grid; gap: 0.6rem; padding-bottom: 0.6rem; }
+.pile-setup .task-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+
+/* Pressed in: a thing that is on right now (a song playing) and pauses with one tap. Never gold. */
+.pressed-in { transform: translateY(2px); box-shadow: inset 0 2px 3px #0005; background: #e6d6b0; font-weight: bold; }
+.now-playing-strip { margin: 0.2rem 0; }
+.read-out { display: grid; gap: 0.5rem; }
+.read-out h3 { margin: 0; }
+.read-out .conversion { text-align: center; }
+
+/* Run of show before the first task: who's here */
+.arrivals { display: grid; gap: 0.5rem; }
+.arrivals h3 { margin: 0; }
+.arrivals-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.arrivals-list li { display: flex; align-items: center; gap: 0.6rem; }
+.arrivals-list li.away { opacity: 0.55; }
+/* the scoreboard window's shape, cropped as it will be */
+.arrivals-list .face { flex: none; width: 2rem; height: calc(2rem * 184 / 140); border-radius: 4px; background: #0004; border: 1px solid var(--gold-dark); overflow: hidden; }
+.arrivals-list .face .fill { display: block; width: 100%; height: 100%; background-repeat: no-repeat; }
+.arrivals-list .name { flex: 1; font-family: var(--typewriter); }
+
+/* ---- the guest phone: the host remote's layout (title, status line, one "To do now" card, quiet rows, quiet links) ---- */
+.guest-head h1 { margin: 0; font-size: 1.9rem; text-align: left; }
+.guest-head p { margin: 0.2rem 0 0; }
+.phone.guest .notice { text-align: left; }
+.on-screen.big { font-size: 1.35rem; line-height: 1.3; }
+.party-line { text-align: center; margin: 0; }
+/* a line of text with one small paper chip at its right (Run of show's "Show QR" by the code); "Show scores" sits under what's on the big screen, since that line runs long */
+.line-chip { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.line-chip .party-line { text-align: left; }
+.line-chip-button { flex: none; padding: 0.3rem 0.65rem; font-size: 0.85rem; line-height: 1.2; }
+.line-chip-button.under { justify-self: start; margin-top: -0.4rem; }
+/* side-by-side line chips under their line ("Show scores", "Show rules") */
+.line-chips.under { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-self: start; margin-top: -0.4rem; }
+/* Task · Scores · Clock · Curtain under the big-screen line on every host page: four equal line chips, what's up pressed in */
+.stage-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: -0.4rem; }
+.stage-chips .line-chip-button { padding-inline: 0.2rem; }
+.list-label { margin: 0.4rem 0 0; font-family: var(--typewriter); color: var(--gold); font-size: 1.1rem; }
+.run-list .row-line { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: 0.6rem; align-items: baseline; padding: 0.65rem 0.2rem; font-family: var(--typewriter); color: var(--fg); }
+.run-list li.done .row-line { color: var(--muted); }
+.run-list li.next .row-line { color: var(--gold-bright); }
+/* Lists of things to do (the guest's to-do list, the prize task's "Prizes in"): finished rows recede, rows with something left stand out with a gold tag to tap. */
+.guest .run-list li.done, .prizes-before .run-list li.done { opacity: 0.6; }
+.run-list li.open button { color: var(--paper); }
+.run-list li.open .state { color: var(--gold-bright); border: 1px solid var(--gold-edge); border-radius: 999px; padding: 0.15rem 0.6rem; background: #00000033; }
+.game-slot { display: grid; gap: 1rem; }
+.game-slot[hidden] { display: none; }
+.phone.guest > .link.back { justify-self: start; }
+/* the "To do now" card: a task's controls go in it unchanged */
+.slot.guest-card { gap: 0.4rem; border-radius: 6px; padding: 0.9rem 1rem 1rem; box-shadow: 0 4px 10px #0008; }
+.guest-card p { margin: 0; }
+.guest-card .card-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7a6a55; }
+.guest-card h3 { margin: 0; font-family: var(--typewriter); font-weight: normal; color: var(--ink); font-size: 1.3rem; }
+.guest-card .quote { color: #6b5a44; font-size: 0.95rem; }
+.guest-card button { margin-top: 0.4rem; }
+.guest-card .stamp { justify-self: start; font-size: 1.1rem; margin: 0.2rem 0; }
+.guest-card .caption { text-align: center; color: #6b5a44; font-size: 0.9rem; }
+/* a headshot in its gold frame: the host's photo on "You're Sam?", the empty one when adding */
+.guest-card .headshot, .slot.guest-card img.headshot { justify-self: center; width: 62%; max-height: none; aspect-ratio: 4 / 5; object-fit: cover; margin: 0.4rem 0; }
+.guest-card div.ph { width: 100%; aspect-ratio: 4 / 3; display: grid; place-items: center; background: #000; color: var(--muted); font-family: var(--typewriter); border: 3px dashed var(--gold); border-radius: 2px; }
+.guest-card div.ph.headshot { width: 62%; justify-self: center; aspect-ratio: 4 / 5; margin: 0.4rem 0; }
+/* "HELLO my name is": on the pile at check-in, and bigger at the top of a waiting phone */
+.name-tag { all: unset; box-sizing: border-box; position: absolute; width: 46%; transform: rotate(var(--r, 0deg)); background: var(--paper); border-radius: 8px; overflow: hidden; box-shadow: 0 6px 12px #000a, 0 1px 0 #fff6 inset; display: grid; text-align: center; }
+button.name-tag { cursor: pointer; }
+button.name-tag:focus-visible { outline: 2px solid var(--gold-bright); }
+.name-tag .band { background: var(--burgundy); color: var(--paper); padding: 0.35rem 0 0.3rem; display: grid; line-height: 1; }
+.name-tag .band b { font-family: var(--typewriter); font-size: 1.25rem; letter-spacing: 0.12em; font-weight: normal; }
+.name-tag .band small { font-size: 0.62rem; letter-spacing: 0.06em; margin-top: 0.15rem; }
+.name-tag .nm { font-family: var(--typewriter); color: var(--ink); font-size: 1.6rem; padding: 0.55rem 0.3rem 0.75rem; white-space: nowrap; }
+.name-tag.here { opacity: 0.55; }
+.name-tag .tick { position: absolute; right: 0.4rem; bottom: 0.25rem; font-size: 0.7rem; color: var(--ink); font-family: var(--typewriter); }
+.name-tag.mine { position: relative; justify-self: center; width: 64%; --r: -3deg; border-radius: 10px; box-shadow: 0 8px 16px #000a; margin: 0.4rem 0 0.2rem; }
+.name-tag.mine .band { padding: 0.45rem 0 0.35rem; }
+.name-tag.mine .band b { font-size: 1.6rem; }
+.name-tag.mine .band small { font-size: 0.7rem; margin-top: 0.2rem; }
+.name-tag.mine .nm { padding: 0.6rem 0.3rem 0.8rem; }
+.tag-pile { position: relative; }
+/* the secret envelope pick: the pile sits on the curtain, and the ? lays the rules card over it */
+.pick-head { display: grid; gap: 0.2rem; }
+.pick-head h2 { margin: 0; display: flex; align-items: center; gap: 0.5rem; color: var(--gold); }
+.pick-head .help-q { color: var(--gold); }
+.pick-head p { margin: 0; }
+.phone.guest .env-pile { background: none; aspect-ratio: 1 / 1; overflow: visible; }
+.pile-rules { position: absolute; inset: 0 0 auto 0; z-index: 100; }
+/* Crop a headshot for the scoreboard: the whole photo with the window over it (the rest dimmed), and the frame beside it */
+.crop-photo { position: relative; justify-self: center; max-width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; border: 3px solid var(--gold); border-radius: 2px; }
+.crop-photo img { display: block; max-width: 100%; max-height: 48vh; pointer-events: none; }
+.crop-shade { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.crop-shade > div { position: absolute; box-shadow: 0 0 0 100vmax rgba(26, 15, 8, 0.6); }
+.crop-window { position: absolute; box-sizing: border-box; border: 2px solid var(--gold-bright); cursor: move; }
+/* a gold dot on each corner, inside a finger-sized patch that takes the drag */
+.crop-corner { position: absolute; width: 2.75rem; height: 2.75rem; margin: -1.375rem; display: grid; place-items: center; touch-action: none; }
+.crop-corner::after { content: ""; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--gold-bright); border: 2px solid var(--ink); pointer-events: none; }
+.crop-corner.nw { left: 0; top: 0; cursor: nwse-resize; }
+.crop-corner.ne { right: 0; top: 0; cursor: nesw-resize; }
+.crop-corner.sw { left: 0; bottom: 0; cursor: nesw-resize; }
+.crop-corner.se { right: 0; bottom: 0; cursor: nwse-resize; }
+.crop-preview { display: flex; gap: 1rem; align-items: center; }
+/* frame.png is 566 by 688; the photo sits 33px in from each side of it at 250px tall */
+.crop-frame { position: relative; flex: none; height: 9rem; aspect-ratio: 566 / 688; }
+.crop-frame img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.crop-fill { position: absolute; inset: 13.2% 16% ; background-color: white; background-repeat: no-repeat; }
+.crop-side { flex: 1; display: grid; gap: 0.5rem; font-family: var(--typewriter); color: var(--fg); }
+.crop-side .link { justify-self: start; }
+.crop-page > .link { justify-self: center; }
+
+/* Flipchart: the show's clock (red seven-segment digits on black, in a white matte, in a black frame), the guest's pages and the assembled portrait */
+.fc-clock {
+  --w: 300px;
+  width: var(--w);
+  max-width: 100%;
+  padding: calc(var(--w) * 0.022);
+  background: #0a0a0a;
+  border-radius: calc(var(--w) * 0.012);
+  box-shadow: 0 calc(var(--w) * 0.03) calc(var(--w) * 0.06) #000a;
+  line-height: 0;
+}
+.fc-clock .matte { padding: calc(var(--w) * 0.045); background: #f3efe6; }
+.fc-clock .screen { aspect-ratio: 4 / 3; display: grid; place-items: center; background: #000; }
+.fc-clock svg { width: 86%; height: auto; }
+.fc-clock .on { fill: #ff2b1c; filter: drop-shadow(0 0 3px #ff2b1c88); }
+.fc-clock .off { fill: #2b0705; }
+.fc-clock circle.on { fill: #ff2b1c; }
+.collecting-main .fc-clock.tv { width: min(var(--w), 100%); }
+.fc-round { display: grid; gap: 0.7rem; justify-items: center; }
+.fc-round-links { justify-content: center; gap: 1.2rem; }
+
+.flipchart { display: grid; background: #fff; border: 1px solid #0003; box-shadow: 0 3px 8px #0005; }
+.flipchart .bar { height: 0.7rem; background: linear-gradient(#6b6b6b, #3c3c3c); }
+.flipchart .page { position: relative; aspect-ratio: 1000 / 1414; background: #fffdf8; color: var(--ink); }
+.flipchart.small { width: 38%; justify-self: center; }
+/* the sheet taking ink (`SheetPad`), on any of its three looks */
+.sheet-pad { position: absolute; inset: 0; touch-action: none; }
+.sheet-pad.live { cursor: crosshair; }
+.fc-svg { display: block; width: 100%; height: 100%; }
+.fc-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); }
+.fc-grid span { display: grid; place-items: center; border: 1px dashed #0004; font-family: var(--typewriter); font-size: 1.6rem; color: #6b5a44; }
+.flipchart.small .fc-grid span { font-size: 0.9rem; }
+.fc-grid span.turned { transform: rotate(180deg); }
+.fc-tools { display: flex; gap: 0.6rem; align-items: center; margin-top: 0.4rem; }
+.fc-tools .ink { width: 2.4rem; height: 2.4rem; padding: 0; margin: 0; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #0006; }
+.fc-tools .ink.on { box-shadow: 0 0 0 3px var(--gold-dark); }
+.fc-tools .undo { margin: 0 0 0 auto; padding: 0.45rem 0.8rem; }
+.fc-flips { display: grid; grid-template-columns: auto 1fr auto; gap: 0.6rem; }
+.fc-flips button { min-width: 4rem; font-size: 1.3rem; }
+.fc-confirm { display: grid; gap: 0.4rem; }
+.fc-confirm .row { display: flex; gap: 0.6rem; }
+.fc-confirm .row button { flex: 1; }
+
+.fc-portrait { position: relative; aspect-ratio: 1000 / 1414; background: #fffdf8; line-height: 0; }
+.frame .fc-portrait {
+  width: min(calc(100vw - 2 * var(--bw) - var(--pad)), calc((100vh - 2 * var(--bw) - var(--pad)) * var(--ratio, 1)));
+}
+.review .pic .fc-portrait { width: 100%; height: 100%; aspect-ratio: auto; }
+.fc-page { position: absolute; width: 25%; height: 25%; background: #fffdf8; box-shadow: 0 0 0 1px #0002, 0 2px 6px #0004; transition: transform 0.9s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.fc-portrait.settled .fc-page { box-shadow: 0 0 0 1px #0001; }
+.fc-page.dropping { animation: fc-drop 0.5s ease-out backwards; transition: none; }
+@keyframes fc-drop { from { opacity: 0; margin-top: -4%; } }
+@media (prefers-reduced-motion: reduce) { .fc-page, .fc-page.dropping { animation: none; transition: none; } }
+
+/* ---- the drawing core's marker row with more than five markers (the duck's ten): two rows of five, Undo beside ---- */
+.fc-tools.rows .swatches { display: grid; grid-template-columns: repeat(5, 2.2rem); gap: 0.45rem; }
+.fc-tools.rows .ink { width: 2.2rem; height: 2.2rem; }
+
+/* ---- the ⏱ clock: set on the host's phone, the show's clock on the big screen ---- */
+.clock-stage { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; }
+.clock-stage .fc-clock.tv { width: min(var(--w), 100%); }
+.clock-remote .clock-face { display: grid; justify-items: center; }
+.clock-go { font-size: 1.25rem; padding: 1rem 1.5rem; width: 100%; text-transform: uppercase; }
+/* under "On the big screen", the song strip's shape: the strip opens ⏱, the ⏸ beside it holds the clock */
+.clock-strip { display: flex; gap: 0.4rem; margin: 0.2rem 0; }
+.clock-strip .sb-song { flex: 1; min-width: 0; margin: 0; }
+.clock-hold { flex: none; padding: 0.45rem 0.9rem; }
+.clock-who { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; }
+.clock-chips button.timed { opacity: 0.8; }
+/* Taskmaster rules on Plan the party */
+.rules-setup .party-settings { padding: 0.5rem 0 0.8rem; }
+.rules-setup .sb-task-text { justify-self: stretch; display: grid; gap: 0.3rem; }
+.rules-setup input { font: inherit; padding: 0.6rem 0.7rem; border-radius: 6px; border: 2px solid var(--gold-dark); background: var(--paper); color: var(--ink); }
+.rules-setup .sb-task-text .link { justify-self: start; }
+/* the rules on the big screen: numbers hang, the sign-off sits right over the seal */
+.task-card.rules .task-label { font-size: 1.4em; letter-spacing: 0.04em; }
+.task-card.rules ol { margin: 0 0 1em; padding-left: 2.2em; }
+.task-card.rules li { margin: 0 0 0.45em; padding-left: 0.3em; }
+.task-card.rules .sign-off { align-self: flex-end; margin: 0; }
+.task-card.rules { display: flex; flex-direction: column; padding-bottom: 5vh; }
+.task-card.rules .wax-seal { position: static; order: 1; align-self: flex-end; flex: none; margin-top: 1.5vh; }
+.task-card.small.rules { padding-bottom: 1.3rem; }
+.task-card.small.rules .wax-seal { margin-top: 0.6rem; }

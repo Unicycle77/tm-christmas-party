@@ -5,7 +5,7 @@ description: Use when adding or changing anything stored on a Taskmaster party (
 
 # Add a field to a party
 
-A party is `sessions/{code}` in the database, plus a few trees outside it (`secretTasks/{code}`, `pins/{code}`, `boxSecrets`, `noisemasterSecrets`). Anything new that it stores has to travel to several places nobody sees until they break: an import drops it, a reset wipes it, a guest's move loses it, or a locked party still lets it change.
+A party is `sessions/{code}` in the database, plus a few trees outside it (`secretTasks/{code}`, `pins/{code}`, `hostTrust`, `hostLeftovers`). Anything new that it stores has to travel to several places nobody sees until they break: an import drops it, a reset wipes it, a guest's move loses it, or a locked party still lets it change.
 
 ## 0. Decide what kind of data it is
 

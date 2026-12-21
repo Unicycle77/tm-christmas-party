@@ -1,6 +1,6 @@
 ---
 name: new-game
-description: Add a new party game to TM Christmas Party (this repo). Use when the user wants to create, add or scaffold a game that shows on the game picker alongside Photos, Before & After and [BLANK] in a Box, including its stage, player phone view, host remote controls, session data, and Firebase rules.
+description: Add a new party game to TM Christmas Party (this repo). Use when the user wants to create, add or scaffold a game that shows on the game picker alongside Photos and Secret Tasks, including its stage, player phone view, host remote controls, session data, and Firebase rules.
 model: sonnet
 ---
 
@@ -15,8 +15,8 @@ first. It is the contract.
 If the user hasn't said, ask (one AskUserQuestion, up to 4 questions) only about what changes the build:
 
 - **Kind**:
-  - *Submission game* (like **Photos** / **Before & After**): each player sends something from their phone. The game has `status`, per-player `media` and `unlocked` data, and the lock/unlock flow.
-  - *Host-run game* (like **[BLANK] in a Box**): the host sets up rounds and players act only when asked. There is no `status`, and the lobby lists players by name only.
+  - *Submission game* (like **Photos**; Before & After in tm-party-games): each player sends something from their phone. The game has `status`, per-player `media` and `unlocked` data, and the lock/unlock flow.
+  - *Host-run game* (like **Secret Tasks**; [BLANK] in a Box in tm-party-games): the host sets up rounds and players act only when asked. There is no `status`, and the lobby lists players by name only.
 - What the **stage** (TV), the **player phone** and the **host remote** each show and do.
 - Any **secret** that some players must not see. The whole session is world-readable, so a secret goes outside it (see `boxSecrets`).
 

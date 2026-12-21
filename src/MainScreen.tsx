@@ -1,0 +1,178 @@
+import { useEffect, useRef, useState } from "react";
+import { ClockSongStarter } from "./clock/data";
+import { Jukebox } from "./Jukebox";
+import { StingDriver } from "./StingDriver";
+import { HOSTED_KEY, RecentList, loadRecent, saveRecent, withRecent, withoutRecent } from "./recent";
+import { Screen, screenState } from "./Screen";
+import { StageLight } from "./light/StageLight";
+import { StageGate } from "./StageGate";
+import { PinStep } from "./HostPin";
+import { JoinError, PinNeededError, checkResume, createSession, ensureSignedIn, resumeSession, resumeWithPin, store, useSession, useUid, watchHost } from "./session";
+
+const KEY = "ba.hostCode";
+export function MainScreen() {
+  const [code, setCode] = useState(() => store.get(KEY));
+  const [error, setError] = useState<string>();
+  const [resumeCode, setResumeCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [recent, setRecent] = useState(() => loadRecent(HOSTED_KEY));
+  /** A session another screen has (or had): take it over, or show it here as an extra screen? */
+  const [choice, setChoice] = useState<string>();
+  /** A pinned session this computer hasn't entered the pin for: entering it is the takeover. */
+  const [pinFor, setPinFor] = useState<PinNeededError>();
+  /** The session another screen just took over from this one. */
+  const [lost, setLost] = useState<string>();
+  // On the start page, sign in and follow who owns each recent session straight away: this warms up the
+  // connection, and tapping a recent session can then answer instantly instead of looking it up first.
+  const uid = useUid();
+  const [owners, setOwners] = useState<Record<string, string | null>>({});
+  const recentCodes = recent.map((r) => r.code).join(",");
+  useEffect(() => {
+    if (code) return;
+    const unsubs = recentCodes.split(",").filter(Boolean)
+      .map((c) => watchHost(c, (owner) => setOwners((o) => ({ ...o, [c]: owner }))));
+    return () => unsubs.forEach((u) => u());
+  }, [code, recentCodes]);
+  const session = useSession(code || undefined);
+  const remembered = useRef("");
+  // The setup gate comes back after every start, resume or refresh: it's the one click the browser needs.
+  const [raised, setRaised] = useState(false);
+  useEffect(() => setRaised(false), [code]);
+
+  const remember = (c: string, name?: string) => setRecent((r) => saveRecent(HOSTED_KEY, withRecent(r, c, name)));
+  const forget = (c: string) => setRecent((r) => saveRecent(HOSTED_KEY, withoutRecent(r, c)));
+
+  // Resume a stored session on refresh; drop it if it's gone or another screen has taken it over.
+  useEffect(() => {
+    if (!code || session === undefined) return;
+    void ensureSignedIn().then((u) => {
+      if (session === null || session.hostUid !== u.uid) {
+        if (session) setLost(code);
+        else forget(code);
+        store.set(KEY, "");
+        setCode("");
+      } else {
+        // Once per session, and again whenever the party is renamed, so its chip carries the name.
+        const key = `${code}\n${session.name ?? ""}`;
+        if (remembered.current !== key) {
+          remembered.current = key;
+          remember(code, session.name);
+        }
+      }
+    });
+  }, [code, session]);
+
+  function fail(e: unknown, recentCode?: string) {
+    // A recent session that has since been deleted: drop it from the list.
+    if (recentCode && e instanceof JoinError) forget(recentCode);
+    setError(e instanceof JoinError ? e.message : e instanceof Error ? e.message : String(e));
+  }
+
+  async function open(get: () => Promise<string>, recentCode?: string) {
+    setError(undefined);
+    setLost(undefined);
+    setChoice(undefined);
+    setBusy(true);
+    try {
+      const c = await get();
+      store.set(KEY, c);
+      setCode(c);
+      setResumeCode("");
+      setPinFor(undefined);
+    } catch (e) {
+      fail(e, recentCode);
+    } finally { setBusy(false); }
+  }
+
+  /** Resuming a session this screen doesn't already own asks first, since taking it over sends the other screen back. */
+  async function resume(raw: string, recentCode?: string) {
+    setError(undefined);
+    const known = owners[raw.trim().toUpperCase()];
+    if (uid && known !== undefined) {
+      if (known === null) { fail(new JoinError(`No session found for code ${raw.trim().toUpperCase()}.`), recentCode); return; }
+      if (known === uid) { await open(() => resumeSession(raw), recentCode); return; }
+      // Owned by someone else: maybe another screen, or a host remote that made the party ahead of time.
+    }
+    setBusy(true);
+    try {
+      const { code: c, elsewhere, pin } = await checkResume(raw);
+      if (pin) { setPinFor(pin); return; }
+      if (elsewhere) { setChoice(c); return; }
+    } catch (e) {
+      fail(e, recentCode);
+      return;
+    } finally { setBusy(false); }
+    await open(() => resumeSession(raw), recentCode);
+  }
+
+  const showHere = (c: string) => location.assign(`/screen?code=${c}`);
+
+  if (!code && pinFor) {
+    return (
+      <PinStep stage title="Taskmaster" opening="Opening" name={pinFor.partyName} code={pinFor.code}
+        hint="This computer will remember it, so you'll only type it once here." action="Open the party"
+        busy={busy} error={error} onSubmit={(pin) => void open(() => resumeWithPin(pinFor.code, pin))}
+        onExit={() => { setPinFor(undefined); setError(undefined); }}>
+        <div className="extra-screen">
+          <button disabled={busy} onClick={() => showHere(pinFor.code)}>📺 Show it here too</button>
+          <p className="muted small">An extra screen that controls nothing. No pin needed.</p>
+        </div>
+      </PinStep>
+    );
+  }
+
+  if (!code && choice) {
+    return (
+      <main className="center">
+        <h1>Taskmaster</h1>
+        <p>Session <strong className="recent-code">{choice}</strong> was last open on another screen.</p>
+        <button className="big" disabled={busy} onClick={() => void open(() => resumeSession(choice))}>Take over here</button>
+        <p className="muted small">This becomes the main screen, with the music. The other screen goes back to the start.</p>
+        <button disabled={busy} onClick={() => showHere(choice)}>📺 Show it here too</button>
+        <p className="muted small">An extra screen: shows the same thing, with sound, but controls nothing.</p>
+        <button className="link" onClick={() => setChoice(undefined)}>Cancel</button>
+        {error && <p className="error">{error}</p>}
+      </main>
+    );
+  }
+
+  if (!code) {
+    return (
+      <main className="center">
+        <h1>Taskmaster</h1>
+        <button className="big" disabled={busy} onClick={() => void open(createSession)}>Start a session</button>
+        <form className="resume" onSubmit={(e) => { e.preventDefault(); void resume(resumeCode); }}>
+          <label>Or resume a session
+            <input value={resumeCode} onChange={(e) => setResumeCode(e.target.value.toUpperCase().slice(0, 4))}
+              maxLength={4} autoComplete="off" placeholder="ABCD" />
+          </label>
+          <button type="submit" disabled={busy || resumeCode.length !== 4}>{busy ? "Checking…" : "Resume"}</button>
+        </form>
+        <RecentList recent={recent} busy={busy} onPick={(c) => void resume(c, c)} />
+        {lost && (
+          <p className="error">
+            Session {lost} was resumed on another screen.{" "}
+            <button className="link" onClick={() => showHere(lost)}><span className="link-icon">📺</span>Show it here as an extra screen</button>
+          </p>
+        )}
+        {error && <p className="error">{error}</p>}
+      </main>
+    );
+  }
+  if (!session) return <main className="center"><p>Loading…</p></main>;
+
+  const { onStage } = screenState(session);
+  const end = () => { store.set(KEY, ""); setCode(""); };
+  return (
+    <>
+      {raised
+        ? <Screen code={code} session={session} footer={<button className="link" onClick={end}>End session</button>} />
+        : <StageGate code={code} session={session} onRaised={() => setRaised(true)} onEnd={end} />}
+      {raised && <ClockSongStarter code={code} session={session} />}
+      {raised && <StingDriver code={code} session={session} />}
+      {/* The light, when the host starts it here: out of sight, whatever is on screen. */}
+      <StageLight code={code} session={session} />
+      <Jukebox code={code} jukebox={session.jukebox} showUi={raised && !onStage} />
+    </>
+  );
+}
