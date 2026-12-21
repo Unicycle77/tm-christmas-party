@@ -67,6 +67,8 @@ export interface DrawingData {
   unlocked?: Record<string, boolean>;
   /** Contestants the host has put on the big screen, for the running order's "Next". */
   shown?: Record<string, boolean>;
+  /** When the host paused the clock (database time); absent while it runs. */
+  heldAt?: number;
 }
 
 /** Where one sealed envelope lies on the pile players pick from: % across and down, and a tilt in degrees. */
