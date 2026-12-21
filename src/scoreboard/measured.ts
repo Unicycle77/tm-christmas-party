@@ -8,7 +8,11 @@ type Points = Record<string, number>;
  * the median: see ranked.ts) is a `Target`; none is on the picker yet (tm-party-games' snake and duck were).
  */
 export const scoringOf = (t: ScoreboardTask): "hand" | "highest" | "lowest" | Target =>
-  t.game === "light" || t.game === "bells" ? "lowest" : t.game === "gingerbread" ? "highest" : t.scoring ?? "hand";
+  t.game === "light" || t.game === "bells" ? "lowest"
+  : t.game === "gingerbread" ? "highest"
+  // Christmas cracker: the crackers each guest won.
+  : t.game === "cracker" ? "highest"
+  : t.scoring ?? "hand";
 
 /** The snake and the duck: only one rank wins (see ranked.ts). */
 export const targetOf = (t: ScoreboardTask): Target | undefined => {
