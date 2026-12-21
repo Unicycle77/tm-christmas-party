@@ -176,13 +176,52 @@
               ".validate": false
             }
           },
+          "bells": {
+            "round": {
+              ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+              ".validate": "newData.hasChildren(['player', 'carol', 'startedAt'])",
+              "player": { ".validate": "newData.isString()" },
+              "carol": { ".validate": "newData.isString() && newData.val().length <= 40" },
+              "startedAt": { ".validate": "newData.isNumber()" },
+              "progress": { ".validate": "newData.isNumber()" },
+              "mistakes": { ".validate": "newData.isNumber()" },
+              "firstAt": { ".validate": "newData.isNumber()" },
+              "doneAt": { ".validate": "newData.isNumber()" },
+              "last": {
+                "key": { ".validate": "newData.isString()" },
+                "i": { ".validate": "newData.isNumber()" },
+                "ok": { ".validate": "newData.isBoolean()" },
+                "note": { ".validate": "newData.isString() && newData.val().length <= 4" },
+                "$other": { ".validate": false }
+              },
+              "presses": {
+                "$press": {
+                  ".write": "auth != null && !data.exists() && (root.child('sessions').child($code).child('games').child('bells').child('round').child('player').val() === auth.uid || root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid) && !root.child('sessions').child($code).child('games').child('bells').child('round').child('doneAt').exists() && !root.child('sessions').child($code).child('scoreboard').child('locked').isNumber()",
+                  ".validate": "newData.hasChildren(['i', 'at']) && newData.child('i').isNumber() && newData.child('i').val() >= 0 && newData.child('i').val() < 16 && newData.child('at').val() === now",
+                  "i": { ".validate": true },
+                  "at": { ".validate": true },
+                  "$other": { ".validate": false }
+                }
+              },
+              "$other": { ".validate": false }
+            },
+            "played": {
+              "$uid": {
+                ".write": "auth != null && ((auth.uid === $uid && !newData.exists()) || root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+                ".validate": "newData.val() === true"
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
           "$other": {
             ".validate": false
           }
         },
         "game": {
           ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
-          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize' || newData.val() === 'gingerbread'"
+          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize' || newData.val() === 'bells' || newData.val() === 'gingerbread'"
         },
         "jukebox": {
           "tracks": {
@@ -535,6 +574,18 @@
             ".write": "auth != null && (auth.uid === $uid || root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
             ".validate": "newData.val() === true"
           }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "bellsSecrets": {
+      "$code": {
+        ".read": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+        ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+        "board": {
+          "$i": { ".validate": "newData.isString() && newData.val().length <= 4" }
         },
         "$other": {
           ".validate": false

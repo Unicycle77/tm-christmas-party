@@ -16,6 +16,7 @@ import type { Session } from "../../src/types";
 import frame from "../../src/assets/frame.png";
 import { cropFill } from "../../src/scoreboard/crop";
 import { Mosaic } from "../../src/scoreboard/Mosaic";
+import { Handbells } from "../../src/games/bells/Handbells";
 import { Biscuit } from "../../src/games/gingerbread/Biscuit";
 
 const noop = () => {};
@@ -297,6 +298,12 @@ function Sheet() {
               </div>
             </Item>
             <Item cap={<><code>.stamp</code>: the one look for "done", with ✓ and words</>}><div style={{ display: "flex", gap: 16 }}><span className="stamp" style={{ fontSize: "1.2rem" }}>✓ Submitted</span><span className="stamp" style={{ fontSize: "1.2rem" }}>✓ You're in</span></div></Item>
+            <Item cap={<><code>Handbells</code> (<code>.handbells</code>): brass bells on a wooden tray; the latest ring glows; the host's copy tags each note; <code>.bells-words</code> turn gold as they're rung</>}>
+              <div style={{ display: "grid", gap: 10, justifyItems: "center" }}>
+                <ol className="bells-words"><li className="sung">Jingle</li><li className="sung">bells,</li><li>jingle</li><li>bells</li></ol>
+                <div style={{ width: 240 }}><Handbells notes={["A4", "E4", "C#5", "G4", "F4", "D#4", "C4", "A#3", "B4", "D4", "F#4", "G#4", "A3", "D5", "B3", "F5"]} last={{ key: "k", i: 1, ok: true, note: "E4" }} /></div>
+              </div>
+            </Item>
             <Item cap={<><code>.slot.party-lock</code>: a locked party's slot on Run of show, the stamp on paper, a quiet way to unlock</>}>
               <div className="slot party-lock">
                 <span className="stamp">✓ Completed</span>

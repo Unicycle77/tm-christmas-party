@@ -2,6 +2,7 @@ import type { ComponentType, ReactNode } from "react";
 import { activeGameId } from "../session";
 import type { SubmissionStatus } from "../submission";
 import type { Display, GameId, Session, Step } from "../types";
+import { bells } from "./bells";
 import { gingerbread } from "./gingerbread";
 import { headshotsGame } from "./headshots";
 import { photos } from "./photos";
@@ -84,7 +85,7 @@ export interface Game {
 }
 
 /** In the order the game picker shows them. */
-export const GAMES: Record<GameId, Game> = { photos, secretTasks, headshots: headshotsGame, prize, gingerbread };
+export const GAMES: Record<GameId, Game> = { photos, secretTasks, headshots: headshotsGame, prize, bells, gingerbread };
 
 /** The games on the game picker (the rest only start from the scoreboard's task list). */
 export const PICKER_GAMES = Object.values(GAMES).filter((g) => !g.scoreboardOnly);
