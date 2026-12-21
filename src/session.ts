@@ -3,6 +3,7 @@ import { get, onDisconnect, onValue, push, ref, remove, serverTimestamp, set, up
 import { useEffect, useState } from "react";
 import { auth, db } from "./firebase";
 import { store } from "./store";
+import { DRAW_GAMES, GUEST_PARTS, drawingOf } from "./games/drawGames";
 import { type Display, type GameData, type GameId, type Jukebox, type Player, type ScoreboardContestant, type Session, type ShownConversion } from "./types";
 
 let signIn: Promise<User> | undefined;
@@ -244,6 +245,7 @@ export async function allowMove(code: string, session: Session, to: string) {
     carry(`games/photos/sets/${task}/unlocked`, set.unlocked?.[from]);
     carry(`games/photos/sets/${task}/shown`, set.shown?.[from]);
   }
+  for (const g of DRAW_GAMES) for (const part of GUEST_PARTS) carry(`games/${g}/${part}`, drawingOf(session, g)[part]?.[from]);
   // A secret task is dealt to the player, so it moves with them (outside the session, so a separate write).
   const task = await get(ref(db(), `secretTasks/${code}/assigned/${from}`));
   if (task.exists()) await update(ref(db(), `secretTasks/${code}/assigned`), { [to]: task.val(), [from]: null });
@@ -416,6 +418,7 @@ export const removePlayer = async (code: string, uid: string) => {
     ...listed.map(([id]) => remove(ref(db(), `sessions/${code}/scoreboard/contestants/${id}/uid`))),
     remove(ref(db(), `sessions/${code}/players/${uid}`)),
     clearSubmissions(code, uid),
+    ...DRAW_GAMES.flatMap((g) => GUEST_PARTS.map((part) => remove(ref(db(), `sessions/${code}/games/${g}/${part}/${uid}`)))),
     // Their secret task goes back in the pool, for whoever arrives next.
     remove(ref(db(), `secretTasks/${code}/assigned/${uid}`)),
     remove(ref(db(), `secretTasks/${code}/seen/${uid}`)),

@@ -1162,6 +1162,63 @@ button.handbell:focus-visible { outline: 2px solid var(--gold-bright); outline-o
   .bells-round > .handbells { grid-column: 2; grid-row: 1 / span 8; width: min(48vw, calc(100svh - 7.5rem)); }
 }
 
+/* ---- Gingerbread: a biscuit on a white plate on the phone; baking trays out of the oven, then every biscuit measured, on the TV ---- */
+.gb-plate { position: relative; width: 94%; justify-self: center; aspect-ratio: 1; margin-top: 0.2rem; }
+.gb-plate.small { width: 52%; }
+.gb-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.gb-pad { position: absolute; inset: 0; touch-action: none; }
+.gb-pad.live { cursor: crosshair; }
+/* the piping bag: one colour, so a label where the swatches would be */
+.gb-tools .gb-bag { display: flex; align-items: center; gap: 0.5rem; font-family: var(--typewriter); color: #6b5a44; letter-spacing: 0.04em; }
+.gb-tools .gb-bag::before { content: ""; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #fffdf7; box-shadow: 0 0 0 3px var(--gold-dark); }
+.gb-smear { fill: none; stroke: var(--bulb-red); stroke-width: 14; }
+.gb-round { display: grid; gap: 0.7rem; }
+.gb-round > .muted { margin: 0; }
+
+.gb-stage { display: grid; justify-items: center; align-content: center; padding-bottom: 12vh; overflow: hidden; }
+/* the oven's glow, low on the screen, that each tray comes up out of */
+.gb-glow { position: absolute; left: 50%; bottom: -34vh; width: 130vw; height: 72vh; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(ellipse at center, #ff8a2a66, #ff5a1a26 45%, transparent 70%); }
+.gb-tray {
+  position: relative; display: grid; grid-template-columns: repeat(3, var(--bs)); gap: 1.5vh 3vw; padding: 2.6vh 3vw 2vh;
+  background: #eadfc6; border: 1.4vh solid #55585c; border-radius: 2.2vh;
+  box-shadow: inset 0 0 0 0.4vh #c9bb9c, 0 0 0 0.4vh #2b2c2e, 0 2.4vh 4vh #000c;
+  animation: gb-out 1.1s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+@keyframes gb-out { from { transform: translateY(80vh); filter: brightness(1.5) sepia(0.7); } }
+.gb-cell { margin: 0; display: grid; justify-items: center; gap: 0.8vh; }
+.gb-biscuit { position: relative; width: var(--bs); aspect-ratio: 610 / 760; filter: drop-shadow(0 0.6vh 0.7vh #0007); }
+.gb-cell figcaption { display: grid; justify-items: center; gap: 0.5vh; }
+.gb-cell figcaption span {
+  background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.15rem 0.8rem;
+  font-family: var(--typewriter); font-size: clamp(0.9rem, 2.2vmin, 1.6rem); letter-spacing: 0.05em; box-shadow: 0 3px 8px #000a; white-space: nowrap;
+}
+.gb-cell figcaption .length { font-size: clamp(0.8rem, 1.9vmin, 1.4rem); }
+.gb-cell.dq figcaption .length { color: var(--burgundy); }
+.gb-line { display: grid; gap: 2.4vh 2.4vw; justify-content: center; }
+.gb-line .gb-cell { animation: gb-lay 0.6s ease-out backwards; }
+@keyframes gb-lay { from { opacity: 0; transform: translateY(3vh); } }
+.gb-cell.won .gb-biscuit { filter: drop-shadow(0 0 1vh var(--gold-bright)) drop-shadow(0 0 2.6vh var(--gold)); }
+.gb-cell.won figcaption .name { animation: arrive 2.4s ease-out; box-shadow: 0 0 0 4px var(--gold-bright), 0 0 32px var(--gold); }
+.gb-count, .gb-order { position: absolute; bottom: 9vh; left: 50%; transform: translateX(-50%); margin: 0; font-family: var(--typewriter); color: var(--muted); font-size: clamp(1rem, 2.4vmin, 1.8rem); letter-spacing: 0.08em; }
+/* the gold 5 tile on the most iced, and the round +1 for a bonus (as tm-party-games' snake and duck had them), on the biscuit's corner */
+.gb-biscuit .five, .gb-biscuit .plus-one { position: absolute; z-index: 3; display: grid; place-items: center; font-family: var(--typewriter); font-weight: bold; line-height: 1; pointer-events: none; }
+.gb-biscuit .five {
+  top: 10%; left: 88%; width: clamp(2.4rem, 7vmin, 6rem); aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-6deg);
+  background: var(--gold-gradient); border: 3px solid var(--gold-edge); border-radius: 8px; color: var(--ink); font-size: clamp(1.6rem, 5vmin, 4.2rem);
+  box-shadow: 0 6px 14px #000a; animation: gb-stamp 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+.gb-biscuit .plus-one {
+  top: 86%; left: 86%; width: clamp(2rem, 5.6vmin, 4.6rem); aspect-ratio: 1; transform: translate(-50%, -50%) rotate(8deg);
+  background: var(--paper); border: 3px solid var(--burgundy); border-radius: 50%; color: var(--burgundy); font-size: clamp(1rem, 3vmin, 2.4rem);
+  box-shadow: 0 4px 10px #0009; animation: gb-stamp 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+.gb-biscuit .plus-one.with-five { top: 34%; left: 96%; }
+@keyframes gb-stamp { from { transform: translate(-50%, -50%) scale(2.2) rotate(0deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gb-tray, .gb-line .gb-cell, .gb-biscuit .five, .gb-biscuit .plus-one, .gb-cell.won figcaption .name { animation: none; }
+}
+
 /* ---- Useless conversions (📏): a measurement in, the useless unit closest to a round number out ---- */
 .converter .choices.tasks button { flex-basis: 100%; text-align: left; }
 .converter .choices.tasks .muted { color: #7a6a55; }
@@ -1408,6 +1465,40 @@ button.name-tag:focus-visible { outline: 2px solid var(--gold-bright); }
 .collecting-main .fc-clock.tv { width: min(var(--w), 100%); }
 .fc-round { display: grid; gap: 0.7rem; justify-items: center; }
 .fc-round-links { justify-content: center; gap: 1.2rem; }
+
+/* The drawing core (src/drawing), shared by every drawing task: the pad, the marker row, the send confirm, a paper sheet, and the ranked list under a measured round. */
+.sheet-pad { position: absolute; inset: 0; touch-action: none; }
+.sheet-pad.live { cursor: crosshair; }
+.fc-svg { display: block; width: 100%; height: 100%; }
+.fc-tools { display: flex; gap: 0.6rem; align-items: center; margin-top: 0.4rem; }
+.fc-tools .ink { width: 2.4rem; height: 2.4rem; padding: 0; margin: 0; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #0006; }
+.fc-tools .ink.on { box-shadow: 0 0 0 3px var(--gold-dark); }
+.fc-tools .undo { margin: 0 0 0 auto; padding: 0.45rem 0.8rem; }
+.fc-confirm { display: grid; gap: 0.4rem; }
+.fc-confirm .row { display: flex; gap: 0.6rem; }
+.fc-confirm .row button { flex: 1; }
+.fc-tools.rows .swatches { display: grid; grid-template-columns: repeat(5, 2.2rem); gap: 0.45rem; }
+.fc-tools.rows .ink { width: 2.2rem; height: 2.2rem; }
+.paper-sheet { position: relative; width: 70%; justify-self: center; margin-top: 0.4rem; aspect-ratio: 1000 / 1414; background: #fff; box-shadow: 0 0 0 1px #0002, 0 4px 10px #0005; }
+.paper-sheet.small { width: 38%; }
+.paper-sheet .fc-svg { position: absolute; inset: 0; }
+.snake-round { display: grid; gap: 0.7rem; }
+.ranked-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.ranked-list > li:not(.chip-row) {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.6rem;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); border-radius: 6px; padding: 0.6rem 0.9rem;
+  font-family: var(--typewriter); letter-spacing: 0.03em; box-shadow: 0 3px 0 #0006;
+}
+.ranked-list > li.waiting { opacity: 0.7; }
+.ranked-list .who { display: grid; gap: 0.15rem; }
+.ranked-list .sub { font-size: 0.78rem; color: #7a6a55; }
+.ranked-list .sub.warn { color: var(--burgundy); }
+.ranked-list .len { display: grid; justify-items: end; text-align: right; gap: 0.1rem; }
+.ranked-list .len b { font-weight: normal; font-size: 1rem; }
+.ranked-list .rank { font-size: 0.8rem; color: #7a6a55; }
+.ranked-list .rank.win { color: var(--burgundy); font-weight: bold; }
+.ranked-list .chip-row { margin-top: -0.2rem; }
+.ranked-list .chip-row .line-chip-button { font-size: 0.85rem; padding: 0.3rem 0.7rem; }
 
 .flipchart { display: grid; background: #fff; border: 1px solid #0003; box-shadow: 0 3px 8px #0005; }
 .flipchart .bar { height: 0.7rem; background: linear-gradient(#6b6b6b, #3c3c3c); }

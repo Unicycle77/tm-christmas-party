@@ -14,6 +14,7 @@ import { MODES } from "../../src/light/triggers";
 import { lightNow } from "../../src/light/data";
 import { registerStingPicture } from "../../src/stingPictures";
 import { StageGate } from "../../src/StageGate";
+import { gingerbreadShot } from "./gingerbread";
 
 const CODE = "ABCD";
 const q = new URLSearchParams(location.search);
@@ -116,6 +117,8 @@ function build() {
   const task = (name: string) => set("game", name);
   const assigned = secret.assigned as Record<string, string>;
   const picked = () => { assigned[who] = "Hum a tune only you know."; g.secretTasks!.seen = { [who]: true } ; };
+  // Gingerbread (docs/guest-shots/gingerbread.ts): Sam is on the guest shots; everyone has their secret task.
+  if (/^(gb-|host-gb-|tv-gb-)/.test(shot)) { picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); gingerbreadShot(shot, tasks, session, ids); }
   switch (shot) {
     case "home-todo": picked(); delete tasks.t3; break;
     case "home-todo-envelope": delete tasks.t3; break;
@@ -416,6 +419,8 @@ if (shot === "checkin-list" || shot === "checkin-confirm") localStorage.setItem(
 if (shot.startsWith("host-")) { localStorage.setItem("ba.remoteCode", CODE); localStorage.setItem("ba.hostTab", JSON.stringify(shot === "host-run" || shot === "host-run-handover" || shot === "host-run-transition" || shot === "host-run-transition-missing" || shot === "host-haul" || shot === "host-arrivals" || shot === "host-reset" || shot === "host-lock-offer" || shot === "host-locked" ? { view: "show" } : shot === "host-locked-points" ? { view: "task", task: "t6" } : shot === "host-locked-plan" ? { view: "plan" } : shot === "host-app-game" ? { view: "task", task: "t2" } : shot === "host-sting" || shot === "host-sting-held" || shot === "host-replay" ? { view: "task", task: "t6" } : shot === "host-edit-transition" || shot === "host-edit-transition-try" ? { view: "edit", task: "t6" } : shot === "host-adhoc" ? { view: "task", task: "adhoc" } : shot === "host-secret" ? { view: "tasks" } : shot === "host-secret-title" ? { view: "task", task: "t4" } : shot === "host-secret-edit" ? { view: "edit", task: "t4" } : shot === "host-parts-edit" ? { view: "edit", task: "t6" } : shot.startsWith("host-parts") ? { view: "task", task: "t6" } : shot.startsWith("host-onepart") ? { view: "task", task: "t7" } : shot === "host-edit-arrival" ? { view: "edit", task: "t0" } : shot === "host-plan-edit" ? { view: "edit", task: "t8" } : shot.startsWith("host-plan") ? { view: "plan" } : shot === "host-crop" ? { view: "crop", contestant: "greg" } : shot === "host-prize" || shot === "host-points" || shot === "host-prize-before" ? { view: "task", task: "t3" } : shot === "host-photos" ? { view: "task", task: "t2" } : shot === "host-headshot" ? { view: "task", task: "t1" } : shot === "host-light-flash" ? { view: "show" } : shot === "host-score-light" ? { view: "task", task: "t8" } : shot.startsWith("host-light") ? { view: "light" } : { view: "task", task: "t5" })); }
 // Ring the bells' shots open on its task page, task 6.
 if (shot.startsWith("host-bells")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
+// Gingerbread's host shots open on its task page.
+if (shot.startsWith("host-gb-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
 // The ⏱ clock's shots open on ⏱ (the task page for one), with the task they came from behind it.
 if (/^host-(cd|sw)-/.test(shot)) {
   localStorage.setItem("ba.hostTab", JSON.stringify(shot === "host-cd-task" || shot === "host-cd-stuck" ? { view: "task", task: "t6" } : shot === "host-cd-turns" ? { view: "task", task: "t8" } : shot === "host-cd-untimed" ? { view: "task", task: "t7" } : shot === "host-cd-limit-edit" || shot === "host-cd-limit-summary" ? { view: "edit", task: "t6" } : { view: "clock" }));

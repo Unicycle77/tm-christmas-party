@@ -17,6 +17,7 @@ import frame from "../../src/assets/frame.png";
 import { cropFill } from "../../src/scoreboard/crop";
 import { Mosaic } from "../../src/scoreboard/Mosaic";
 import { Handbells } from "../../src/games/bells/Handbells";
+import { Biscuit } from "../../src/games/gingerbread/Biscuit";
 
 const noop = () => {};
 // Mei's photo from the ABCD party's Photos task (the most festive thing in the room).
@@ -29,6 +30,11 @@ const headshotCrop = { left: "5%", top: "8%", width: "27%", height: "59%" };
 const jukebox = (playing: boolean, open = true) => ({
   jukebox: { tracks: ["Entry of the Gladiators", "Hall of the Mountain King"], durations: [160, 151], open: open || undefined, state: { current: 1, playing } },
 }) as unknown as Session;
+// Gingerbread's icing (as in docs/guest-shots/gingerbread.ts, shorter): rows across, cuffs and buttons, and a dollop on the plate.
+const iced = (...ys: number[]) => ys.map((y) => ({ c: 0, p: [440, y, 560, y] }));
+const ICING_ROWS = iced(250, 300, 420, 470, 520, 570);
+const ICING_CUFFS = [{ c: 0, p: [318, 470, 300, 530] }, { c: 0, p: [682, 470, 700, 530] }, { c: 0, p: [455, 320, 500, 340, 545, 320] }];
+const ICING_SPILL = [...iced(260, 430, 520), { c: 0, p: [250, 520, 215, 545, 200, 575, 230, 590] }];
 const Sec = ({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) => (
   <section className="sec"><h2>{title}{note && <small>{note}</small>}</h2>{children}</section>
 );
@@ -356,6 +362,23 @@ function Sheet() {
             </div>
             <Cap>The ⏱ clock is the same object (<code>FlipClock</code>), counting down or, as a stopwatch (<code>up</code>), up with a small tenths digit. One button in one place: gold ▶ Start (and to carry on), pressed-in paper ⏸ Stop while it runs, never gold, and gold "▶ Start again" at 0:00</Cap>
             <Cap>The show's clock (<code>.fc-clock</code>): red seven-segment digits on a black 4:3 screen, white matte, black frame about half the matte's width; the same on the TV and the host's phone, for the whole task</Cap>
+          </Sec>
+          <Sec title="Gingerbread" note="phone · stage">
+            <div className="gb-sheet">
+              <div className="slot guest-card"><div className="gb-plate"><Biscuit strokes={ICING_ROWS} plate /></div>
+                <div className="fc-tools gb-tools"><span className="gb-bag">White icing</span><button className="undo">↶ Undo</button></div></div>
+              <div className="gb-tray" style={{ "--bs": "64px" } as React.CSSProperties}>
+                <figure className="gb-cell"><div className="gb-biscuit"><Biscuit strokes={ICING_ROWS} /></div><figcaption><span className="name">Alex</span></figcaption></figure>
+                <figure className="gb-cell"><div className="gb-biscuit"><Biscuit strokes={ICING_CUFFS} /></div><figcaption><span className="name">Greg</span></figcaption></figure>
+                <figure className="gb-cell"><div className="gb-biscuit"><Biscuit strokes={ICING_SPILL} /></div><figcaption><span className="name">Tom</span></figcaption></figure>
+              </div>
+              <div className="gb-line" style={{ "--bs": "80px", gridTemplateColumns: "repeat(2, auto)" } as React.CSSProperties}>
+                <figure className="gb-cell won"><div className="gb-biscuit"><Biscuit strokes={ICING_ROWS} /><span className="five">5</span></div><figcaption><span className="name">Alex</span><span className="length">40% iced</span></figcaption></figure>
+                <figure className="gb-cell dq"><div className="gb-biscuit"><Biscuit strokes={ICING_SPILL} smears={[{ x: 222, y: 560, r: 60 }]} /></div><figcaption><span className="name">Tom</span><span className="length">DQ · icing on the plate</span></figcaption></figure>
+              </div>
+            </div>
+            <Cap>The plate (<code>Biscuit</code> with <code>plate</code>, <code>.gb-plate</code>): one gingerbread person, a fixed outline on a white plate, iced with one fat piping bag of white icing (<code>.gb-bag</code> where the swatches would be) and ↶ Undo. Measured against the outline: the share iced, and any icing past its edge is on the plate</Cap>
+            <Cap>On the stage: a baking tray of three (<code>.gb-tray</code>, parchment in a steel rim) slides up out of the oven's glow; then every biscuit together, most iced first (<code>.gb-line</code>), the most iced glowing gold with its 5, icing on the plate ringed in <code>--bulb-red</code> (<code>.gb-smear</code>) and labelled DQ</Cap>
           </Sec>
           <Sec title="QR codes &amp; help">
             <div className="pair" style={{ alignItems: "end" }}>

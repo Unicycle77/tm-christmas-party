@@ -246,6 +246,29 @@ const SHOTS = {
     await (await chooser).setFiles([new URL("./prizes/sock-puppet.jpg", import.meta.url).pathname]);
   }],
   "lock-guest-join": ["join-locked"],
+  // Gingerbread, from the ABCD party (docs/guest-shots/gingerbread.ts). Sam's phone: before the clock, halfway through icing
+  // (Send my biscuit), asking to send, and sent. The TV: the clock, the first and second trays out of the oven, every biscuit
+  // measured (Tom's icing on the plate ringed, Priya's 5, Greg's bonus). The host's task page: before, while they ice, time's
+  // up, each tap of the gold button in turn (then Greg's bonus on Points), and the same page on the completed party.
+  "gingerbread-guest-before": ["gb-before"],
+  "gingerbread-guest-icing": ["gb-icing"],
+  "gingerbread-guest-confirm": ["gb-icing", "", async (p) => { await p.getByRole("button", { name: "Send my biscuit" }).click(); }],
+  "gingerbread-guest-sent": ["gb-sent"],
+  "gingerbread-main-clock": ["tv-gb-clock"],
+  "gingerbread-main-tray": ["tv-gb-tray"],
+  "gingerbread-main-tray-2": ["tv-gb-tray2"],
+  "gingerbread-main-icing": ["tv-gb-icing"],
+  "gingerbread-host-start": ["host-gb-start"],
+  "gingerbread-host-running": ["host-gb-running"],
+  "gingerbread-host-done": ["host-gb-done"],
+  "gingerbread-host-tray": ["host-gb-done", "", async (p) => { await p.getByRole("button", { name: "▶ Out of the oven" }).click(); }],
+  "gingerbread-host-tray-2": ["host-gb-done", "", async (p) => { await p.getByRole("button", { name: "▶ Out of the oven" }).click(); await p.getByRole("button", { name: /Next tray/ }).click(); }],
+  "gingerbread-host-icing": ["host-gb-done", "", async (p) => {
+    await p.getByRole("button", { name: "▶ Out of the oven" }).click(); await p.getByRole("button", { name: /Next tray/ }).click(); await p.getByRole("button", { name: "Show the icing" }).click();
+    // Greg's bonus point for the best biscuit, on Points.
+    await p.getByRole("button", { name: /^Bonus points for Greg/ }).click(); await p.evaluate(() => window.scrollTo(0, 0));
+  }],
+  "gingerbread-host-locked": ["host-gb-locked"],
 };
 async function openThings(p) { await p.getByRole("button", { name: /Useless conversions/ }).click(); await p.getByRole("button", { name: /a thing/ }).click(); }
 // The grid of everyone's photos waits on each photo's load event, which the in-memory data URLs don't always fire here:

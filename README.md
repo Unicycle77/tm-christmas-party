@@ -11,6 +11,7 @@ The holiday tasks aren't built yet (see [docs/backlog.md](docs/backlog.md)); for
 Players join with a 4-letter code (or QR) on their phone. A session has several games that share the same players. Every session starts on a game selection screen, where the host picks a game (host phone or main screen). The host phone can then switch straight to another game from the (foldable) game section at the top; "← Games" goes back to the selection screen. Players' phones always show the active game (or wait while one is picked):
 
 - **Photos**: each player submits one **photo**. The host shows them one at a time (Previous / Next) or everyone at once.
+- **Gingerbread** (holiday task 5): everyone ices a gingerbread person on their phone, with one fat piping bag of white icing, against the host's 90-second clock. The app measures how much of the biscuit is iced; icing on the plate is a DQ. On the TV the biscuits come out of the oven three to a tray, then line up most iced first with their numbers. Most icing wins (5, 4, 3, 2, 1); the best-biscuit bonus is the host's.
 - **Prize task**: each player brings a prize and submits one or more photos of it, any time from check-in. The host presents each prize in whatever order they like, picking which photo goes on the big screen. When the winner is declared at the end of the party, the big screen hangs the whole haul around the winner's headshot.
 
   Like Headshot, it isn't on the game picker: it's only added as a task from the scoreboard's "+ App game".

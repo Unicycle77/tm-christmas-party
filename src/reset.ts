@@ -1,5 +1,6 @@
 import { get, ref, remove, update } from "firebase/database";
 import { db } from "./firebase";
+import { DRAW_GAMES, GUEST_PARTS, drawingOf } from "./games/drawGames";
 import type { SecretTasks, Session } from "./types";
 
 /** What a task's points page enters and works out, all produced on the night (a task's setup, like `dqStays`, stays). */
@@ -38,6 +39,10 @@ export async function resetScores(code: string, session: Session, guests: boolea
   for (const id of keys(games?.prize?.presented)) patch[`games/prize/presented/${id}`] = null;
   for (const id of keys(games?.secretTasks?.picks)) patch[`games/secretTasks/picks/${id}`] = null;
   for (const uid of keys(games?.bells?.played)) patch[`games/bells/played/${uid}`] = null;
+  for (const g of DRAW_GAMES) {
+    for (const k of ["startedAt", "endsAt", "closed", "heldAt"]) patch[`games/${g}/${k}`] = null;
+    for (const part of GUEST_PARTS) for (const uid of keys(drawingOf(session, g)[part])) patch[`games/${g}/${part}/${uid}`] = null;
+  }
 
   if (guests) {
     for (const uid of keys(session.players)) patch[`players/${uid}`] = null;

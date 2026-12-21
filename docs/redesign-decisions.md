@@ -554,6 +554,20 @@ The fourth of the first five holiday tasks ([backlog](backlog.md#4-ring-the-bell
 | Scoring | Fastest wins, from the first ring to the last note, saved to the task as the go ends (the latest go counts). Ending a go midway is a DQ. Ad hoc, nothing is saved. Times show and type as 0:41.7 on the points page. | Keeping goes played before the task is on the list (Noisemaster's `kept`): the run of show is where this one starts. |
 | Locked party | Start says the party is completed; a ring from a guest's phone is refused and says "The party is over, so the bells are quiet now." | — |
 
+## Gingerbread
+
+Holiday backlog task 5, built on 2026-12-21 on the drawing round ported from tm-party-games (shared with Snowflake). Designed from the backlog's pitch without a pair-design session: the user asked for the five to be started, so these are first choices, open to change on the PR. The shape is Median duck's.
+
+| Moment | Decision | Rejected, and why |
+|---|---|---|
+| The phone | A gingerbread person on a white plate, square, filling the card; one piping bag of white icing, fat (about ⅓ inch); ↶ Undo; gold "Send my biscuit" asking first; at 0:00 whatever's iced goes in. No task words on the phone, as on every drawing task. | Several icing colours: the backlog says one bag, and more colours add nothing to "most icing". A live coverage number on the phone: the reveal is the point. |
+| The biscuit | One fixed outline for everyone, built from a circle and rounded bars, so the phone, the TV, the zip and the measuring all draw the same shape from a few numbers. Currant eyes and buttons are baked in and count as biscuit. | Picking a biscuit shape: the measure has to be fair. |
+| Measuring | Coverage is the share of the biscuit's area under icing, in whole percent. Icing within a tenth of an inch of the edge counts as a wobble; past that it's on the plate, and a twentieth of a square inch or more is a DQ (less is a smudge). | Any pixel outside as a DQ: a fat line along the edge would spill by a hair every time. |
+| Out of the oven | "▶ Out of the oven" puts every biscuit's percent on Points (and the plate's DQs), then the TV brings the biscuits out three to a tray, in the order the guests joined; "Next tray (2 of 2)" brings the next. Three to a tray so even six guests get two trays. | Six to a tray: one tray for a six-guest party, so no "next tray" moment. |
+| The numbers | "Show the icing" lays every biscuit out together, most iced first, each with "86% iced"; the DQ'd go last, labelled, the spill ringed in red. The most iced gets the gold 5 (ties share it). Points are 5, 4, 3, 2, 1 by place, like any highest-wins task, and the host can change any number or DQ on Points: pressing Out of the oven again never overwrites a number already there. | A knock-out like the duck's: with highest wins, the order says it all. |
+| Bonus | The best-biscuit bonus is the host's, on Points, and shows on the TV as the +1. | |
+| The zip | Each guest's iced biscuit on its plate, as a 1000-pixel PNG. | |
+
 ## Notes for building
 
 - **Box:** the host's phone opens the boxes but must never show where the object is.
