@@ -331,3 +331,22 @@ A completed party (2026-10-28, the same last night: Priya won the tiebreaker, he
 | `lock-guest-home.jpg` | Sam's phone: "The party is over. Thanks for playing!" under his name tag; the to-do list with "Prize photos · presented · + add more" |
 | `lock-guest-prize-add.jpg` | Sam adding to his presented prize: "Prize task · presented", "Add to your prize"; the goat and jerky flowers already sent (no ✕, no ≡, the ★ stays), the sock puppet new with ✕; "🔒 The party is completed. New photos join the end of your prize, and can't be taken off once they're sent.", gold "Add 1 photo" |
 | `lock-guest-join.jpg` | A new phone on the party's code: "Christmas party is over, so nobody new can join.", "Here on another phone? Tap your name tag." and only the checked-in guests' faded tags |
+
+Christmas cracker (2026-12-21, task 7 of the ABCD Christmas party: Mei beat Priya earlier and wears the gold hat; now Alex holds the left end and Greg the right; `node docs/guest-shots/shoot.mjs cracker-…`):
+
+| File | What it shows |
+|---|---|
+| `cracker-main-hold.jpg` | Main screen: the cracker handed over, "Hands on your ends", ALEX and GREG on paper labels under its ends (party ABCD, 2026-12-21) |
+| `cracker-main-wait.jpg` | Main screen: the host has said Pull!, "Wait for it…" in cream while the cracker strains (party ABCD, 2026-12-21) |
+| `cracker-main-pull.jpg` | Main screen: the surprise moment, a huge "PULL!" (party ABCD, 2026-12-21) |
+| `cracker-main-won.jpg` | Main screen, settled: "Greg got the bigger half!", the halves apart with the body on Greg's, the red paper hat on his end, the joke slip "Who hides in the bakery at Christmas? A mince spy." and "Inside: a fortune-telling fish"; Alex's label faded (party ABCD, 2026-12-21) |
+| `cracker-main-early.jpg` | Main screen: the same cracker won because Alex moved first, "Too soon, Alex." under the headline (party ABCD, 2026-12-21) |
+| `cracker-main-scores.jpg` | The scoreboard afterwards: Greg's red hat and Mei's gold one sitting on their frames, swaying with them (party ABCD, 2026-12-21) |
+| `cracker-guest-hold.jpg` | Alex's phone: "You're pulling a cracker with Greg. Hold your end.", his end on the card ("Task 7 of 8 · Christmas cracker", "Your end of the cracker"), "Don't move it till the TV says Pull! Then drag it to the left, fast and far. Too soon and you lose it." (party ABCD, 2026-12-21) |
+| `cracker-guest-pull.jpg` | Alex's phone at Pull!: the gold "PULL!" over his end, "← Drag your end this way" (party ABCD, 2026-12-21) |
+| `cracker-guest-won.jpg` | Greg's phone once he's won: "You got the bigger half! Your hat's on the scoreboard.", the red hat on his end (party ABCD, 2026-12-21) |
+| `cracker-guest-watch.jpg` | Sam's phone while the two pull: "Alex and Greg are pulling a cracker. Watch the big screen." and no card (party ABCD, 2026-12-21) |
+| `cracker-host-pick.jpg` | The task's page between crackers: "Who's pulling?", Alex then Greg picked, "Pick two who've pulled least", gold "🎄 Hand Alex and Greg the cracker"; "Crackers so far" (Mei 1 won of 1, Priya 0 won of 1) and the points, "Most crackers wins · counted from the pulls" (party ABCD, 2026-12-21) |
+| `cracker-host-hold.jpg` | The cracker handed over: "Alex × Greg", "Hands on their ends. Say Pull! when you're ready: the TV says it a moment later.", gold "Pull!" beside paper "Next two →" (party ABCD, 2026-12-21) |
+| `cracker-host-won.jpg` | Greg's win: "Greg got the bigger half!", each pull ("Alex 71% of the way, 0.64 s after Pull!", "Greg 96% of the way, 0.48 s after Pull!"), "Greg has won 1 cracker, and wears the hat on the scoreboard. Most crackers wins.", gold "Next two →"; Greg on 1, 1st, in the points (party ABCD, 2026-12-21) |
+| `cracker-host-locked.jpg` | The locked party: the hand-over tapped, paper instead of gold, "🔒 The party is completed, so Christmas cracker stays as it ended. Unlock Christmas cracker to pull another." (party ABCD, 2026-12-21) |

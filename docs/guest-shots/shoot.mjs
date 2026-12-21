@@ -197,6 +197,29 @@ const SHOTS = {
     await openThings(p); await p.getByLabel("Find a thing").fill("eif"); await p.getByRole("button", { name: /Eiffel Tower/ }).click();
     await p.getByRole("button", { name: /Or pick one/ }).click(); await p.getByLabel("Find a thing").fill("jim"); await p.evaluate(() => window.scrollTo(0, 0));
   }],
+  // Christmas cracker (task 7): Alex holds the left end and Greg the right. On the TV: handed over, Pull! said and waiting,
+  // PULL!, Greg's bigger half spilling the red hat, the joke and the prize, and Alex pulling too soon.
+  "cracker-main-hold": ["tv-cracker-hold"],
+  "cracker-main-wait": ["tv-cracker-wait"],
+  "cracker-main-pull": ["tv-cracker-pull"],
+  "cracker-main-won": ["tv-cracker-won", "", async (p) => { await p.waitForTimeout(300); }],
+  "cracker-main-early": ["tv-cracker-early"],
+  // the scoreboard afterwards: Greg's red hat and Mei's gold one on their frames
+  "cracker-main-scores": ["tv-cracker-scores", "", async (p) => { await p.waitForTimeout(2500); }],
+  // Alex's phone: holding the end; at Pull!; Greg's phone once he's won it; Sam's while the two pull
+  "cracker-guest-hold": ["cracker-hold", "&who=alex"],
+  "cracker-guest-pull": ["cracker-pull", "&who=alex"],
+  "cracker-guest-won": ["cracker-won", "&who=greg"],
+  "cracker-guest-watch": ["cracker-hold", "&who=sam"],
+  // the host's page: picking Alex then Greg; the cracker handed over; Greg's win with both pulls and the points under it;
+  // and the locked party's page, the hand-over tapped
+  "cracker-host-pick": ["host-cracker-pick", "", async (p) => { await p.getByRole("button", { name: "Alex", exact: true }).click(); await p.getByRole("button", { name: "Greg", exact: true }).click(); await p.evaluate(() => window.scrollTo(0, 0)); }],
+  "cracker-host-hold": ["host-cracker-hold"],
+  "cracker-host-won": ["host-cracker-won"],
+  "cracker-host-locked": ["host-cracker-locked", "", async (p) => {
+    await p.getByRole("button", { name: "Alex", exact: true }).click(); await p.getByRole("button", { name: "Greg", exact: true }).click();
+    await p.getByRole("button", { name: /Hand Alex and Greg/ }).click(); await p.evaluate(() => window.scrollTo(0, 0));
+  }],
   // …and "⇄ Flip it": Jimothy is about 1/2,165 the height of the Eiffel Tower
   "converter-host-flipped": ["host-convert", "", async (p) => {
     await openThings(p); await p.getByLabel("Find a thing").fill("eif"); await p.getByRole("button", { name: /Eiffel Tower/ }).click();

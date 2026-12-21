@@ -16,6 +16,8 @@ import type { Session } from "../../src/types";
 import frame from "../../src/assets/frame.png";
 import { cropFill } from "../../src/scoreboard/crop";
 import { Mosaic } from "../../src/scoreboard/Mosaic";
+import { Burst, CrackerBody, CrackerEnd, PaperHat } from "../../src/games/cracker/Art";
+import { HATS } from "../../src/games/cracker/contents";
 
 const noop = () => {};
 // Mei's photo from the ABCD party's Photos task (the most festive thing in the room).
@@ -338,6 +340,19 @@ function Sheet() {
               <div className="crop-frame"><div className="crop-fill" style={cropFill(group, crop)} /><img src={frame} alt="" /></div>
             </div>
             <Cap>Not checked in yet: the scoreboard's 3 by 4 mosaic of the crop (<code>Mosaic</code>), and the reveal when they check in, a step every 400ms to the photo</Cap>
+          </Sec>
+          <Sec title="Cracker &amp; paper hat" note="Christmas cracker · the stage · phone">
+            <div style={{ display: "flex", ["--cracker-h" as string]: "64px" }}>
+              <div className="cracker-piece"><CrackerEnd side="left" /><CrackerBody /><CrackerEnd side="right" /></div>
+            </div>
+            <Cap>The cracker in three pieces (<code>CrackerEnd</code>, <code>CrackerBody</code>): the body goes with the winner, the bigger half</Cap>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "end" }}>
+              {HATS.map((h, i) => <PaperHat key={h.name} hat={i} style={{ width: 56 }} />)}
+              <div style={{ width: 56 }}><Burst /></div>
+            </div>
+            <Cap>The paper hat in its six colours (<code>PaperHat</code>), worn on the winner's scoreboard frame all night, and the bang (<code>Burst</code>)</Cap>
+            <div className="cracker-joke" style={{ fontSize: "1rem", justifySelf: "start" }}><p>Who hides in the bakery at Christmas?</p><p className="answer">A mince spy.</p></div>
+            <Cap>The joke on plain paper (<code>.cracker-joke</code>), never aged paper: it isn't a task's words</Cap>
           </Sec>
           <Sec title="The ⏱ clock" note="the stage · host">
             <div className="pair" style={{ alignItems: "center" }}>

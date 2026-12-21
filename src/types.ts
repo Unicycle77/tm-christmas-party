@@ -1,5 +1,5 @@
 /** Every game a session can play. The players are shared; each game keeps its own submissions. */
-export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize"] as const;
+export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "cracker"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 /** What can be on the task list as an app game: a game, or the light (which runs all evening, so it's never started). */
 export type TaskGame = GameId | "light";
@@ -11,7 +11,9 @@ export type TaskGame = GameId | "light";
  * "scoreboard" belongs to no game: the party's scoreboard, which can go up whatever game is on. Nor does "tasktext":
  * a task's text on the paper task card (`task` says which).
  */
-export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "rules" | "photo" | "grid" | "envelopes";
+export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "rules" | "photo" | "grid" | "envelopes"
+  /** Christmas cracker: the two guests pulling, on the big screen. */
+  | "cracker";
 
 export interface Display {
   uid?: string;
@@ -193,6 +195,57 @@ export interface MoveRequest {
   /** The player being moved. */
   from: string;
   status: "asked" | "allowed" | "declined";
+}
+
+/**
+ * One guest's pull of a Christmas cracker, measured on their own phone. Times are database time (the phone's clock put
+ * right by its offset), so two phones are compared on one clock.
+ */
+export interface CrackerPull {
+  /** When their end first moved outwards. */
+  at: number;
+  /** The furthest it got outwards, as a share of the phone's width (0 to 1), by the end of the pull's window. */
+  reach: number;
+  /** When it got there. */
+  peakAt: number;
+  /** It moved before Pull!: they lose on the spot. */
+  early?: true;
+}
+
+/**
+ * Christmas cracker: two guests, one cracker, one pull. `a` holds the left end and `b` the right (player uids). What's
+ * inside is picked when the host hands it over, so every screen spills the same hat, joke and prize.
+ */
+export interface CrackerRound {
+  a: string;
+  b: string;
+  startedAt: number;
+  /** Indexes into the cracker's contents (see games/cracker/contents.ts). */
+  hat: number;
+  joke: number;
+  prize: number;
+  /** The host said "Pull!" (database time), and how many ms after that the TV and phones say it: a surprise, 2 to 5 seconds. */
+  armedAt?: number;
+  delay?: number;
+  /** Each end's pull, by uid, written by that guest's phone. */
+  pulls?: Record<string, CrackerPull>;
+  /**
+   * How it ended, once decided: the winner (none if nobody won) and why. "stronger": the faster, longer pull; "early": the
+   * other one pulled before Pull!; "alone": only the winner pulled; "both-early" and "nobody" have no winner.
+   */
+  result?: { winner?: string; why: "stronger" | "early" | "alone" | "both-early" | "nobody" };
+}
+
+/**
+ * Christmas cracker's night. Counts and hats are by scoreboard contestant, so they stay with a guest who moves phones.
+ * `won` is the task's result (most crackers wins).
+ */
+export interface CrackerData {
+  round?: CrackerRound;
+  won?: Record<string, number>;
+  pulled?: Record<string, number>;
+  /** The paper hat each winner wears on the scoreboard for the rest of the night: a colour, by index (their latest cracker's). */
+  hats?: Record<string, number>;
 }
 
 /** One game's submissions within a session. */
@@ -428,6 +481,8 @@ export interface Session {
      * id → uid; the main screen turns each into a dealt task) and the reveal.
      */
     secretTasks?: { pile?: Record<string, PileSpot>; picks?: Record<string, string>; reveal?: SecretReveal };
+    /** Christmas cracker: the pull on now, and who has won and worn what all night (see `CrackerData`). */
+    cracker?: CrackerData;
   };
   display?: Display;
   /** Set once the host has started a first game: from then on, "no game" means between games, not the welcome. */

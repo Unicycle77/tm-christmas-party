@@ -135,13 +135,100 @@
               ".validate": false
             }
           },
+          "cracker": {
+            "round": {
+              ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+              ".validate": "newData.hasChildren(['a', 'b', 'startedAt', 'hat', 'joke', 'prize'])",
+              "a": {
+                ".validate": "newData.isString()"
+              },
+              "b": {
+                ".validate": "newData.isString()"
+              },
+              "startedAt": {
+                ".validate": "newData.isNumber()"
+              },
+              "hat": {
+                ".validate": "newData.isNumber()"
+              },
+              "joke": {
+                ".validate": "newData.isNumber()"
+              },
+              "prize": {
+                ".validate": "newData.isNumber()"
+              },
+              "armedAt": {
+                ".validate": "newData.val() === now"
+              },
+              "delay": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000"
+              },
+              "pulls": {
+                "$uid": {
+                  ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists() && (root.child('sessions').child($code).child('games').child('cracker').child('round').child('a').val() === $uid || root.child('sessions').child($code).child('games').child('cracker').child('round').child('b').val() === $uid) && root.child('sessions').child($code).child('games').child('cracker').child('round').child('armedAt').exists() && !root.child('sessions').child($code).child('games').child('cracker').child('round').child('result').exists() && !root.child('sessions').child($code).child('scoreboard').child('locked').isNumber()",
+                  ".validate": "newData.hasChildren(['at', 'reach', 'peakAt'])",
+                  "at": {
+                    ".validate": "newData.isNumber()"
+                  },
+                  "reach": {
+                    ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1"
+                  },
+                  "peakAt": {
+                    ".validate": "newData.isNumber()"
+                  },
+                  "early": {
+                    ".validate": "newData.val() === true"
+                  },
+                  "$other": {
+                    ".validate": false
+                  }
+                }
+              },
+              "result": {
+                ".validate": "newData.hasChildren(['why'])",
+                "winner": {
+                  ".validate": "newData.isString()"
+                },
+                "why": {
+                  ".validate": "newData.val() === 'stronger' || newData.val() === 'early' || newData.val() === 'alone' || newData.val() === 'both-early' || newData.val() === 'nobody'"
+                },
+                "$other": {
+                  ".validate": false
+                }
+              },
+              "$other": {
+                ".validate": false
+              }
+            },
+            "won": {
+              "$id": {
+                ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+                ".validate": "newData.isNumber() && newData.val() >= 0"
+              }
+            },
+            "pulled": {
+              "$id": {
+                ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+                ".validate": "newData.isNumber() && newData.val() >= 0"
+              }
+            },
+            "hats": {
+              "$id": {
+                ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+                ".validate": "newData.isNumber() && newData.val() >= 0"
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
           "$other": {
             ".validate": false
           }
         },
         "game": {
           ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
-          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize'"
+          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize' || newData.val() === 'cracker'"
         },
         "jukebox": {
           "tracks": {

@@ -252,6 +252,11 @@ export async function allowMove(code: string, session: Session, to: string) {
   const order = session.games?.secretTasks?.reveal?.order;
   if (order?.includes(from)) u["games/secretTasks/reveal/order"] = order.map((id) => (id === from ? to : id));
   if (session.display?.uid === from) u["display/uid"] = to;
+  // Mid-cracker, their end goes with them (their counts and hat are by contestant, so they stay theirs anyway).
+  const cracker = session.games?.cracker?.round;
+  if (cracker?.a === from) u["games/cracker/round/a"] = to;
+  if (cracker?.b === from) u["games/cracker/round/b"] = to;
+  if (cracker?.pulls?.[from]) carry("games/cracker/round/pulls", cracker.pulls[from]);
   // Their place on the guest list moves too, so the scoreboard's headshot stays theirs.
   for (const [id, c] of Object.entries(session.scoreboard?.contestants ?? {})) if (c.uid === from) u[`scoreboard/contestants/${id}/uid`] = to;
   await update(ref(db(), `sessions/${code}`), u);
