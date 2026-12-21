@@ -1292,6 +1292,40 @@ button.name-tag:focus-visible { outline: 2px solid var(--gold-bright); }
 .fc-round { display: grid; gap: 0.7rem; justify-items: center; }
 .fc-round-links { justify-content: center; gap: 1.2rem; }
 
+/* The drawing core (src/drawing), shared by every drawing task: the pad, the marker row, the send confirm, a paper sheet, and the ranked list under a measured round. */
+.sheet-pad { position: absolute; inset: 0; touch-action: none; }
+.sheet-pad.live { cursor: crosshair; }
+.fc-svg { display: block; width: 100%; height: 100%; }
+.fc-tools { display: flex; gap: 0.6rem; align-items: center; margin-top: 0.4rem; }
+.fc-tools .ink { width: 2.4rem; height: 2.4rem; padding: 0; margin: 0; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #0006; }
+.fc-tools .ink.on { box-shadow: 0 0 0 3px var(--gold-dark); }
+.fc-tools .undo { margin: 0 0 0 auto; padding: 0.45rem 0.8rem; }
+.fc-confirm { display: grid; gap: 0.4rem; }
+.fc-confirm .row { display: flex; gap: 0.6rem; }
+.fc-confirm .row button { flex: 1; }
+.fc-tools.rows .swatches { display: grid; grid-template-columns: repeat(5, 2.2rem); gap: 0.45rem; }
+.fc-tools.rows .ink { width: 2.2rem; height: 2.2rem; }
+.paper-sheet { position: relative; width: 70%; justify-self: center; margin-top: 0.4rem; aspect-ratio: 1000 / 1414; background: #fff; box-shadow: 0 0 0 1px #0002, 0 4px 10px #0005; }
+.paper-sheet.small { width: 38%; }
+.paper-sheet .fc-svg { position: absolute; inset: 0; }
+.snake-round { display: grid; gap: 0.7rem; }
+.ranked-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.ranked-list > li:not(.chip-row) {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.6rem;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); border-radius: 6px; padding: 0.6rem 0.9rem;
+  font-family: var(--typewriter); letter-spacing: 0.03em; box-shadow: 0 3px 0 #0006;
+}
+.ranked-list > li.waiting { opacity: 0.7; }
+.ranked-list .who { display: grid; gap: 0.15rem; }
+.ranked-list .sub { font-size: 0.78rem; color: #7a6a55; }
+.ranked-list .sub.warn { color: var(--burgundy); }
+.ranked-list .len { display: grid; justify-items: end; text-align: right; gap: 0.1rem; }
+.ranked-list .len b { font-weight: normal; font-size: 1rem; }
+.ranked-list .rank { font-size: 0.8rem; color: #7a6a55; }
+.ranked-list .rank.win { color: var(--burgundy); font-weight: bold; }
+.ranked-list .chip-row { margin-top: -0.2rem; }
+.ranked-list .chip-row .line-chip-button { font-size: 0.85rem; padding: 0.3rem 0.7rem; }
+
 .flipchart { display: grid; background: #fff; border: 1px solid #0003; box-shadow: 0 3px 8px #0005; }
 .flipchart .bar { height: 0.7rem; background: linear-gradient(#6b6b6b, #3c3c3c); }
 .flipchart .page { position: relative; aspect-ratio: 1000 / 1414; background: #fffdf8; color: var(--ink); }
