@@ -2,7 +2,7 @@
 
 Ideas for the app tasks in TM Christmas Party. We'll build five, so these are more than we need on purpose. Each one is written as a Taskmaster task: a simple job, with a twist in how it's scored or revealed.
 
-Status: ideas only. Nothing here is designed or built yet. Each one still goes through the pair-design-feature skill before the add-app-task checklist.
+Status: the first five are decided (2026-12-20) and are the first five we build, in this order. The rest stay here to revisit. Nothing is designed or built yet: each one still goes through the pair-design-feature skill before the add-app-task checklist.
 
 **Build effort** assumes the app has already been ported from tm-party-games (this repo has the rules and patterns, not the app code yet):
 
@@ -12,7 +12,7 @@ Status: ideas only. Nothing here is designed or built yet. Each one still goes t
 
 **Sibling** is the existing game in tm-party-games to copy the shape of (see the table in `.claude/skills/add-app-task/SKILL.md`).
 
-## Recommended five
+## The first five (decided)
 
 | # | Task | What it is on the phone | Effort | Why it's in |
 |---|---|---|---|---|
