@@ -783,6 +783,10 @@ h2.contestant .muted { font-size: 0.6em; }
 .neon-sign { position: absolute; top: 15vh; width: min(18vw, 38vh); aspect-ratio: 300 / 420; overflow: visible; animation: neon-on 0.9s step-end backwards; }
 .neon-tree { left: 4vw; --cast: var(--neon-green); }
 .neon-snowman { right: 4vw; --cast: var(--neon-white); animation-delay: 0.35s; }
+/* lower than the tree and to its right, so its wires hang clear of both the tree and the portrait */
+.neon-duck { left: 19vw; top: 58vh; width: min(16vw, 32vh); aspect-ratio: 1; --cast: var(--neon-gold); animation-delay: 0.7s; }
+/* no portrait: in its place, the same half of the screen's height */
+.neon-duck.centre { --size: min(50vh, 40vw); width: var(--size); left: calc(50vw - var(--size) / 2); top: calc(50vh - var(--size) / 2); }
 /* the light each sign throws on the cloth */
 .neon-sign { background: radial-gradient(closest-side, color-mix(in srgb, var(--cast) 20%, transparent), transparent); }
 .neon-sign path { fill: none; stroke-linecap: round; stroke-linejoin: round; }

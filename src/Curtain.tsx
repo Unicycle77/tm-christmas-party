@@ -6,12 +6,12 @@ import type { Session } from "./types";
 
 /**
  * The curtain with nothing on it: the party's Taskmaster portrait, framed, if it has one, the neon
- * tree and snowman either side, and the code small in the corner. Every moment the big screen would otherwise show a bare curtain uses this.
+ * tree and snowman either side, a neon duck beside the portrait or in its place, and the code small in the corner. Every moment the big screen would otherwise show a bare curtain uses this.
  */
 export function Curtain({ code, session, children }: { code: string; session: Session; children?: React.ReactNode }) {
   return (
     <main className="between-games">
-      <NeonSigns />
+      <NeonSigns duck={session.portrait ? "aside" : "centre"} />
       {session.portrait && (
         <Framed>{(setRatio) => (
           <img src={session.portrait} alt="The Taskmaster" onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)} />

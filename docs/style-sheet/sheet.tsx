@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { QRCodeSVG } from "qrcode.react";
 import "../../src/styles.css";
 import "./sheet.css";
-import { NeonSnowman, NeonTree } from "../../src/NeonSigns";
+import { NeonDuck, NeonSnowman, NeonTree } from "../../src/NeonSigns";
 import { Toggle } from "../../src/Toggle";
 import { TaskCard } from "../../src/TaskCard";
 import { RulesCard } from "../../src/scoreboard/RulesSetup";
@@ -366,8 +366,8 @@ function Sheet() {
             <Cap>Not checked in yet: the scoreboard's 3 by 4 mosaic of the crop (<code>Mosaic</code>), and the reveal when they check in, a step every 400ms to the photo</Cap>
           </Sec>
           <Sec title="Neon signs" note="the curtain · the stage">
-            <div className="neon-sheet"><NeonTree /><NeonSnowman /></div>
-            <Cap><code>NeonSigns</code>: hung either side of the curtain and the gate, behind everything. Tubes only, one <code>--neon-*</code> colour each with a pale core; the baubles and the waving arm are two sets lit turn about, the off one dark glass</Cap>
+            <div className="neon-sheet"><NeonTree /><NeonDuck /><NeonSnowman /></div>
+            <Cap><code>NeonSigns</code>: hung either side of the curtain and the gate, behind everything, with the duck beside the Taskmaster's portrait or in its place (never on the gate). Tubes only, one <code>--neon-*</code> colour each with a pale core; the baubles, the waving arm and the duck's water are two sets lit turn about, the off one dark glass</Cap>
           </Sec>
           <Sec title="Cracker &amp; paper hat" note="Christmas cracker · the stage · phone">
             <div style={{ display: "flex", ["--cracker-h" as string]: "64px" }}>
