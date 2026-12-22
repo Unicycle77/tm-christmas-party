@@ -37,6 +37,40 @@ export const CAROLS: Carol[] = [
     id: "wish", name: "We Wish You a Merry Christmas", beat: 0.36,
     line: line(["We", "G4", 1], ["wish", "C5", 1], ["you", "C5", 0.5], ["a", "D5", 0.5], ["mer-", "C5", 0.5], ["ry", "B4", 0.5], ["Christ-", "A4", 1], ["mas", "A4", 2]),
   },
+  {
+    id: "jolly", name: "Jolly Old Saint Nicholas", beat: 0.36,
+    line: line(["Jol-", "B4", 1], ["ly", "B4", 1], ["old", "B4", 1], ["Saint", "B4", 1], ["Nich-", "A4", 1], ["o-", "A4", 1], ["las,", "A4", 2], ["lean", "G4", 1],
+      ["your", "G4", 1], ["ear", "G4", 1], ["this", "G4", 1], ["way", "B4", 4]),
+  },
+  {
+    id: "wenceslas", name: "Good King Wenceslas", beat: 0.36,
+    line: line(["Good", "G4", 1], ["King", "G4", 1], ["Wen-", "G4", 1], ["ces-", "A4", 1], ["las", "G4", 1], ["looked", "G4", 1], ["out", "D4", 2], ["on", "E4", 1],
+      ["the", "D4", 1], ["feast", "E4", 1], ["of", "F#4", 1], ["Ste-", "G4", 2], ["phen", "G4", 2]),
+  },
+  {
+    id: "joy", name: "Joy to the World", beat: 0.3,
+    line: line(["Joy", "C5", 2], ["to", "B4", 1.5], ["the", "A4", 0.5], ["world,", "G4", 3], ["the", "F4", 1], ["Lord", "E4", 2], ["is", "D4", 2], ["come", "C4", 4]),
+  },
+  {
+    id: "faithful", name: "O Come, All Ye Faithful", beat: 0.45,
+    line: line(["O", "G4", 1], ["come,", "G4", 2], ["all", "D4", 1], ["ye", "G4", 1], ["faith-", "A4", 2], ["ful,", "D4", 2], ["joy-", "B4", 1], ["ful", "A4", 1],
+      ["and", "B4", 1], ["tri-", "C5", 1], ["um-", "B4", 2], ["phant", "A4", 2]),
+  },
+  {
+    id: "merry", name: "God Rest Ye Merry, Gentlemen", beat: 0.38,
+    line: line(["God", "E4", 1], ["rest", "E4", 1], ["ye", "B4", 1], ["mer-", "B4", 1], ["ry", "A4", 1], ["gen-", "G4", 1], ["tle-", "F#4", 1], ["men,", "E4", 1],
+      ["let", "D4", 1], ["no-", "E4", 1], ["thing", "F#4", 1], ["you", "G4", 1], ["dis-", "A4", 1], ["may.", "B4", 3]),
+  },
+  {
+    id: "hark", name: "Hark! The Herald Angels Sing", beat: 0.42,
+    line: line(["Hark!", "D4", 1], ["the", "G4", 1], ["her-", "G4", 1.5], ["ald", "F#4", 0.5], ["an-", "G4", 1], ["gels", "B4", 1], ["sing,", "B4", 1], ["", "A4", 1],
+      ["glo-", "D5", 1], ["ry", "D5", 1], ["to", "D5", 1.5], ["the", "C5", 0.5], ["new-", "B4", 1], ["born", "A4", 1], ["King", "B4", 2]),
+  },
+  // Not a carol, and still in copyright (1994), unlike the rest: only the title's own eight notes.
+  {
+    id: "alliwant", name: "All I Want for Christmas Is You", beat: 0.34,
+    line: line(["All", "B4", 1], ["I", "A4", 1], ["want", "G4", 1], ["for", "E4", 1], ["Christ-", "D#4", 1], ["mas", "A4", 2], ["is", "B4", 1], ["you", "G4", 4]),
+  },
 ];
 
 export const carolOf = (id: string | undefined): Carol | undefined => CAROLS.find((c) => c.id === id);
