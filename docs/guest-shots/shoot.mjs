@@ -26,6 +26,10 @@ const SHOTS = {
   "guest-task-photos-sent": ["task-photos-sent"],
   // the big screen, 1600x900: same party as the check-in shots
   "main-welcome": ["tv-welcome"],
+  // the curtain between tasks, its neon tree and snowman either side: bare, with the portrait, and with the host's "Show QR" open
+  "main-curtain": ["tv-curtain"],
+  "main-curtain-portrait": ["tv-curtain-portrait"],
+  "main-curtain-join-qr": ["tv-curtain-qr"],
   "rules-main": ["tv-rules"],
   "main-secret-tasks": ["tv-secret"],
   "prize-main-photo": ["tv-prize"],

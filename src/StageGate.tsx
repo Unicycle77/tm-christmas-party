@@ -1,6 +1,7 @@
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useState } from "react";
 import { hostUrlFor } from "./firebase";
+import { NeonSigns } from "./NeonSigns";
 import { type DirHandle, folderPickerSupported, hasAccess, pickFolder, recallFolder, rememberFolder, requestAccess } from "./musicFolder";
 import type { Session } from "./types";
 import { skippedStingPictures } from "./stingPictures";
@@ -81,6 +82,7 @@ export function StageGate({ code, session, onRaised, onEnd }: {
 
   return (
     <main className="gate">
+      <NeonSigns />
       <h1>Taskmaster</h1>
       <button className="big raise" onClick={() => void raise()}>Raise the curtain</button>
       <ul className="gate-checks">

@@ -47,8 +47,8 @@ Guest phone (`/play`, 390px wide), redrawn on 2026-10-18 in the host remote's la
 | `clock-main-countdown.jpg` | The big screen with the clock shown: the show's clock alone, over whatever was up (2026-10-21) |
 | `clock-main-stopwatch.jpg` | The big screen with a stopwatch: counting up, a small tenths digit (2026-10-21) |
 | `main-sting.jpg` | The big screen just after Start on Dice tower: the task's transition picture edge to edge on black, shown whole, no frame or corner code, while its music plays (2026-10-22) |
-| `main-gate-transitions.jpg` | The gate after a refresh: under "✓ Music: Party (42 songs)", a smaller line for each transition folder, "✓ Transition music: 3", "✓ Transition pictures: 3", and "○ Transition videos: none found (add a folder named "Transition videos")" for a folder that's missing or empty (muted), then "○ The light: not started. Start it from 💡 on the host phone." (2026-10-24) |
-| `main-gate-light.jpg` | The same gate with the light started from the host phone: "✓ The light: running here, out of sight · Logitech C920 · Hue lamp: Living room" (2026-10-24) |
+| `main-gate-transitions.jpg` | The gate after a refresh: under "✓ Music: Party (42 songs)", a smaller line for each transition folder, "✓ Transition music: 3", "✓ Transition pictures: 3", and "○ Transition videos: none found (add a folder named "Transition videos")" for a folder that's missing or empty (muted), then "○ The light: not started. Start it from 💡 on the host phone." (2026-10-24; re-shot 2026-12-22 from party ABCD with the neon tree and snowman) |
+| `main-gate-light.jpg` | The same gate with the light started from the host phone: "✓ The light: running here, out of sight · Logitech C920 · Hue lamp: Living room" (2026-10-24; re-shot 2026-12-22 from party ABCD with the neon tree and snowman) |
 | `run-of-show-host.jpg` | Host phone: the Run of show, "Show QR" by the code, the Task · Scores · Clock · Curtain stage chips (Curtain pressed in: the curtain is down between tasks) and "Show rules" under the big-screen line, the "Up next" card with the gold Start button and "app task" on the card, and all eight tasks (party ABCD, Christmas party, 2026-12-20) |
 | `points-host-given.jpg` | Host phone on the Prize task: Sam's prize on the big screen and the Points rows, four guests already scored (taken 2026-10-18 from the ABCD party) |
 | `scores-main-before.jpg` | Main screen: the scoreboard before the host updates it, six wax seals showing the totals so far (taken 2026-10-18 from the ABCD party, silhouette headshots) |
@@ -92,7 +92,9 @@ Main screen (`/`, 1600×900):
 | `converter-main-fraction.jpg` | The same with a fraction: "exactly 1/300 the height of Big Ben" |
 | `converter-main-jimothy.jpg` | Started from a thing (2026-10-21): "The Eiffel Tower is / about 2,165 Jimothys / the Ballard raccoon, at the shoulder", the thing named and its 330 m left out |
 | `main-hidden-menu.jpg` | The ☰ Menu in the top-left corner, open |
-| `main-curtain-join-qr.jpg` | The curtain while the host remote's "Show QR code" is open: the join QR in the bottom-right corner, above the address (taken 2026-10-13, stand-in portrait) |
+| `main-curtain.jpg` | The curtain between tasks, no portrait set: the neon Christmas tree hung on the left, the neon snowman on the right, the join address in the corner (party ABCD, 2026-12-22) |
+| `main-curtain-portrait.jpg` | The same with the Taskmaster's portrait (a stand-in) framed between the two signs (party ABCD, 2026-12-22) |
+| `main-curtain-join-qr.jpg` | The same while the host remote's "Show QR" is open: the join QR in the bottom-right corner, above the address and clear of the snowman (party ABCD, 2026-12-22; replaces the 2026-10-13 shot) |
 
 They were rendered from the real components with a made-up session (no Firebase), so names and counts are invented and photos are missing.
 
