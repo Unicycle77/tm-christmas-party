@@ -423,7 +423,7 @@ function build() {
     // watching; the host's pick, the pull on, and Greg's win; the scoreboard with the hats on; the locked party's page.
     case "tv-cracker-hold": case "tv-cracker-wait": case "tv-cracker-pull": case "tv-cracker-won": case "tv-cracker-early":
     case "cracker-hold": case "cracker-wait": case "cracker-pull": case "cracker-won":
-    case "host-cracker-pick": case "host-cracker-hold": case "host-cracker-won": case "host-cracker-locked": case "tv-cracker-scores": {
+    case "host-cracker-pick": case "host-cracker-hold": case "host-cracker-slow": case "host-cracker-won": case "host-cracker-locked": case "tv-cracker-scores": {
       picked(); set("begun", true);
       tasks.t7 = { order: 7, game: "cracker", results: { mei: 1, priya: 0 }, scores: { mei: 5, priya: 4 } };
       const now = Date.now();
@@ -434,6 +434,7 @@ function build() {
       const said = (msBeforePull: number) => Object.assign(round, { armedAt: now + msBeforePull - 3000, delay: 3000 });
       if (shot.endsWith("-wait")) said(60_000);
       if (shot.endsWith("-pull")) said(0);
+      if (shot.endsWith("-slow")) said(-8000); // Pull! said 8 seconds ago, and neither has
       const won = shot.endsWith("-won") || shot === "tv-cracker-scores";
       if (won || shot.endsWith("-early")) {
         said(-4000);

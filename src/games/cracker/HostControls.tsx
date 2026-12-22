@@ -5,7 +5,7 @@ import { useServerNow } from "../../serverTime";
 import { setDisplay } from "../../session";
 import type { CrackerRound, Display, Session } from "../../types";
 import { crackerOf, handOver, nameOf, pullAgain, putAway, roundOf, sayPull } from "./data";
-import { pullAtOf, seconds } from "./pull";
+import { WINDOW, pullAtOf, seconds } from "./pull";
 import { phaseOf, useReferee, verdict } from "./Stage";
 
 /** The host's phone, above the points: pick two and hand them a cracker, then say Pull! and follow it. */
@@ -75,8 +75,10 @@ function RoundControls({ code, session, display, round }: { code: string; sessio
     if (lock.locked) return setTapped(true);
     void (again ? pullAgain(code).then(() => sayPull(code)) : sayPull(code));
   };
+  // Nobody moved in the time a pull takes: say it's waiting for them, not stuck.
+  const slow = phase === "pulling" && !Object.keys(round.pulls ?? {}).length && now > pullAtOf(round)! + WINDOW;
   const line = phase === "holding" ? `Hands on their ends. Say Pull! when you're ready: the TV says it a moment later.`
-    : phase === "waiting" ? "Pull! is coming…" : phase === "pulling" ? "Pulling…" : undefined;
+    : phase === "waiting" ? "Pull! is coming…" : slow ? "Nobody's pulled yet. It waits until one of them does." : phase === "pulling" ? "Pulling…" : undefined;
   const v = phase === "done" ? verdict(session, round) : undefined;
   return (
     <div className="slot cracker-round">
