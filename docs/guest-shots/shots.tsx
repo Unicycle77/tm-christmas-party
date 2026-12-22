@@ -18,6 +18,7 @@ import { seedSnowflake } from "./snowflakes";
 import { SNOWFLAKE_WORDS } from "../../src/games/snowflake/data";
 import { gingerbreadShot } from "./gingerbread";
 import { twelveDaysShot } from "./twelve-days";
+import { uglyJumperShot } from "./ugly-jumper";
 
 const CODE = "ABCD";
 const q = new URLSearchParams(location.search);
@@ -126,6 +127,12 @@ function build() {
   if (/^(gb-|host-gb-|tv-gb-)/.test(shot)) { picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); gingerbreadShot(shot, tasks, session, ids); }
   // The twelve days (docs/guest-shots/twelve-days.ts): the same, on task 6.
   if (/^(td-|host-td-|tv-td-)/.test(shot)) { picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); twelveDaysShot(shot, tasks, session, ids); }
+  // Ugly jumper (docs/guest-shots/ugly-jumper.ts): the same, on task 6, everyone with their own face.
+  if (/^(uj-|host-uj-|tv-uj-)/.test(shot)) {
+    picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true]));
+    for (const [id, src] of Object.entries({ ...PORTRAITS, tom: TOM })) contestants[id]!.photo = src;
+    uglyJumperShot(shot, tasks, session, ids);
+  }
   switch (shot) {
     case "home-todo": picked(); delete tasks.t3; break;
     case "home-todo-envelope": delete tasks.t3; break;
@@ -478,7 +485,8 @@ if (shot.startsWith("host-bells")) localStorage.setItem("ba.hostTab", JSON.strin
 if (shot.startsWith("host-gb-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
 // Christmas cracker's shots open on its task page, task 7.
 if (shot.startsWith("host-cracker")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t7" }));
-// The twelve days' host shots too.
+// Ugly jumper's and The twelve days' host shots too.
+if (shot.startsWith("host-uj-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
 if (shot.startsWith("host-td-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
 // The ⏱ clock's shots open on ⏱ (the task page for one), with the task they came from behind it.
 if (/^host-(cd|sw)-/.test(shot)) {

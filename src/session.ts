@@ -265,6 +265,13 @@ export async function allowMove(code: string, session: Session, to: string) {
   if (cracker?.a === from) u["games/cracker/round/a"] = to;
   if (cracker?.b === from) u["games/cracker/round/b"] = to;
   if (cracker?.pulls?.[from]) carry("games/cracker/round/pulls", cracker.pulls[from]);
+  // Ugly jumper: the looks go by contestant, so they stay theirs; only a guest who isn't on the scoreboard is in them by phone.
+  const looks = session.games?.uglyJumper?.looks ?? {};
+  for (const [wearer, l] of Object.entries(looks)) {
+    const now = { ...l, by: l.by === from ? to : l.by };
+    if (wearer === from) carry("games/uglyJumper/looks", now);
+    else if (l.by === from) u[`games/uglyJumper/looks/${wearer}/by`] = to;
+  }
   // Their place on the guest list moves too, so the scoreboard's headshot stays theirs.
   for (const [id, c] of Object.entries(session.scoreboard?.contestants ?? {})) if (c.uid === from) u[`scoreboard/contestants/${id}/uid`] = to;
   await update(ref(db(), `sessions/${code}`), u);

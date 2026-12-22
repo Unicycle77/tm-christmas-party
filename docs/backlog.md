@@ -24,7 +24,7 @@ Status: the first five are decided (2026-12-20) and are the first five we build,
 
 Together they cover a photo task, two drawing tasks, a sound task and a head-to-head, with scoring by the host, by the app's measuring and by the clock. Three of them can run with everyone at once; Ring the bells and Christmas cracker are one or two guests at a time, which breaks up the night.
 
-If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-jumper) (M) or [Carol in thirty](#7-carol-in-thirty) (S).
+If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-jumper--built-2026-12-22) (M, ✓ built 2026-12-22) or [Carol in thirty](#7-carol-in-thirty) (S).
 
 ## The ideas
 
@@ -73,7 +73,7 @@ If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-ju
 - **Why it's Christmas:** gingerbread, and the panic of icing that drips.
 - **Effort:** S–M. The drawing core plus the duck's measuring, with a fixed outline to measure against.
 
-### 6. Ugly jumper
+### 6. Ugly jumper ✓ built (2026-12-22)
 **Pitch:** Knit the worst jumper you can. Someone else has to wear it.
 
 - **On the phone:** a jumper outline on a knitting grid; tap or drag to fill stitches from a few wool colours. Against the clock.
