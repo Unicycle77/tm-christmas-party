@@ -284,8 +284,8 @@ function ResetScores({ code, session }: { code: string; session: Session }) {
   const people = `${joined} ${joined === 1 ? "guest" : "guests"}`;
   const reset = async () => {
     if (!confirm(guests
-      ? `Reset all scores and remove ${people}? Points, DQs, bonuses and the winner are cleared, and their headshots and photos go too. Contestants and tasks stay.`
-      : `Reset all scores? Points, DQs, bonuses and the winner are cleared on ${on}. Contestants and tasks stay.`)) return;
+      ? `Reset all scores and remove ${people}? Points, DQs, bonuses, the winner and the app tasks' photos are cleared, and their headshots and prize photos go too. Contestants and tasks stay. This can't be undone.`
+      : `Reset all scores? Points, DQs, bonuses, the winner and the app tasks' photos are cleared on ${on}. Contestants, headshots, prize photos and tasks stay. This can't be undone.`)) return;
     setBusy(true);
     setError(undefined);
     try {
@@ -301,12 +301,12 @@ function ResetScores({ code, session }: { code: string; session: Session }) {
   return (
     <div className="extra-open reset-scores">
       <h3>Reset scores</h3>
-      <p><b>Clears</b> the points, DQs and bonuses on {on}, the winner, the app tasks' rounds, and the dealt secret tasks (back on the pile).</p>
-      <p className="muted"><b>Keeps</b> the contestants, the tasks and how they're set up, and the envelopes.</p>
+      <p><b>Clears</b> the points, DQs and bonuses on {on}, the winner, the app tasks' rounds and everyone's photos in them, and the dealt secret tasks (back on the pile).</p>
+      <p className="muted"><b>Keeps</b> the contestants, {!guests && "their headshots and prize photos, "}the tasks and how they're set up, and the envelopes.</p>
       <div className="toggles">
         <Toggle label={`Also remove guests (${joined} joined)`} on={guests} onChange={setGuests} disabled={!joined} />
       </div>
-      {guests && <p className="muted small">Their phones, headshots and photos go too. They join fresh with the QR code.</p>}
+      {guests && <p className="muted small">Their phones, headshots and prize photos go too. They join fresh with the QR code.</p>}
       {error && <p className="error">{error}</p>}
       <div className="row">
         <button disabled={busy} onClick={() => void reset()}>{busy ? "Resetting…" : guests ? "Reset and remove guests" : "Reset scores"}</button>
