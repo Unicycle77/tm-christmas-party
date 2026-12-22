@@ -18,12 +18,14 @@ import { seedSnowflake } from "./snowflakes";
 import { SNOWFLAKE_WORDS } from "../../src/games/snowflake/data";
 import { gingerbreadShot } from "./gingerbread";
 import { twelveDaysShot } from "./twelve-days";
+import { rudolphShot } from "./rudolph";
 
 const CODE = "ABCD";
 const q = new URLSearchParams(location.search);
 const shot = q.get("shot") ?? "home-waiting";
 // The twelve days' song is read off the clock: stop it, so a shot holds the line it was set at.
-if (/^(td-|host-td-|tv-td-)/.test(shot)) { const t = Date.now(); Date.now = () => t; }
+// Rudolph's look and dark are too (unless `live=1`, to play a round through).
+if (!q.get("live") && /^(td-|host-td-|tv-td-|rn-|host-rn-|tv-rn-)/.test(shot)) { const t = Date.now(); Date.now = () => t; }
 const who = shot.startsWith("host-") ? "host" : q.get("who") ?? "sam";
 // The check-in shots and the TV's welcome are one moment of one party: everyone but Sam is already in, and he's the last to check in.
 const SECRETS: Record<string, string> = { alex: "Get three people to high-five you without explaining why.", greg: "Say the word moist in every sentence for ten minutes.", mei: "Get a guest to hold your drink while you tie your shoe.", priya: "Convince someone you have met before.", sam: "Hum a tune only you know.", tom: "Leave mid-sentence and come back with a snack." };
@@ -126,6 +128,8 @@ function build() {
   if (/^(gb-|host-gb-|tv-gb-)/.test(shot)) { picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); gingerbreadShot(shot, tasks, session, ids); }
   // The twelve days (docs/guest-shots/twelve-days.ts): the same, on task 6.
   if (/^(td-|host-td-|tv-td-)/.test(shot)) { picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); twelveDaysShot(shot, tasks, session, ids); }
+  // Pin the nose on Rudolph (docs/guest-shots/rudolph.ts): the same, on task 6.
+  if (/^(rn-|host-rn-|tv-rn-)/.test(shot)) { picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); rudolphShot(shot, tasks, session); }
   switch (shot) {
     case "home-todo": picked(); delete tasks.t3; break;
     case "home-todo-envelope": delete tasks.t3; break;
@@ -480,6 +484,8 @@ if (shot.startsWith("host-gb-")) localStorage.setItem("ba.hostTab", JSON.stringi
 if (shot.startsWith("host-cracker")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t7" }));
 // The twelve days' host shots too.
 if (shot.startsWith("host-td-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
+// Rudolph's host shots as well.
+if (shot.startsWith("host-rn-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
 // The ⏱ clock's shots open on ⏱ (the task page for one), with the task they came from behind it.
 if (/^host-(cd|sw)-/.test(shot)) {
   localStorage.setItem("ba.hostTab", JSON.stringify(shot === "host-cd-task" || shot === "host-cd-stuck" ? { view: "task", task: "t6" } : shot === "host-cd-turns" ? { view: "task", task: "t8" } : shot === "host-cd-untimed" ? { view: "task", task: "t7" } : shot === "host-cd-limit-edit" || shot === "host-cd-limit-summary" ? { view: "edit", task: "t6" } : { view: "clock" }));

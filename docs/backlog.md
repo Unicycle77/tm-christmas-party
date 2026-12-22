@@ -2,7 +2,7 @@
 
 Ideas for the app tasks in TM Christmas Party. We'll build five, so these are more than we need on purpose. Each one is written as a Taskmaster task: a simple job, with a twist in how it's scored or revealed.
 
-Status: the first five are decided (2026-12-20) and are the first five we build, in this order. The rest stay here to revisit. Nothing is designed or built yet: each one still goes through the pair-design-feature skill before the add-app-task checklist.
+Status: the first five are decided (2026-12-20) and are the first five we build, in this order. The rest stay here to revisit; Ugly jumper and Pin the nose on Rudolph were picked next (2026-12-22). Nothing is designed or built yet: each one still goes through the pair-design-feature skill before the add-app-task checklist.
 
 **Build effort** is on top of the app ported from tm-party-games, so every sibling below is in this repo:
 
@@ -100,7 +100,7 @@ If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-ju
 - **Why it's Christmas:** the advent calendar.
 - **Effort:** M. A background task like Secret Tasks, with first-in submissions.
 
-### 9. Pin the nose on Rudolph
+### 9. Pin the nose on Rudolph ✓ built (2026-12-22)
 **Pitch:** Your screen goes dark. Tap where Rudolph's nose goes.
 
 - **On the phone:** Rudolph shows for three seconds, then the screen goes black and the guest taps once for the nose. Turn the phone around for a harder round.

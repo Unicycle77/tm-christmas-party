@@ -7,6 +7,7 @@ import { shrinkImage } from "../media";
 import { setDisplay } from "../session";
 import type { HeadshotCrop, Session, Scoreboard, ScoreboardTask, TaskGame, TaskUnit } from "../types";
 import { isMeasured, withBonus, workOut } from "./measured";
+import { rudolphDefaults } from "../games/rudolph/data";
 import { snowflakeDefaults } from "../games/snowflake/data";
 import { currentPoints } from "./scoring";
 
@@ -83,7 +84,7 @@ export async function setHeadshotCrop(code: string, id: string, crop: HeadshotCr
 export async function addTask(code: string, board: Scoreboard | undefined, task: { name: string; description?: string } | { game: TaskGame }) {
   const key = push(at(code, "tasks")).key!;
   const entry: ScoreboardTask = "game" in task
-    ? { order: nextOrder(board?.tasks), game: task.game, ...(task.game === "secretTasks" && DEFAULT_WORDS), ...(task.game === "snowflake" && snowflakeDefaults()), ...(task.game === "gingerbread" && gingerbreadDefaults()), ...(task.game === "twelveDays" && twelveDaysDefaults()) }
+    ? { order: nextOrder(board?.tasks), game: task.game, ...(task.game === "secretTasks" && DEFAULT_WORDS), ...(task.game === "snowflake" && snowflakeDefaults()), ...(task.game === "gingerbread" && gingerbreadDefaults()), ...(task.game === "twelveDays" && twelveDaysDefaults()), ...(task.game === "rudolph" && rudolphDefaults()) }
     : { order: nextOrder(board?.tasks), name: task.name.trim(), ...(task.description?.trim() ? { description: task.description.trim() } : {}) };
   await set(at(code, `tasks/${key}`), entry);
   return key;

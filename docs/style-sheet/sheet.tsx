@@ -24,6 +24,7 @@ import { Burst, CrackerBody, CrackerEnd, PaperHat } from "../../src/games/cracke
 import { HATS } from "../../src/games/cracker/contents";
 import { Handbells } from "../../src/games/bells/Handbells";
 import { Biscuit } from "../../src/games/gingerbread/Biscuit";
+import { RudolphPoster } from "../../src/games/rudolph/Rudolph";
 
 const noop = () => {};
 // Mei's photo from the ABCD party's Photos task (the most festive thing in the room).
@@ -411,6 +412,15 @@ function Sheet() {
             </div>
             <Cap>The plate (<code>Biscuit</code> with <code>plate</code>, <code>.gb-plate</code>): one gingerbread person, a fixed outline on a white plate, iced with one fat piping bag of white icing (<code>.gb-bag</code> where the swatches would be) and ↶ Undo. Measured against the outline: the share iced, and any icing past its edge is on the plate</Cap>
             <Cap>On the stage: a baking tray of three (<code>.gb-tray</code>, parchment in a steel rim) slides up out of the oven's glow; then every biscuit together, most iced first (<code>.gb-line</code>), the most iced glowing gold with its 5, icing on the plate ringed in <code>--bulb-red</code> (<code>.gb-smear</code>) and labelled DQ</Cap>
+          </Sec>
+          <Sec title="Rudolph" note="phone · stage">
+            <div className="rn-sheet">
+              <RudolphPoster lit />
+              <RudolphPoster dark nose={{ x: 640, y: 980 }} />
+              <RudolphPoster nose={{ x: 449, y: 891 }} />
+              <div className="rn-tag right won"><span className="name">Priya</span><span className="length">0.4 in off</span><span className="five">5</span></div>
+            </div>
+            <Cap>The poster (<code>RudolphPoster</code>): his nose lit, for three seconds; the dark, with only the guest's own nose, after the tap; and on the stage, a guest's smaller nose pinned where his is missing, on a gold string to a paper tag (<code>.rn-tag</code>), the closest with the gold 5</Cap>
           </Sec>
           <Sec title="The twelve days" note="phone · stage">
             <div className="td-sheet">

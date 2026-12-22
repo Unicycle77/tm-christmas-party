@@ -332,6 +332,32 @@ const SHOTS = {
   "twelve-days-host-singing": ["host-td-singing"],
   "twelve-days-host-count": ["host-td-count"],
   "twelve-days-host-locked": ["host-td-locked", "", async (p) => { await p.getByRole("button", { name: /as second days/ }).click(); }],
+  // Pin the nose on Rudolph, from the ABCD party (docs/guest-shots/rudolph.ts). Sam's phone: before the clock (and the harder
+  // round), get ready, Rudolph with his nose lit, the dark (and upside down), his nose just tapped, sent. The TV: eyes on your
+  // phones, the clock in the dark, every nose on, his own lit. The host: start, the harder round, the dark, time's up, the noses on, his
+  // nose lit, and the locked party.
+  "rudolph-guest-before": ["rn-before"],
+  "rudolph-guest-before-harder": ["rn-before-turned"],
+  "rudolph-guest-ready": ["rn-ready"],
+  "rudolph-guest-look": ["rn-look"],
+  "rudolph-guest-dark": ["rn-dark"],
+  "rudolph-guest-dark-harder": ["rn-dark-turned"],
+  "rudolph-guest-tapped": ["rn-dark", "", async (p) => {
+    const box = await p.locator(".rn-spot").boundingBox();
+    await p.mouse.click(box.x + box.width * 0.63, box.y + box.height * 0.8);
+  }],
+  "rudolph-guest-sent": ["rn-sent"],
+  "rudolph-main-eyes": ["tv-rn-eyes"],
+  "rudolph-main-clock": ["tv-rn-clock"],
+  "rudolph-main-noses": ["tv-rn-noses"],
+  "rudolph-main-lit": ["tv-rn-lit"],
+  "rudolph-host-start": ["host-rn-start"],
+  "rudolph-host-harder": ["host-rn-turned"],
+  "rudolph-host-dark": ["host-rn-dark"],
+  "rudolph-host-done": ["host-rn-done"],
+  "rudolph-host-noses": ["host-rn-noses"],
+  "rudolph-host-lit": ["host-rn-lit"],
+  "rudolph-host-locked": ["host-rn-locked"],
 };
 // Drags a finger across the guest's folded wedge, through points in wedge units (0 to 1000 each way).
 async function cutOnPad(p, pts) {
