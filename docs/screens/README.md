@@ -92,8 +92,8 @@ Main screen (`/`, 1600×900):
 | `converter-main-fraction.jpg` | The same with a fraction: "exactly 1/300 the height of Big Ben" |
 | `converter-main-jimothy.jpg` | Started from a thing (2026-10-21): "The Eiffel Tower is / about 2,165 Jimothys / the Ballard raccoon, at the shoulder", the thing named and its 330 m left out |
 | `main-hidden-menu.jpg` | The ☰ Menu in the top-left corner, open |
-| `main-curtain.jpg` | The curtain between tasks, no portrait set: the neon Christmas tree hung on the left, the neon snowman on the right, the join address in the corner (party ABCD, 2026-12-22) |
-| `main-curtain-portrait.jpg` | The same with the Taskmaster's portrait (a stand-in) framed between the two signs (party ABCD, 2026-12-22) |
+| `main-curtain.jpg` | The curtain between tasks, no portrait set: the neon rubber duck in a Santa hat in the portrait's place, the neon Christmas tree hung on the left, the neon snowman on the right, the join address in the corner (party ABCD, 2026-12-22) |
+| `main-curtain-portrait.jpg` | The same with the Taskmaster's portrait (a stand-in) framed between the tree and the snowman, the neon duck hung low beside it, facing it (party ABCD, 2026-12-22) |
 | `main-curtain-join-qr.jpg` | The same while the host remote's "Show QR" is open: the join QR in the bottom-right corner, above the address and clear of the snowman (party ABCD, 2026-12-22; replaces the 2026-10-13 shot) |
 
 They were rendered from the real components with a made-up session (no Firebase), so names and counts are invented and photos are missing.

@@ -1,13 +1,15 @@
 /**
- * The curtain's Christmas decorations: a neon tree hung on the left, a neon snowman on the right, and
- * lower down between the tree and the portrait a rubber duck in a Santa hat, on the big screen's bare curtain and the gate before it's raised. They're scenery: behind everything, never clickable.
+ * The curtain's Christmas decorations: a neon tree hung on the left and a neon snowman on the right, on the big
+ * screen's bare curtain and the gate before it's raised. The curtain also has a rubber duck in a Santa hat: low
+ * between the tree and the Taskmaster's portrait, or in the portrait's place when there isn't one. The gate has no
+ * duck, as its words need the room. They're scenery: behind everything, never clickable.
  */
-export function NeonSigns() {
+export function NeonSigns({ duck }: { duck?: "aside" | "centre" }) {
   return (
     <div className="neon-signs" aria-hidden="true">
       <NeonTree />
       <NeonSnowman />
-      <NeonDuck />
+      {duck && <NeonDuck centre={duck === "centre"} />}
     </div>
   );
 }
@@ -59,9 +61,9 @@ export function NeonSnowman() {
 }
 
 /** A rubber duck in a Santa hat. The water under it is two tubes, turn about, so it ripples. */
-export function NeonDuck() {
+export function NeonDuck({ centre = false }: { centre?: boolean }) {
   return (
-    <svg className="neon-sign neon-duck" viewBox="0 0 300 300">
+    <svg className={`neon-sign neon-duck ${centre ? "centre" : ""}`} viewBox="0 0 300 300">
       <path className="neon-wire" d="M44 140V-900M178 20V-900" />
       <Tube colour="gold" d="M149 108A44 44 0 0 0 152 160C142 176 118 180 96 174C74 168 56 156 44 140C32 180 42 246 100 246H194C244 246 256 196 220 160A44 44 0 0 0 223 108" />
       <Tube colour="gold" d="M100 200C122 190 150 190 174 198C168 224 126 230 100 200Z" />
