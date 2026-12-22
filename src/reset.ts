@@ -33,11 +33,8 @@ export async function resetScores(code: string, session: Session, guests: boolea
     "light/wrong": null,
     "games/secretTasks/reveal": null,
     "games/bells/round": null,
-    // Christmas cracker: the pull on now, the counts, and every paper hat comes off the scoreboard.
+    // Christmas cracker: the pull on now (the counts and every paper hat go below, one by one).
     "games/cracker/round": null,
-    "games/cracker/won": null,
-    "games/cracker/pulled": null,
-    "games/cracker/hats": null,
     // Ugly jumper: every jumper comes off too (the knitting goes with the drawing rounds below).
     "games/uglyJumper/looks": null,
     // The twelve days' song: the photos stay (they're the guests' entries, like Photos'), and can be changed again.
@@ -51,8 +48,10 @@ export async function resetScores(code: string, session: Session, guests: boolea
   for (const id of keys(games?.prize?.presented)) patch[`games/prize/presented/${id}`] = null;
   for (const id of keys(games?.secretTasks?.picks)) patch[`games/secretTasks/picks/${id}`] = null;
   for (const uid of keys(games?.bells?.played)) patch[`games/bells/played/${uid}`] = null;
+  for (const part of ["won", "pulled", "hats"] as const) for (const id of keys(games?.cracker?.[part])) patch[`games/cracker/${part}/${id}`] = null;
   for (const g of DRAW_GAMES) {
-    for (const k of ["startedAt", "endsAt", "closed", "heldAt"]) patch[`games/${g}/${k}`] = null;
+    // Only what's there: the rules allow a round just the marks it uses, and one refused path refuses the whole reset.
+    for (const k of ["startedAt", "endsAt", "closed", "heldAt"] as const) if (drawingOf(session, g)[k] !== undefined) patch[`games/${g}/${k}`] = null;
     for (const part of GUEST_PARTS) for (const uid of keys(drawingOf(session, g)[part])) patch[`games/${g}/${part}/${uid}`] = null;
   }
 
