@@ -192,6 +192,20 @@ export function enterPoints(code: string, board: Scoreboard | undefined, onScree
 }
 
 /**
+ * As a game's clock starts: what the round before put on its task's points page goes (`parts` of it), so this round's takes
+ * its place. A game that enters its own numbers leaves alone anyone who already has one (the host may have changed it), so
+ * last round's would stand, DQs and all.
+ */
+export async function clearLastRound(code: string, session: Session, game: TaskGame, parts: readonly ("given" | "results" | "dq" | "bonus")[]) {
+  const board = session.scoreboard;
+  const id = taskFor(board, game);
+  const task = id ? board?.tasks?.[id] : undefined;
+  if (!id || !task || !parts.some((k) => task[k])) return;
+  const entry: TaskEntry = Object.fromEntries(parts.map((k) => [k, Object.fromEntries(Object.keys(task[k] ?? {}).map((c) => [c, null]))]));
+  await enterPoints(code, board, session.display?.step === "scoreboard", id, entry);
+}
+
+/**
  * A measured task's points as by-hand points that work out the same: what DQ'd contestants would have had,
  * and for everyone else the points that, moved up by the DQs above them, come to what they have now.
  */

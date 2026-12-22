@@ -379,6 +379,8 @@ Gingerbread (holiday task 5), from the ABCD party's Christmas night with Gingerb
 | `gingerbread-host-tray-2.jpg` | The second tray up: gold "Show the icing" (party ABCD, 2026-12-21) |
 | `gingerbread-host-icing.jpg` | "Show the icing" pressed in, the same list, and Greg's +1 for best biscuit tapped on Points (party ABCD, 2026-12-21) |
 | `gingerbread-host-locked.jpg` | The same page on the completed party: "· 🔒 locked" after the list's line and on Points; Out of the oven enters nothing while locked (party ABCD, 2026-12-21) |
+| `gingerbread-host-again.jpg` | Gingerbread played a second time: the first go's numbers and Tom's DQ went as the clock started, so Priya, with "0.3 sq in on the plate", is the DQ and Alex is 1st (party ABCD, 2026-12-22) |
+| `gingerbread-main-again.jpg` | The same second go on the TV: Alex glowing with the gold 5, Priya last, "DQ · icing on the plate", the spill ringed red (party ABCD, 2026-12-22) |
 
 Christmas cracker (2026-12-21, task 7 of the ABCD Christmas party: Mei beat Priya earlier and wears the gold hat; now Alex holds the left end and Greg the right; `node docs/guest-shots/shoot.mjs cracker-…`):
 

@@ -14,7 +14,7 @@ export interface BiscuitStanding {
   onPlate: boolean;
   /** Bare: no icing at all. */
   bare: boolean;
-  /** DQ'd on Points (the app puts the plate's DQs there; the host can lift one). */
+  /** DQ'd on Points (the app puts the plate's DQs there; the host can lift one), or measured with icing on the plate and not on Points yet. */
   dq: boolean;
   /** Its place among the biscuits still in, 1 the most iced; undefined for a DQ. */
   place?: number;
@@ -39,7 +39,7 @@ export function gingerbreadStandings(session: Session, task: ScoreboardTask | un
       plateSqIn: m.plateSqIn,
       onPlate: m.onPlate,
       bare: m.percent === 0 && m.plateSqIn === 0,
-      dq: c ? !!task?.dq?.[c] : m.onPlate,
+      dq: c && (task?.dq?.[c] || task?.results?.[c] !== undefined) ? !!task.dq?.[c] : m.onPlate,
       points: c ? worked?.points[c] : undefined,
       bonus: c && task ? bonusOf(task, c) : 0,
     };

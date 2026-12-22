@@ -307,6 +307,13 @@ const SHOTS = {
     await p.getByRole("button", { name: /^Bonus points for Greg/ }).click(); await p.evaluate(() => window.scrollTo(0, 0));
   }],
   "gingerbread-host-locked": ["host-gb-locked"],
+  // Gingerbread played a second time over the first go's points: now it's Priya with icing on the plate, and DQ'd.
+  "gingerbread-host-again": ["host-gb-again", "", async (p) => {
+    p.on("dialog", (d) => d.accept());
+    for (const name of ["Your time starts now", /^End now/, "▶ Out of the oven", /Next tray/, "Show the icing"]) await p.getByRole("button", { name }).click();
+    await p.evaluate(() => window.scrollTo(0, 0));
+  }],
+  "gingerbread-main-again": ["tv-gb-again"],
   // The twelve days, from the ABCD party (docs/guest-shots/twelve-days.ts). Sam's phone: waiting for a day, dealt one, a photo
   // picked, a second day dealt, both sent, the song on. The TV: the task card, the song's gift tag, a line (Greg's six
   // swans), five gold rings in the last verse, the board, and Greg's swans up to count. The host: deal, second days, ready,

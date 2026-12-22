@@ -50,13 +50,16 @@ export const ICED: Record<string, Stroke[]> = {
   tom: TOM,
 };
 
+/** The second go: Priya ices it all again but a dollop goes over the left hand, and Tom keeps his on the biscuit. */
+const SECOND: Record<string, Stroke[]> = { ...ICED, priya: [...ICED.priya!, TOM.at(-1)!], tom: TOM.slice(0, -1) };
+
 const page = (s: Stroke[]) => ({ p1: encodePage(s) });
 
 /** What the host's ▶ Out of the oven puts on Points: each biscuit's icing, and a DQ for icing on the plate. */
-export function measuredEntry(ids: string[]) {
+export function measuredEntry(ids: string[], iced = ICED) {
   const results: Record<string, number> = {}, dq: Record<string, true> = {};
   for (const id of ids) {
-    const m = icingCover(ICED[id]!);
+    const m = icingCover(iced[id]!);
     results[id] = m.percent;
     if (m.onPlate) dq[id] = true;
   }
@@ -70,6 +73,8 @@ export function measuredEntry(ids: string[]) {
  * - `gb-sent`: Sam has sent his.
  * - `host-gb-done`: time's up, every biscuit in, nothing on the TV yet (the shoot taps on from here).
  * - `tv-gb-tray`, `tv-gb-tray2`, `tv-gb-icing`, `host-gb-locked`: out of the oven, Points filled in, Greg's bonus for best biscuit.
+ * - `host-gb-again`: a second go, before its clock starts: the first go's numbers and DQ still on Points (the shoot starts the
+ *   clock, ends it and taps on). `tv-gb-again`: its numbers up on the TV.
  */
 export function gingerbreadShot(shot: string, tasks: Record<string, unknown>, session: Record<string, unknown>, ids: string[]) {
   const now = Date.now();
@@ -88,13 +93,20 @@ export function gingerbreadShot(shot: string, tasks: Record<string, unknown>, se
     };
     return;
   }
+  const again = shot.endsWith("-again");
+  const iced = again ? SECOND : ICED;
+  if (shot === "host-gb-again") {
+    games.gingerbread = { pages: Object.fromEntries(ids.map((id) => [id, page(iced[id]!)])) };
+    Object.assign(task, measuredEntry(ids), { scores: { priya: 5, alex: 4, mei: 3, sam: 2, greg: 2, tom: 0 }, bonus: { greg: 1 } });
+    return;
+  }
   games.gingerbread = {
     startedAt: now - 120_000, endsAt: now - 30_000, closed: true,
-    pages: Object.fromEntries(ids.map((id) => [id, page(ICED[id]!)])),
+    pages: Object.fromEntries(ids.map((id) => [id, page(iced[id]!)])),
     submitted: Object.fromEntries(ids.map((id) => [id, true])),
   };
   if (shot === "host-gb-done") return;
-  Object.assign(task, measuredEntry(ids), { bonus: { greg: 1 } });
-  session.display = { step: "biscuits", revealAt: now - 10_000, out: shot === "tv-gb-tray" ? 0 : 1, ...(shot === "tv-gb-icing" || shot === "host-gb-locked" ? { numbers: true } : {}) };
+  Object.assign(task, measuredEntry(ids, iced), again ? {} : { bonus: { greg: 1 } });
+  session.display = { step: "biscuits", revealAt: now - 10_000, out: shot === "tv-gb-tray" ? 0 : 1, ...(shot === "tv-gb-icing" || shot === "tv-gb-again" || shot === "host-gb-locked" ? { numbers: true } : {}) };
   if (shot === "host-gb-locked") (session.scoreboard as Record<string, unknown>).locked = new Date(2026, 11, 19, 23, 40).getTime();
 }
