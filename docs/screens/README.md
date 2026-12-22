@@ -355,7 +355,7 @@ Ring the bells (task 6 on the run of show, `docs/guest-shots`: `bells-*`): Sam a
 | `bells-guest-watch.jpg` | Greg's phone meanwhile: "Sam is at the bells. Listen to the big screen." |
 | `bells-main.jpg` | The big screen mid-go: "Jingle Bells" and its words, five gold; the table with the latest bell glowing; Sam on paper, the clock at 0:23, "7 of 11 notes", "1 restart" |
 | `bells-main-done.jpg` | The big screen once the line is done: every word gold, the clock stopped at 0:41.7, "2 restarts" and the ✓ Done stamp |
-| `bells-host-setup.jpg` | The task's page before a go: "1. Who rings?" (Alex and Greg "played", Sam picked), "2. Which carol?" with Jingle Bells chosen and its notes, gold "Start Ring the bells", and Points: "Fastest wins · times from the bells · 2 of 6 played" |
+| `bells-host-setup.jpg` | The task's page before a go: "1. Who rings?" (Alex and Greg "played", Sam picked), "2. Which carol?" with all eleven songs, Jingle Bells chosen and its notes (re-shot 2026-12-22 with the seven new ones), gold "Start Ring the bells", and Points: "Fastest wins · times from the bells · 2 of 6 played" |
 | `bells-host-go.jpg` | The same page mid-go: "Sam at the bells", the carol's notes, "⏱ 0:23… · 7 of 11 notes · 1 restart", "Let me ring the bells" off, the host's copy of the table with each note on a tag, ↺ Restart and Next go |
 | `bells-host-done.jpg` | Sam's go done: "✓ Done in 0:41.7, with 2 restarts.", "Saved for the scoreboard: 2nd fastest of 3 so far.", and his time on the points rows (Greg 0:38.9 first) |
 | `bells-host-locked.jpg` | The morning after, the party locked: everyone's time, faded, "· 🔒 locked"; tapping Start says "🔒 The party is completed, so Ring the bells stays as it ended. Unlock Ring the bells to start it again." |
