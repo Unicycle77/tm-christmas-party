@@ -42,6 +42,9 @@ export async function resetScores(code: string, session: Session, guests: boolea
     "games/uglyJumper/looks": null,
     // The twelve days' song: the photos stay (they're the guests' entries, like Photos'), and can be changed again.
     "games/twelveDays/sing": null,
+    // Rudolph's harder round goes back to off, and his herd is forgotten.
+    "games/rudolph/turned": null,
+    "games/rudolph/herd": null,
   };
   for (const t of keys(board?.tasks)) for (const k of SCORED) patch[`scoreboard/tasks/${t}/${k}`] = null;
   for (const id of keys(games?.headshots?.shown)) patch[`games/headshots/shown/${id}`] = null;

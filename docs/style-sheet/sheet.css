@@ -62,3 +62,9 @@
 /* the curtain's neon signs, side by side rather than hung from the top of the screen */
 .neon-sheet { display: flex; justify-content: space-around; overflow: hidden; padding: 24px 0 12px; }
 .neon-sheet .neon-sign { position: static; width: 190px; }
+
+/* Rudolph's poster three ways, and a stage tag */
+.rn-sheet { display: grid; grid-template-columns: repeat(3, 120px) auto; gap: 14px; align-items: center; }
+.rn-sheet .rn-tag { position: relative; justify-self: start; transform: none; }
+.rn-sheet .rn-tag .name { font-size: 1rem; } .rn-sheet .rn-tag .length { font-size: 0.85rem; }
+.rn-sheet .rn-tag .five { width: 2rem; margin-top: -1rem; font-size: 1.3rem; left: calc(100% + 8px); }

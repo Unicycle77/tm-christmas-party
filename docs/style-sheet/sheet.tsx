@@ -28,6 +28,7 @@ import { Dressed, Jumper } from "../../src/games/uglyJumper/Jumper";
 import { WOOLS, knit } from "../../src/games/uglyJumper/knit";
 import { Pens } from "../../src/drawing/Pens";
 import { KNITTED } from "../guest-shots/ugly-jumper";
+import { RudolphPoster } from "../../src/games/rudolph/Rudolph";
 
 const noop = () => {};
 // Mei's photo from the ABCD party's Photos task (the most festive thing in the room).
@@ -427,6 +428,15 @@ function Sheet() {
               <div style={{ "--uj": "150px", background: "#2a0807", padding: "16px 24px 44px" } as React.CSSProperties}><Dressed knitted={knit(KNITTED.alex!)} /></div>
             </div>
             <Cap>The jumper (<code>Jumper</code>): a V a stitch on a fixed outline, in five wools; a stitch nobody knitted is a loose net you can see through. Worn (<code>Dressed</code>): over the bottom of the headshot's frame, on the runway and on the scoreboard all night. How much the wearer hates it (<code>.uj-hates</code>) is the designer's points</Cap>
+          </Sec>
+          <Sec title="Rudolph" note="phone · stage">
+            <div className="rn-sheet">
+              <RudolphPoster seed={3} />
+              <RudolphPoster dark nose={{ x: 640, y: 980 }} />
+              <RudolphPoster seed={3} lit nose={{ x: 262, y: 1112 }} />
+              <div className="rn-tag right won"><span className="name">Priya</span><span className="length">0.3 in off</span><span className="five">5</span></div>
+            </div>
+            <Cap>The poster (<code>RudolphPoster</code>): nine reindeer, eight with black noses and Rudolph with none, for three seconds; the dark, with only the guest's own nose, after the tap; and on the stage, a guest's smaller red nose pinned on, Rudolph's own lit, with a gold string to a paper tag (<code>.rn-tag</code>), the closest with the gold 5</Cap>
           </Sec>
           <Sec title="The twelve days" note="phone · stage">
             <div className="td-sheet">

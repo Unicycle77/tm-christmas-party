@@ -1,5 +1,5 @@
 /** Every game a session can play. The players are shared; each game keeps its own submissions. */
-export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "snowflake", "bells", "gingerbread", "cracker", "twelveDays", "uglyJumper"] as const;
+export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "snowflake", "bells", "gingerbread", "cracker", "twelveDays", "uglyJumper", "rudolph"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 /** What can be on the task list as an app game: a game, or the light (which runs all evening, so it's never started). */
 export type TaskGame = GameId | "light";
@@ -8,7 +8,7 @@ export type TaskGame = GameId | "light";
  * What the main screen is showing. Only host / first-player may write this.
  * "list" = the lobby. "curtain" = the curtain between contestants (with the portrait, if any). The other steps belong to the active game; a step without a uid shows everyone
  * ("grid" = everyone's photo; "envelopes" = Secret Tasks; "snowflakes" = Snowflake's unfold, one guest at a time, then all hanging; "bells" = Ring the bells; "biscuits" = Gingerbread's trays out of the oven;
- * "days" = The twelve days' song and its board).
+ * "days" = The twelve days' song and its board; "noses" = Pin the nose on Rudolph).
  * "scoreboard" belongs to no game: the party's scoreboard, which can go up whatever game is on. Nor does "tasktext":
  * a task's text on the paper task card (`task` says which).
  */
@@ -18,7 +18,9 @@ export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "ru
   /** The twelve days: the song and its board. */
   | "days"
   /** Ugly jumper: the runway, a jumper at a time, then everyone in theirs. */
-  | "runway";
+  | "runway"
+  /** Pin the nose on Rudolph: everyone's noses on the one poster. */
+  | "noses";
 
 export interface Display {
   uid?: string;
@@ -30,11 +32,11 @@ export interface Display {
   task?: string;
   /** The task text step: which part of a multi-part task is up (0 is the first, and what's up when absent). */
   part?: number;
-  /** "snowflakes": when the latest unfold (or "Hang them all") started; "biscuits": when the first tray came out. Database time. */
+  /** "snowflakes": when the latest unfold (or "Hang them all") started; "biscuits": when the first tray came out; "noses": when the first nose was pinned. Database time. */
   revealAt?: number;
   /** "snowflakes": how many have unfolded, one more than there are snowflakes once they all hang; "biscuits": how many trays after the first are out; "runway": the beat, two for each jumper (walking, then worn), then everyone. */
   out?: number;
-  /** "biscuits": the icing is measured on screen, every biscuit together, most iced first. */
+  /** "biscuits": the icing is measured on screen, every biscuit together, most iced first; "noses": Rudolph's own nose is lit, with everyone's inches. */
   numbers?: boolean;
   /** "days": one day's photos on their own, big, after the song (1 to 12), so the host can count them with the room. */
   day?: number;
@@ -566,6 +568,8 @@ export interface Session {
     twelveDays?: TwelveDaysData;
     /** Ugly jumper: one jumper each, its stitches as page "p1", and who wears whose, by the wearer, once the runway starts. */
     uglyJumper?: DrawingData & { looks?: Record<string, JumperLook> };
+    /** Pin the nose on Rudolph: each guest's one tap as page "p1" (a one-point stroke on the poster); `turned` is the harder round, phones upside down in the dark; `herd` is the round's seed for which of the nine reindeer is Rudolph and how they sit (see src/games/rudolph/poster.ts). */
+    rudolph?: DrawingData & { turned?: true; herd?: number };
   };
   display?: Display;
   /** Set once the host has started a first game: from then on, "no game" means between games, not the welcome. */

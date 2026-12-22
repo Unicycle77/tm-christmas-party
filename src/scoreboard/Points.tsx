@@ -38,7 +38,7 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
   };
   // The snake and the duck: one rank wins, measured from the drawings (see ranked.ts).
   const target = targetOf(task);
-  const unit = task.unit?.name ?? (target === "second" ? "in" : target === "median" ? "sq in" : undefined);
+  const unit = task.unit?.name ?? (target === "second" || task.game === "rudolph" ? "in" : target === "median" ? "sq in" : undefined);
   // Whose number was typed last, for "Read it out".
   const [last, setLast] = useState<string>();
   const lock = useTaskLock();
@@ -62,6 +62,7 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
     ? `${timed ? "Fastest wins · times from the bells" : target === "second" ? "Second longest wins · lengths from the rolls"
       : target === "median" ? "The median wins · sizes from the pages"
       : task.game === "snowflake" ? "Least paper wins · measured from the cuts"
+      : task.game === "rudolph" ? "Closest nose wins · inches from the taps"
       : task.game === "cracker" ? "Most crackers wins · counted from the pulls"
       : task.scoring === "lowest" ? "Lowest wins" : "Highest wins"}${
       loud && task.dqOver !== undefined ? ` · over ${task.dqOver} dB is a DQ` : ""} · ${
