@@ -1,12 +1,13 @@
 /**
- * The curtain's Christmas decorations: a neon tree hung on the left and a neon snowman on the right, on the big
- * screen's bare curtain and the gate before it's raised. They're scenery: behind everything, never clickable.
+ * The curtain's Christmas decorations: a neon tree hung on the left, a neon snowman on the right, and
+ * lower down between the tree and the portrait a rubber duck in a Santa hat, on the big screen's bare curtain and the gate before it's raised. They're scenery: behind everything, never clickable.
  */
 export function NeonSigns() {
   return (
     <div className="neon-signs" aria-hidden="true">
       <NeonTree />
       <NeonSnowman />
+      <NeonDuck />
     </div>
   );
 }
@@ -53,6 +54,23 @@ export function NeonSnowman() {
       <Tube colour="gold" d="M80 300L36 264M52 277L34 284" />
       <Tube colour="gold" className="blink-a" d="M220 300L262 244M252 257L272 256" />
       <Tube colour="gold" className="blink-b" d="M224 310L280 286M264 293L278 304" />
+    </svg>
+  );
+}
+
+/** A rubber duck in a Santa hat. The water under it is two tubes, turn about, so it ripples. */
+export function NeonDuck() {
+  return (
+    <svg className="neon-sign neon-duck" viewBox="0 0 300 300">
+      <path className="neon-wire" d="M44 140V-900M178 20V-900" />
+      <Tube colour="gold" d="M149 108A44 44 0 0 0 152 160C142 176 118 180 96 174C74 168 56 156 44 140C32 180 42 246 100 246H194C244 246 256 196 220 160A44 44 0 0 0 223 108" />
+      <Tube colour="gold" d="M100 200C122 190 150 190 174 198C168 224 126 230 100 200Z" />
+      <Tube colour="red" d="M236 126Q262 126 274 138Q258 148 236 144" />
+      <Tube colour="blue" d={ring(204, 126, 5)} />
+      <Tube colour="red" d="M222 78C222 40 192 14 152 18C126 22 112 34 106 48C130 42 148 52 150 78" />
+      <Tube colour="white" d={"M148 80H224A9 9 0 0 1 224 98H148A9 9 0 0 1 148 80Z" + ring(100, 60, 11)} />
+      <Tube colour="blue" className="blink-a" d="M22 262Q42 278 62 262T102 262T142 262T182 262T222 262T262 262" />
+      <Tube colour="blue" className="blink-b" d="M42 282Q62 298 82 282T122 282T162 282T202 282T242 282T282 282" />
     </svg>
   );
 }
