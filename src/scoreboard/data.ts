@@ -9,6 +9,7 @@ import type { HeadshotCrop, Session, Scoreboard, ScoreboardTask, TaskGame, TaskU
 import { isMeasured, withBonus, workOut } from "./measured";
 import { rudolphDefaults } from "../games/rudolph/data";
 import { snowflakeDefaults } from "../games/snowflake/data";
+import { uglyJumperDefaults } from "../games/uglyJumper/words";
 import { currentPoints } from "./scoring";
 
 /** The party's scoreboard lives at sessions/{code}/scoreboard. Only the host and the host remote write it. */
@@ -84,7 +85,7 @@ export async function setHeadshotCrop(code: string, id: string, crop: HeadshotCr
 export async function addTask(code: string, board: Scoreboard | undefined, task: { name: string; description?: string } | { game: TaskGame }) {
   const key = push(at(code, "tasks")).key!;
   const entry: ScoreboardTask = "game" in task
-    ? { order: nextOrder(board?.tasks), game: task.game, ...(task.game === "secretTasks" && DEFAULT_WORDS), ...(task.game === "snowflake" && snowflakeDefaults()), ...(task.game === "gingerbread" && gingerbreadDefaults()), ...(task.game === "twelveDays" && twelveDaysDefaults()), ...(task.game === "rudolph" && rudolphDefaults()) }
+    ? { order: nextOrder(board?.tasks), game: task.game, ...(task.game === "secretTasks" && DEFAULT_WORDS), ...(task.game === "snowflake" && snowflakeDefaults()), ...(task.game === "gingerbread" && gingerbreadDefaults()), ...(task.game === "twelveDays" && twelveDaysDefaults()), ...(task.game === "uglyJumper" && uglyJumperDefaults()), ...(task.game === "rudolph" && rudolphDefaults()) }
     : { order: nextOrder(board?.tasks), name: task.name.trim(), ...(task.description?.trim() ? { description: task.description.trim() } : {}) };
   await set(at(code, `tasks/${key}`), entry);
   return key;

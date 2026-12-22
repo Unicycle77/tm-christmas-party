@@ -11,9 +11,10 @@ export { DRAW_GAMES, GUEST_PARTS, drawingOf, type DrawGame } from "./drawGames";
 
 /**
  * One drawing round's clock and state (in tm-party-games: Flipchart, Acetate, the duck): the host starts it, every phone draws until it runs out, then
- * every drawing is final. `limitMs` is the time the task gives. Everything lives at `sessions/<code>/games/<game>`.
+ * every drawing is final. `limitMs` is the time the task gives, and `also` names
+ * anything else the game keeps that goes when a round from before is wiped (Ugly jumper's looks). Everything lives at `sessions/<code>/games/<game>`.
  */
-export function drawRound(game: DrawGame, limitMs: (task: ScoreboardTask | undefined) => number) {
+export function drawRound(game: DrawGame, limitMs: (task: ScoreboardTask | undefined) => number, also: readonly string[] = []) {
   const path = (code: string) => `sessions/${code}/games/${game}`;
   /** The task on the run of show (each drawing task is on it at most once). */
   const taskOf = (session: Session): ScoreboardTask | undefined =>
@@ -70,6 +71,7 @@ export function drawRound(game: DrawGame, limitMs: (task: ScoreboardTask | undef
     const data = dataOf(session);
     const patch: Record<string, null> = { startedAt: null, endsAt: null, closed: null, heldAt: null };
     for (const part of GUEST_PARTS) for (const uid of Object.keys(data[part] ?? {})) patch[`${part}/${uid}`] = null;
+    for (const k of also) patch[k] = null;
     return update(ref(db(), path(code)), patch);
   }
 

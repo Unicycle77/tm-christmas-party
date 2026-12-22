@@ -133,6 +133,62 @@
               ".validate": false
             }
           },
+          "uglyJumper": {
+            "pages": {
+              "$uid": {
+                ".write": "auth != null && ((auth.uid === $uid && !root.child('sessions').child($code).child('scoreboard').child('locked').isNumber() && !root.child('sessions').child($code).child('games').child('uglyJumper').child('closed').exists() && (!root.child('sessions').child($code).child('games').child('uglyJumper').child('submitted').child($uid).exists() || root.child('sessions').child($code).child('games').child('uglyJumper').child('unlocked').child($uid).val() === true)) || root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+                "$p": { ".validate": "$p === 'p1' && newData.isString() && newData.val().length <= 120000" }
+              }
+            },
+            "submitted": {
+              "$uid": {
+                ".write": "auth != null && ((auth.uid === $uid && !data.exists() && !root.child('sessions').child($code).child('scoreboard').child('locked').isNumber()) || root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+                ".validate": "newData.val() === true"
+              }
+            },
+            "unlocked": {
+              "$uid": {
+                ".write": "auth != null && ((auth.uid === $uid && !newData.exists()) || root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+                ".validate": "newData.val() === true"
+              }
+            },
+            "shown": {
+              "$uid": {
+                ".write": "auth != null && ((auth.uid === $uid && !newData.exists()) || root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+                ".validate": "newData.val() === true"
+              }
+            },
+            "startedAt": {
+              ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+              ".validate": "newData.isNumber()"
+            },
+            "endsAt": {
+              ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+              ".validate": "newData.isNumber()"
+            },
+            "closed": {
+              ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+              ".validate": "newData.val() === true"
+            },
+            "looks": {
+              ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+              "$id": {
+                "by": { ".validate": "newData.isString() && newData.val().length <= 128" },
+                "knit": { ".validate": "newData.isString() && newData.val().length === 572" },
+                "order": { ".validate": "newData.isNumber()" },
+                "on": { ".validate": "newData.val() === true" },
+                "hate": {
+                  ".write": "auth != null && !data.exists() && newData.exists() && data.parent().child('on').val() === true && !root.child('sessions').child($code).child('scoreboard').child('locked').isNumber() && ($id === auth.uid || root.child('sessions').child($code).child('scoreboard').child('contestants').child($id).child('uid').val() === auth.uid)",
+                  ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5 && newData.val() % 1 === 0"
+                },
+                "counted": { ".validate": "newData.val() === true" },
+                "$other": { ".validate": false }
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
           "secretTasks": {
             "pile": {
               ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
@@ -427,7 +483,7 @@
         },
         "game": {
           ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
-          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize' || newData.val() === 'snowflake' || newData.val() === 'bells' || newData.val() === 'gingerbread' || newData.val() === 'cracker' || newData.val() === 'twelveDays' || newData.val() === 'rudolph'"
+          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize' || newData.val() === 'snowflake' || newData.val() === 'bells' || newData.val() === 'gingerbread' || newData.val() === 'cracker' || newData.val() === 'twelveDays' || newData.val() === 'uglyJumper' || newData.val() === 'rudolph'"
         },
         "jukebox": {
           "tracks": {

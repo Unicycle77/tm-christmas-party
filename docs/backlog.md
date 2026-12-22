@@ -24,7 +24,7 @@ Status: the first five are decided (2026-12-20) and are the first five we build,
 
 Together they cover a photo task, two drawing tasks, a sound task and a head-to-head, with scoring by the host, by the app's measuring and by the clock. Three of them can run with everyone at once; Ring the bells and Christmas cracker are one or two guests at a time, which breaks up the night.
 
-If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-jumper) (M) or [Carol in thirty](#7-carol-in-thirty) (S).
+If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-jumper--built-2026-12-22) (M, ✓ built 2026-12-22) or [Carol in thirty](#7-carol-in-thirty) (S).
 
 ## The ideas
 
@@ -73,7 +73,7 @@ If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-ju
 - **Why it's Christmas:** gingerbread, and the panic of icing that drips.
 - **Effort:** S–M. The drawing core plus the duck's measuring, with a fixed outline to measure against.
 
-### 6. Ugly jumper
+### 6. Ugly jumper ✓ built (2026-12-22)
 **Pitch:** Knit the worst jumper you can. Someone else has to wear it.
 
 - **On the phone:** a jumper outline on a knitting grid; tap or drag to fill stitches from a few wool colours. Against the clock.
@@ -103,8 +103,8 @@ If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-ju
 ### 9. Pin the nose on Rudolph ✓ built (2026-12-22)
 **Pitch:** Your screen goes dark. Tap where Rudolph's nose goes.
 
-- **On the phone:** Rudolph shows for three seconds, then the screen goes black and the guest taps once for the nose. Turn the phone around for a harder round.
-- **The reveal:** the TV shows every guest's nose on one Rudolph.
+- **On the phone:** nine reindeer show for three seconds, Rudolph the only one with no nose, then the screen goes black and the guest taps once where it goes. Turn the phone around for a harder round.
+- **The reveal:** the TV shows every guest's nose on the same poster, then lights Rudolph's own.
 - **Scoring:** closest to the real nose wins (measured in inches on the phone). Or, for the Taskmaster twist, only the second closest scores, like the snake.
 - **Why it's Christmas:** Rudolph, and party games of the pin-the-tail kind.
 - **Effort:** S. One tap per guest and a distance.

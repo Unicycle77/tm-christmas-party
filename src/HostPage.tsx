@@ -6,6 +6,7 @@ import { ClockIcon, OpenClock } from "./clock/ClockStrip";
 import { ConverterRemote } from "./conversions/ConverterRemote";
 import { flashColour, isArmed, lightOf, lightTrouble, releaseLight, runsOnStage, useFlash } from "./light/data";
 import { secretTasksPlanned, useDealer, useRecordLeftovers, useSecretTasks } from "./games/secretTasks/data";
+import { useHateCounter } from "./games/uglyJumper/data";
 import { TaskPile } from "./games/secretTasks/TaskPile";
 import { LightRemote } from "./light/LightRemote";
 import { QrScannerModal } from "./QrScannerModal";
@@ -128,6 +129,7 @@ export function HostPage() {
         <ClockIcon session={session} icon={icon} />
       </header>
       <Dealer code={code} session={session} />
+      <HateCounter code={code} session={session} />
       <MoveRequests code={code} session={session} />
       {place.view === "task" && task === "adhoc" ? <AdHocPage code={code} session={session} onBack={() => go(HOME)} />
         : place.view === "task" && task === "tiebreaker" ? <TiebreakerPage code={code} session={session} onBack={() => go(HOME)} />
@@ -174,6 +176,12 @@ function Dealer({ code, session }: { code: string; session: Session }) {
   useDealer(code, session, true);
   // And keeps tonight's unpicked envelopes on record, so they roll forward to the next party.
   useRecordLeftovers(code, useUid(), useSecretTasks(code));
+  return null;
+}
+
+/** Ugly jumper: a wearer's hate becomes the designer's points whatever page the host is on (see useHateCounter). */
+function HateCounter({ code, session }: { code: string; session: Session }) {
+  useHateCounter(code, session);
   return null;
 }
 

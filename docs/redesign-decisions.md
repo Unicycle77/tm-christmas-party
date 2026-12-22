@@ -600,6 +600,24 @@ Holiday backlog task 1, built on 2026-12-21 on Photos' upload and Secret Tasks' 
 | Scoring | By hand on Points, as the host likes; the task's words say a point off for a wrong count. | A built-in −1 toggle: Points already lets the host give one fewer. |
 | The zip | Each guest's photos, named "day 7 - seven swans a-swimming". | |
 
+## Ugly jumper
+
+Holiday backlog task 6, built on 2026-12-22 on the drawing round. Designed from the backlog's pitch without a pair-design session, like the first five, so every row is a first choice, open to change on the PR.
+
+| Moment | Decision | Rejected, and why |
+|---|---|---|
+| The knitting | A jumper laid flat on a grid 26 stitches across and 22 down; tap a stitch or drag across a run of them. Knitting over a stitch changes its wool, ↶ Undo takes back the last drag. | Freehand drawing: the grid is what makes it look knitted. A fill tool: filling it by hand is the race. |
+| The wools | Five that clash: red, green, mustard, pink, cream. One row with Undo beside it. | Ten, as Median duck had: the backlog says a few, and fewer makes uglier. |
+| Not knitted | A stitch nobody knits stays a loose net you can see through, so an unfinished jumper is a string vest on the wearer. | Filling the gaps with a plain wool: it would rescue the lazy ones. |
+| Clock | 3 minutes, from the task's words; the host's ✎ time wins. At 0:00 whatever's knitted goes in. | |
+| Who wears it | "The guest to the designer's left" is the next guest on the host's list, and the last one's goes to the first. Settled once, as the runway starts. The phone never says whose is whose beforehand. | Asking the host to seat everyone first: a setup step for a joke. A random draw: easy to swap in, but the backlog says left. |
+| The runway | Two taps a guest: the jumper walks down alone ("Knitted by Greg"), then "▶ Put it on Mei" drops it onto Mei's headshot. So the host can milk the pause. | Dressing them on a timer: the host can't talk over it. |
+| The rest of the night | The jumper stays on the wearer's scoreboard headshot, over the bottom of the frame, under any cracker hat. It's kept by contestant, so it survives a new phone or the designer leaving. Reset scores takes it off. | Changing the headshot photo itself: it couldn't come off again. |
+| Scoring | The wearer's phone asks "How much do you hate it?", 1 to 5, once. That's the designer's points. The host remote enters it as it comes in; points the host gave first stay, and any can be changed on Points. The backlog offered the host or the wearer: this is both. | By place (5, 4, 3…): two people can hate two jumpers equally. |
+| Everyone | "Show everyone": all of them dressed on one screen, the most hated ringed in gold (ties share it). | The gold 5: more than one can have earned it. |
+| Lock | On a completed party the clock, the runway's start and dressing explain instead, and a wearer's phone can't score. | |
+| The zip | Each guest's own jumper as a 1000-pixel PNG, "ugly jumper". The zip's scoreboard picture doesn't draw the jumpers, as it doesn't the hats. | |
+
 ## Pin the nose on Rudolph
 
 Backlog task 9, built on 2026-12-22 on the drawing round (one tap is a one-point stroke). Designed from the backlog's pitch without a pair-design session, so the rows are Claude's first choices, open to change on the PR, except the herd, which is Jeffrey's. The screens are `rudolph-*` in [docs/screens](screens/README.md).

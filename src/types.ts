@@ -1,5 +1,5 @@
 /** Every game a session can play. The players are shared; each game keeps its own submissions. */
-export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "snowflake", "bells", "gingerbread", "cracker", "twelveDays", "rudolph"] as const;
+export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "snowflake", "bells", "gingerbread", "cracker", "twelveDays", "uglyJumper", "rudolph"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 /** What can be on the task list as an app game: a game, or the light (which runs all evening, so it's never started). */
 export type TaskGame = GameId | "light";
@@ -17,6 +17,8 @@ export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "ru
   | "cracker"
   /** The twelve days: the song and its board. */
   | "days"
+  /** Ugly jumper: the runway, a jumper at a time, then everyone in theirs. */
+  | "runway"
   /** Pin the nose on Rudolph: everyone's noses on the one poster. */
   | "noses";
 
@@ -32,7 +34,7 @@ export interface Display {
   part?: number;
   /** "snowflakes": when the latest unfold (or "Hang them all") started; "biscuits": when the first tray came out; "noses": when the first nose was pinned. Database time. */
   revealAt?: number;
-  /** "snowflakes": how many have unfolded, one more than there are snowflakes once they all hang; "biscuits": how many trays after the first are out. */
+  /** "snowflakes": how many have unfolded, one more than there are snowflakes once they all hang; "biscuits": how many trays after the first are out; "runway": the beat, two for each jumper (walking, then worn), then everyone. */
   out?: number;
   /** "biscuits": the icing is measured on screen, every biscuit together, most iced first; "noses": Rudolph's own nose is lit, with everyone's inches. */
   numbers?: boolean;
@@ -306,6 +308,22 @@ export interface CrackerData {
   hats?: Record<string, number>;
 }
 
+/** One of Ugly jumper's jumpers and who knitted it, kept under its wearer. */
+export interface JumperLook {
+  /** Who knitted it: a scoreboard contestant, or a player's uid for a guest who isn't on the scoreboard. The wearer's key is the same. */
+  by: string;
+  /** The jumper, a character a stitch (see src/games/uglyJumper/knit.ts), so it stays on whatever happens to the designer. */
+  knit: string;
+  /** Its place on the runway. */
+  order: number;
+  /** The host has put it on them: it's on their scoreboard headshot for the rest of the night. */
+  on?: true;
+  /** How much the wearer hates it, 1 to 5, from their phone. */
+  hate?: number;
+  /** The host remote has made that the designer's points. */
+  counted?: true;
+}
+
 /** One game's submissions within a session. */
 export interface GameData<M> {
   media?: Record<string, M>;
@@ -548,6 +566,8 @@ export interface Session {
     /** Christmas cracker: the pull on now, and who has won and worn what all night (see `CrackerData`). */
     cracker?: CrackerData;
     twelveDays?: TwelveDaysData;
+    /** Ugly jumper: one jumper each, its stitches as page "p1", and who wears whose, by the wearer, once the runway starts. */
+    uglyJumper?: DrawingData & { looks?: Record<string, JumperLook> };
     /** Pin the nose on Rudolph: each guest's one tap as page "p1" (a one-point stroke on the poster); `turned` is the harder round, phones upside down in the dark; `herd` is the round's seed for which of the nine reindeer is Rudolph and how they sit (see src/games/rudolph/poster.ts). */
     rudolph?: DrawingData & { turned?: true; herd?: number };
   };

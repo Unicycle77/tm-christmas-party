@@ -67,7 +67,7 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
       : task.scoring === "lowest" ? "Lowest wins" : "Highest wins"}${
       loud && task.dqOver !== undefined ? ` · over ${task.dqOver} dB is a DQ` : ""} · ${
       contestants.filter(([c]) => task.results?.[c] !== undefined || task.dq?.[c]).length} of ${contestants.length} ${timed ? "played" : "measured"}`
-    : `${contestants.filter(([c]) => worked.points[c] !== undefined).length} of ${contestants.length} scored`;
+    : `${contestants.filter(([c]) => worked.points[c] !== undefined).length} of ${contestants.length} scored${task.game === "uglyJumper" ? " · from the wearers' phones, and yours to change" : ""}`;
   const bonuses = contestants.reduce((n, [c]) => n + bonusOf(task, c), 0);
 
   // Secret Tasks scores itself: the reveal works the points out, and they land here when the host lowers the curtain.

@@ -332,6 +332,23 @@ const SHOTS = {
   "twelve-days-host-singing": ["host-td-singing"],
   "twelve-days-host-count": ["host-td-count"],
   "twelve-days-host-locked": ["host-td-locked", "", async (p) => { await p.getByRole("button", { name: /as second days/ }).click(); }],
+  // Ugly jumper, from the ABCD party (docs/guest-shots/ugly-jumper.ts). Sam's phone: before the clock, mid-knit, sent, then Mei's
+  // phone in Greg's jumper (4 picked) and once she's said so; the TV: Greg's on the runway, on Mei, everyone, and the scores after;
+  // the host: the clock, time's up, Mei just dressed, everyone, and the morning after with the party locked.
+  "ugly-jumper-guest-before": ["uj-before"],
+  "ugly-jumper-guest-knitting": ["uj-knitting"],
+  "ugly-jumper-guest-sent": ["uj-sent"],
+  "ugly-jumper-guest-wearing": ["uj-wearing", "&who=mei", async (p) => { await p.getByRole("button", { name: "4", exact: true }).click(); }],
+  "ugly-jumper-guest-hated": ["uj-hated", "&who=mei"],
+  "ugly-jumper-main-walk": ["tv-uj-walk"],
+  "ugly-jumper-main-worn": ["tv-uj-worn"],
+  "ugly-jumper-main-everyone": ["tv-uj-everyone"],
+  "ugly-jumper-main-scores": ["tv-uj-scores", "", async (p) => { await p.waitForTimeout(2500); }],
+  "ugly-jumper-host-clock": ["host-uj-clock"],
+  "ugly-jumper-host-done": ["host-uj-done"],
+  "ugly-jumper-host-worn": ["host-uj-worn"],
+  "ugly-jumper-host-everyone": ["host-uj-everyone"],
+  "ugly-jumper-host-locked": ["host-uj-locked"],
   // Pin the nose on Rudolph, from the ABCD party (docs/guest-shots/rudolph.ts). Sam's phone: before the clock (and the harder
   // round), get ready, the nine reindeer, the dark (and upside down), his nose just tapped, sent. The TV: eyes on your
   // phones, the clock in the dark, every nose on, his own lit. The host: start, the harder round, the dark, time's up, the noses on, his
