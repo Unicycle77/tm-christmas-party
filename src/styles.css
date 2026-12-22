@@ -1715,7 +1715,7 @@ button.name-tag:focus-visible { outline: 2px solid var(--gold-bright); }
   .sf-drop { display: none; }
 }
 
-/* ---- Pin the nose on Rudolph: the whole phone is the task (Rudolph, then black); every nose on one poster on the TV ---- */
+/* ---- Pin the nose on Rudolph: the whole phone is the task (nine reindeer, then black); every nose on one poster on the TV ---- */
 .rn-poster { display: block; width: 100%; height: auto; overflow: visible; }
 .rn-lights { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--burgundy-deep); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: hidden; }
 .rn-lights.dark { background: #000; cursor: crosshair; }

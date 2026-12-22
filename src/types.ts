@@ -17,7 +17,7 @@ export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "ru
   | "cracker"
   /** The twelve days: the song and its board. */
   | "days"
-  /** Pin the nose on Rudolph: everyone's noses on the one Rudolph. */
+  /** Pin the nose on Rudolph: everyone's noses on the one poster. */
   | "noses";
 
 export interface Display {
@@ -548,8 +548,8 @@ export interface Session {
     /** Christmas cracker: the pull on now, and who has won and worn what all night (see `CrackerData`). */
     cracker?: CrackerData;
     twelveDays?: TwelveDaysData;
-    /** Pin the nose on Rudolph: each guest's one tap as page "p1" (a one-point stroke on the poster); `turned` is the harder round, phones upside down in the dark. */
-    rudolph?: DrawingData & { turned?: true };
+    /** Pin the nose on Rudolph: each guest's one tap as page "p1" (a one-point stroke on the poster); `turned` is the harder round, phones upside down in the dark; `herd` is the round's seed for which of the nine reindeer is Rudolph and how they sit (see src/games/rudolph/poster.ts). */
+    rudolph?: DrawingData & { turned?: true; herd?: number };
   };
   display?: Display;
   /** Set once the host has started a first game: from then on, "no game" means between games, not the welcome. */

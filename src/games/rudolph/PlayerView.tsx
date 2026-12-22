@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { GuestCard, Status, afterwards, useGuest } from "../../guest";
 import type { Session } from "../../types";
-import { dataOf, pinNose, tapOf, turnedOf, useMoment, type Moment } from "./data";
+import { dataOf, pinNose, seedOf, tapOf, turnedOf, useMoment, type Moment } from "./data";
 import { H, W, type Spot } from "./poster";
 import { RudolphPoster } from "./Rudolph";
 
@@ -11,7 +11,7 @@ const GLOW_MS = 1400;
 
 /**
  * The guest's phone. Before the clock: the card, and what's about to happen. Once it starts the whole screen is the task,
- * over whatever was open: "Eyes on your phone", Rudolph with his nose lit for three seconds, then black, and one tap. Their
+ * over whatever was open: "Eyes on your phone", the nine reindeer for three seconds, then black, and one tap. Their
  * nose glows where they put it, then the card is the receipt. The phone never says how close it was.
  */
 export function PlayerView({ code, uid, session }: { code: string; uid: string; session: Session }) {
@@ -37,14 +37,14 @@ export function PlayerView({ code, uid, session }: { code: string; uid: string; 
   };
 
   if (glowing || (!sent && (moment === "ready" || moment === "look" || moment === "dark"))) {
-    return createPortal(<Lights moment={glowing ? "dark" : moment} ms={ms} turned={turned} nose={glowing ? mine : undefined} onTap={pin} />, document.body);
+    return createPortal(<Lights seed={seedOf(session)} moment={glowing ? "dark" : moment} ms={ms} turned={turned} nose={glowing ? mine : undefined} onTap={pin} />, document.body);
   }
   if (moment === "before") {
     return (
       <>
         <Status>Your time starts when the host says.</Status>
         <GuestCard label={label} title={title}>
-          <p>Rudolph shows for 3 seconds, then your screen goes dark. Tap once, where his nose goes.</p>
+          <p>Nine reindeer show for 3 seconds. Rudolph is the one with no nose. Then your screen goes dark: tap once, where his nose goes.</p>
           {turned && <p><b>Harder:</b> when it goes dark, turn your phone upside down, then tap.</p>}
           <p className="slot-hint">Hands off the screen until it's dark.</p>
         </GuestCard>
@@ -64,8 +64,8 @@ export function PlayerView({ code, uid, session }: { code: string; uid: string; 
   );
 }
 
-/** The whole screen: get ready, Rudolph, then the dark, where the first touch is the tap. Off the poster counts too. */
-function Lights({ moment, ms, turned, nose, onTap }: { moment: Moment; ms: number; turned: boolean; nose?: Spot; onTap: (s: Spot) => void }) {
+/** The whole screen: get ready, the reindeer, then the dark, where the first touch is the tap. Off the poster counts too. */
+function Lights({ seed, moment, ms, turned, nose, onTap }: { seed: number; moment: Moment; ms: number; turned: boolean; nose?: Spot; onTap: (s: Spot) => void }) {
   const poster = useRef<HTMLDivElement>(null);
   const tapped = useRef(false);
   const tap = (e: PointerEvent) => {
@@ -80,14 +80,14 @@ function Lights({ moment, ms, turned, nose, onTap }: { moment: Moment; ms: numbe
       {moment === "ready" && (
         <div className="rn-ready">
           <h1>Eyes on your phone</h1>
-          <p>{turned ? "When it goes dark, turn your phone upside down, then tap once." : "When it goes dark, tap once, where his nose goes."}</p>
+          <p>{turned ? "Find the reindeer with no nose. When it goes dark, turn your phone upside down, then tap where it goes." : "Find the reindeer with no nose. When it goes dark, tap where it goes."}</p>
         </div>
       )}
       <div ref={poster} className="rn-spot">
-        {moment === "look" && <RudolphPoster lit />}
+        {moment === "look" && <RudolphPoster seed={seed} />}
         {nose && <RudolphPoster dark nose={nose} />}
       </div>
-      {dark && !nose && <p className="rn-dark-line">{turned ? "Upside down? Tap his nose." : "Tap his nose."} {Math.ceil(ms / 1000)}</p>}
+      {dark && !nose && <p className="rn-dark-line">{turned ? "Upside down? Tap where his nose goes." : "Tap where his nose goes."} {Math.ceil(ms / 1000)}</p>}
     </div>
   );
 }

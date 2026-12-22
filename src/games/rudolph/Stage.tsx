@@ -3,13 +3,13 @@ import { FlipClock } from "../../clock/FlipClock";
 import { list } from "../../scoreboard/tasks";
 import { TaskCard } from "../../TaskCard";
 import type { Display, Session } from "../../types";
-import { PIN_EVERY_MS, PIN_MS, RUDOLPH_WORDS, closed, rudolphTask, turnedOf, useMoment } from "./data";
-import { H, NOSE, NOSE_R, W, onWall } from "./poster";
+import { PIN_EVERY_MS, PIN_MS, RUDOLPH_WORDS, closed, rudolphTask, seedOf, turnedOf, useMoment } from "./data";
+import { H, NOSE_R, W, noseIn, onWall } from "./poster";
 import { PinnedNose, RudolphPoster } from "./Rudolph";
 import { rudolphStandings, type NoseStanding } from "./standings";
 
 /**
- * While they play: "Eyes on your phones" until the lights go out (never Rudolph: a second look would be cheating), then the
+ * While they play: "Eyes on your phones" until the lights go out (never the reindeer: a second look would be cheating), then the
  * show's clock. Before and after, the task's words, with the stamp once the time's up.
  */
 export function Collecting({ session }: { code: string; session: Session; viewOnly: boolean }) {
@@ -18,7 +18,7 @@ export function Collecting({ session }: { code: string; session: Session; viewOn
     return (
       <div className="rn-eyes">
         <h1>Eyes on your phones</h1>
-        <p>{turnedOf(session) ? "When it goes dark, turn it upside down, then tap." : "When it goes dark, tap his nose."}</p>
+        <p>{turnedOf(session) ? "Find the reindeer with no nose. In the dark, phone upside down, tap where it goes." : "Find the reindeer with no nose. In the dark, tap where it goes."}</p>
       </div>
     );
   }
@@ -43,7 +43,7 @@ function tagged(noses: NoseStanding[]) {
 }
 
 /**
- * The reveal: one Rudolph on his poster, his nose missing, and every guest's nose flying in, the furthest off first, each on
+ * The reveal: the herd on its poster, Rudolph's nose missing, and every guest's nose flying in, the furthest off first, each on
  * a string to its paper name tag. "Light his nose" then lights the real one: the tags say how many inches off, and the
  * closest gets the gold 5. Anyone who never tapped is named underneath.
  */
@@ -56,9 +56,9 @@ export function Stage({ session, display }: { code: string; session: Session; di
   return (
     <main className={lit ? "stage rn-stage lit" : "stage rn-stage"}>
       <div className={tags.length > 12 ? "rn-wall crowded" : "rn-wall"}>
-        <div className="rn-hung" style={{ left: pct(-WALL.x, WALL.w), top: pct(-WALL.y, WALL.h), width: pct(W, WALL.w) }}><RudolphPoster /></div>
+        <div className="rn-hung" style={{ left: pct(-WALL.x, WALL.w), top: pct(-WALL.y, WALL.h), width: pct(W, WALL.w) }}><RudolphPoster seed={seedOf(session)} /></div>
         <svg className="rn-pins" viewBox={`${WALL.x} ${WALL.y} ${WALL.w} ${WALL.h}`} aria-hidden="true">
-          {lit && <g className="rn-real"><PinnedNose spot={NOSE} r={NOSE_R} lit /></g>}
+          {lit && <g className="rn-real"><PinnedNose spot={noseIn(seedOf(session))} r={NOSE_R} lit /></g>}
           {tags.map(({ r, i, at, left, tagY }) => (
             <g key={r.uid} className="rn-string" style={delay(i)}><line x1={left ? LEFT : RIGHT} y1={tagY} x2={at.x} y2={at.y} /></g>
           ))}

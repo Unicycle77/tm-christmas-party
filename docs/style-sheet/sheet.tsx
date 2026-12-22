@@ -415,12 +415,12 @@ function Sheet() {
           </Sec>
           <Sec title="Rudolph" note="phone · stage">
             <div className="rn-sheet">
-              <RudolphPoster lit />
+              <RudolphPoster seed={3} />
               <RudolphPoster dark nose={{ x: 640, y: 980 }} />
-              <RudolphPoster nose={{ x: 449, y: 891 }} />
+              <RudolphPoster seed={3} lit nose={{ x: 262, y: 1112 }} />
               <div className="rn-tag right won"><span className="name">Priya</span><span className="length">0.4 in off</span><span className="five">5</span></div>
             </div>
-            <Cap>The poster (<code>RudolphPoster</code>): his nose lit, for three seconds; the dark, with only the guest's own nose, after the tap; and on the stage, a guest's smaller nose pinned where his is missing, on a gold string to a paper tag (<code>.rn-tag</code>), the closest with the gold 5</Cap>
+            <Cap>The poster (<code>RudolphPoster</code>): nine reindeer, eight with black noses and Rudolph with none, for three seconds; the dark, with only the guest's own nose, after the tap; and on the stage, a guest's smaller red nose pinned on, Rudolph's own lit, with a gold string to a paper tag (<code>.rn-tag</code>), the closest with the gold 5</Cap>
           </Sec>
           <Sec title="The twelve days" note="phone · stage">
             <div className="td-sheet">

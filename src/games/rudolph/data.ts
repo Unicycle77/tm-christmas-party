@@ -10,10 +10,10 @@ import type { Spot } from "./poster";
 
 /** The task's words, a paragraph a line, the "-" line kept (as Gingerbread's). */
 export const RUDOLPH_WORDS = [
-  "Pin the nose on Rudolph.",
+  "Pin the red nose on Rudolph.",
   "-",
-  "Look at your phone. Rudolph will show his nose, then the lights go out.",
-  "Tap once, where his nose goes.",
+  "Nine reindeer will show on your phone. Rudolph is the one with no nose.",
+  "Then the lights go out. Tap once, where his nose goes.",
   "Hands off the screen until it's dark.",
   "The closest nose wins.",
   "You have 10 seconds.",
@@ -22,7 +22,7 @@ export const RUDOLPH_WORDS = [
 /** What a new Rudolph task on the list starts with. */
 export const rudolphDefaults = () => ({ text: RUDOLPH_WORDS });
 
-/** After "Your time starts now": eyes on the phone, then Rudolph with his nose lit, then the dark. */
+/** After "Your time starts now": eyes on the phone, then the nine reindeer, then the dark. */
 export const READY_MS = 3000;
 export const LOOK_MS = 3000;
 /** 10 seconds in the dark, used when the task's words give none. */
@@ -42,6 +42,9 @@ const path = (code: string) => `sessions/${code}/games/rudolph`;
 /** The harder round: guests turn their phones upside down once it's dark. */
 export const turnedOf = (session: Session) => !!session.games?.rudolph?.turned;
 export const setTurned = (code: string, on: boolean) => update(ref(db(), path(code)), { turned: on ? true : null });
+
+/** This round's herd: which face is Rudolph (see poster.ts). A new one each time the clock starts. */
+export const seedOf = (session: Session) => session.games?.rudolph?.herd ?? 0;
 
 export type Moment = "before" | "ready" | "look" | "dark" | "over";
 /** Where the round is, the same on every screen (off the database's clock), and the time left to tap. */
@@ -66,7 +69,8 @@ export function tapOf(session: Session, uid: string): Spot | undefined {
 export const pinNose = (code: string, uid: string, { x, y }: Spot) =>
   update(ref(db(), path(code)), { [`pages/${uid}/p1`]: encodePage([{ c: 0, p: [Math.round(x), Math.round(y)] }]), [`submitted/${uid}`]: true });
 
-/** Host: "Your time starts now". The numbers and DQs from a round before go, so this round's take their place. */
+/** Host: "Your time starts now". The numbers and DQs from a round before go, so this round's take their place, and Rudolph
+ * turns up somewhere new. The herd goes first, so no phone shows the last round's. */
 export async function startRound(code: string, session: Session, offset: number) {
   const board = session.scoreboard;
   const [id, task] = Object.entries(board?.tasks ?? {}).find(([, t]) => t.game === "rudolph") ?? [];
@@ -75,6 +79,7 @@ export async function startRound(code: string, session: Session, offset: number)
     const entry: TaskEntry = { results: none(task.results), dq: none(task.dq) };
     await enterPoints(code, board, session.display?.step === "scoreboard", id, entry);
   }
+  await update(ref(db(), path(code)), { herd: Math.floor(Math.random() * 1e9) });
   await rudolphRound.startClock(code, session, offset);
 }
 

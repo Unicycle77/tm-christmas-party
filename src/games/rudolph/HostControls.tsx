@@ -10,7 +10,7 @@ import type { Session } from "../../types";
 import { PIN_EVERY_MS, PIN_MS, closed, endNow, running, sentCount, setTurned, startRound, started, turnedOf, useMoment } from "./data";
 import { rudolphStandings } from "./standings";
 
-/** No one-at-a-time look: every nose goes on the one Rudolph. */
+/** No one-at-a-time look: every nose goes on the one poster. */
 export function HostPlayer() { return null; }
 export function HostLobby() { return null; }
 
@@ -54,7 +54,7 @@ export function Round({ code, session }: { code: string; session: Session }) {
         <FlipClock ms={left} width="215px" />
         {live ? (
           <>
-            <p className="muted small">{moment === "ready" ? "Eyes on their phones…" : moment === "look" ? "Rudolph is showing…" : `Dark. ${sentCount(session)} of ${players} tapped.`}</p>
+            <p className="muted small">{moment === "ready" ? "Eyes on their phones…" : moment === "look" ? "The reindeer are showing…" : `Dark. ${sentCount(session)} of ${players} tapped.`}</p>
             <div className="row fc-round-links"><button className="link" onClick={guarded(() => void endNow(code, offset))}>End now</button></div>
           </>
         ) : (

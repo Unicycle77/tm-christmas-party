@@ -422,22 +422,22 @@ The twelve days (holiday task 1), from the ABCD party's Christmas night with The
 | `twelve-days-host-count.jpg` | After the song, Greg's swans up: "On the big screen: day 7, seven swans a-swimming", gold "◫ All twelve on the big screen", day 7 pressed in (party ABCD, 2026-12-21) |
 | `twelve-days-host-locked.jpg` | The completed party: tapping "Deal the other 6 as second days" says "🔒 The party is completed, so the days stay as they were dealt. Unlock The twelve days to deal them." (party ABCD, 2026-12-21) |
 
-Pin the nose on Rudolph (backlog task 9), from the ABCD party with it as task 6 of 8, drawn by `docs/guest-shots/rudolph.ts` (Priya closest, Greg on his forehead, Tom never tapped):
+Pin the nose on Rudolph (backlog task 9), from the ABCD party with it as task 6 of 8, drawn by `docs/guest-shots/rudolph.ts` (Priya closest, Sam and Greg on the wrong reindeer, Tom never tapped):
 
 | File | What it shows |
 |---|---|
-| `rudolph-guest-before.jpg` | Sam's phone before the clock: "Your time starts when the host says.", "Rudolph shows for 3 seconds, then your screen goes dark. Tap once, where his nose goes." (party ABCD, 2026-12-22) |
+| `rudolph-guest-before.jpg` | Sam's phone before the clock: "Your time starts when the host says.", "Nine reindeer show for 3 seconds. Rudolph is the one with no nose. Then your screen goes dark: tap once, where his nose goes." (party ABCD, 2026-12-22) |
 | `rudolph-guest-before-harder.jpg` | The harder round: the same card with "Harder: when it goes dark, turn your phone upside down, then tap." (party ABCD, 2026-12-22) |
-| `rudolph-guest-ready.jpg` | The clock has started: the whole phone says "Eyes on your phone", "When it goes dark, tap once, where his nose goes." (party ABCD, 2026-12-22) |
-| `rudolph-guest-look.jpg` | The three seconds: Rudolph on his poster, his nose lit, down and to the left of the middle (party ABCD, 2026-12-22) |
-| `rudolph-guest-dark.jpg` | The dark: a black screen, one dim line at the top, "Tap his nose. 7" (party ABCD, 2026-12-22) |
-| `rudolph-guest-dark-harder.jpg` | The dark in the harder round: the line is at the other end, upside down, "Upside down? Tap his nose. 7" (party ABCD, 2026-12-22) |
+| `rudolph-guest-ready.jpg` | The clock has started: the whole phone says "Eyes on your phone", "Find the reindeer with no nose. When it goes dark, tap where it goes." (party ABCD, 2026-12-22) |
+| `rudolph-guest-look.jpg` | The three seconds: nine reindeer, eight with black noses; Rudolph, on the right of the middle row, has none (party ABCD, 2026-12-22) |
+| `rudolph-guest-dark.jpg` | The dark: a black screen, one dim line at the top, "Tap where his nose goes. 7" (party ABCD, 2026-12-22) |
+| `rudolph-guest-dark-harder.jpg` | The dark in the harder round: the line is at the other end, upside down, "Upside down? Tap where his nose goes. 7" (party ABCD, 2026-12-22) |
 | `rudolph-guest-tapped.jpg` | Just tapped: Sam's own nose glowing red where it landed, nothing else (party ABCD, 2026-12-22) |
 | `rudolph-guest-sent.jpg` | The receipt: "Nose pinned. 1 thing left to do.", Sam's nose in the dark, ✓ Submitted, "🔒 That's your nose, in the dark. You'll see where it landed on the big screen." (party ABCD, 2026-12-22) |
-| `rudolph-main-eyes.jpg` | The TV for the first six seconds: "Eyes on your phones", "When it goes dark, tap his nose." (party ABCD, 2026-12-22) |
+| `rudolph-main-eyes.jpg` | The TV for the first six seconds: "Eyes on your phones", "Find the reindeer with no nose. In the dark, tap where it goes." (party ABCD, 2026-12-22) |
 | `rudolph-main-clock.jpg` | The TV in the dark: the show's clock at 0:07, 2 of 6 submitted (party ABCD, 2026-12-22) |
-| `rudolph-main-noses.jpg` | "Pin the noses", all on: Rudolph without his own nose, five guests' noses on strings to their name tags, "Tom never tapped." (party ABCD, 2026-12-22) |
-| `rudolph-main-lit.jpg` | "Light his nose": the real one glowing, "0.4 in off" to "3.3 in off", Priya's tag ringed gold with the 5 (party ABCD, 2026-12-22) |
+| `rudolph-main-noses.jpg` | "Pin the noses", all on: the nine reindeer, five guests' red noses on strings to their name tags, "Tom never tapped." (party ABCD, 2026-12-22) |
+| `rudolph-main-lit.jpg` | "Light his nose": the real one glowing, "0.3 in off" to "3.9 in off", Priya's tag ringed gold with the 5 (party ABCD, 2026-12-22) |
 | `rudolph-host-start.jpg` | The host's task page before the clock: the task's words, the clock at 0:10, "Harder: phones upside down in the dark" off, gold "Your time starts now" (party ABCD, 2026-12-22) |
 | `rudolph-host-harder.jpg` | The same with the harder round switched on (party ABCD, 2026-12-22) |
 | `rudolph-host-dark.jpg` | In the dark: the clock at 0:07, "Dark. 2 of 6 tapped.", "End now" (party ABCD, 2026-12-22) |

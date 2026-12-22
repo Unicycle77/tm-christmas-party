@@ -333,7 +333,7 @@ const SHOTS = {
   "twelve-days-host-count": ["host-td-count"],
   "twelve-days-host-locked": ["host-td-locked", "", async (p) => { await p.getByRole("button", { name: /as second days/ }).click(); }],
   // Pin the nose on Rudolph, from the ABCD party (docs/guest-shots/rudolph.ts). Sam's phone: before the clock (and the harder
-  // round), get ready, Rudolph with his nose lit, the dark (and upside down), his nose just tapped, sent. The TV: eyes on your
+  // round), get ready, the nine reindeer, the dark (and upside down), his nose just tapped, sent. The TV: eyes on your
   // phones, the clock in the dark, every nose on, his own lit. The host: start, the harder round, the dark, time's up, the noses on, his
   // nose lit, and the locked party.
   "rudolph-guest-before": ["rn-before"],
@@ -344,7 +344,7 @@ const SHOTS = {
   "rudolph-guest-dark-harder": ["rn-dark-turned"],
   "rudolph-guest-tapped": ["rn-dark", "", async (p) => {
     const box = await p.locator(".rn-spot").boundingBox();
-    await p.mouse.click(box.x + box.width * 0.63, box.y + box.height * 0.8);
+    await p.mouse.click(box.x + box.width * 0.503, box.y + box.height * 0.62);
   }],
   "rudolph-guest-sent": ["rn-sent"],
   "rudolph-main-eyes": ["tv-rn-eyes"],

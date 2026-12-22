@@ -1,6 +1,6 @@
 import { workOut } from "../../scoreboard/measured";
 import type { ScoreboardTask, Session } from "../../types";
-import { rudolphTask, tapOf } from "./data";
+import { rudolphTask, seedOf, tapOf } from "./data";
 import { inchesOff, type Spot } from "./poster";
 
 export interface NoseStanding {
@@ -31,7 +31,7 @@ export function rudolphStandings(session: Session, task: ScoreboardTask | undefi
       const spot = tapOf(session, uid);
       return {
         uid, name: player.name, contestant: c, spot,
-        off: spot && ((c ? task?.results?.[c] : undefined) ?? inchesOff(spot)),
+        off: spot && ((c ? task?.results?.[c] : undefined) ?? inchesOff(spot, seedOf(session))),
         dq: c ? !!task?.dq?.[c] : false,
         points: c ? worked?.points[c] : undefined,
         won: false,

@@ -1,10 +1,13 @@
 // Pin the nose on Rudolph in the ABCD party, as task 6: where each guest tapped, and the moments the shots stop at.
 import { RUDOLPH_WORDS, READY_MS, LOOK_MS, DEFAULT_MS } from "../../src/games/rudolph/data";
-import { NOSE, inchesOff } from "../../src/games/rudolph/poster";
+import { inchesOff, noseIn } from "../../src/games/rudolph/poster";
 
+/** The shots' herd: Rudolph on the right of the middle row. */
+const HERD = 16;
+const NOSE = noseIn(HERD);
 const from = (dx: number, dy: number) => ({ x: Math.round(NOSE.x + dx), y: Math.round(NOSE.y + dy) });
-/** Priya is closest; Greg got his eye; Mei drifted to the middle of the phone. Tom never tapped. */
-export const TAPS = { alex: from(-95, 60), greg: from(-40, -330), mei: from(150, -110), priya: from(28, 34), sam: from(210, 150) };
+/** Priya is closest; Greg went for the reindeer above, Sam the one beside; Mei drifted. Tom never tapped. */
+export const TAPS = { alex: from(-62, 48), greg: from(-40, -390), mei: from(-150, -120), priya: from(22, 20), sam: from(-318, 24) };
 
 const ALL = READY_MS + LOOK_MS + DEFAULT_MS;
 const pages = (ids: string[]) => Object.fromEntries(ids.map((id) => { const t = TAPS[id as keyof typeof TAPS]; return [id, { p1: `0:${t.x},${t.y}` }]; }));
@@ -24,7 +27,7 @@ export function rudolphShot(shot: string, tasks: Record<string, unknown>, sessio
   session.begun = true;
   const games = session.games as Record<string, unknown>;
   const turned = shot.includes("turned") ? { turned: true } : {};
-  const at = (since: number, tapped: string[]) => ({ startedAt: now - since, endsAt: now - since + ALL, pages: pages(tapped), submitted: yes(tapped), ...turned });
+  const at = (since: number, tapped: string[]) => ({ startedAt: now - since, endsAt: now - since + ALL, pages: pages(tapped), submitted: yes(tapped), herd: HERD, ...turned });
   if (/before|start|host-rn-turned/.test(shot)) { games.rudolph = turned; return; }
   if (/ready|eyes/.test(shot)) { games.rudolph = at(1000, []); return; }
   if (shot === "rn-look") { games.rudolph = at(4500, []); return; }
@@ -32,7 +35,7 @@ export function rudolphShot(shot: string, tasks: Record<string, unknown>, sessio
   if (shot === "rn-sent") { games.rudolph = at(11_000, ["alex", "greg", "sam"]); return; }
   games.rudolph = { ...at(ALL + 5000, Object.keys(TAPS)), closed: true };
   if (shot === "host-rn-done") return;
-  Object.assign(task, { results: Object.fromEntries(Object.entries(TAPS).map(([id, t]) => [id, inchesOff(t)])), dq: { tom: true }, scores: { priya: 5, alex: 4, mei: 3, sam: 2, greg: 1, tom: 0 } });
+  Object.assign(task, { results: Object.fromEntries(Object.entries(TAPS).map(([id, t]) => [id, inchesOff(t, HERD)])), dq: { tom: true }, scores: { priya: 5, alex: 4, mei: 3, sam: 2, greg: 1, tom: 0 } });
   session.display = { step: "noses", revealAt: now - 20_000, ...(/lit|locked/.test(shot) && { numbers: true }) };
   if (shot === "host-rn-locked") (session.scoreboard as Record<string, unknown>).locked = new Date(2026, 11, 19, 23, 40).getTime();
 }

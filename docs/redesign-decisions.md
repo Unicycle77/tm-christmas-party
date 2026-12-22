@@ -602,20 +602,20 @@ Holiday backlog task 1, built on 2026-12-21 on Photos' upload and Secret Tasks' 
 
 ## Pin the nose on Rudolph
 
-Backlog task 9, built on 2026-12-22 on the drawing round (one tap is a one-point stroke). Designed from the backlog's pitch without a pair-design session, so every row is Claude's first choice, open to change on the PR. The screens are `rudolph-*` in [docs/screens](screens/README.md).
+Backlog task 9, built on 2026-12-22 on the drawing round (one tap is a one-point stroke). Designed from the backlog's pitch without a pair-design session, so the rows are Claude's first choices, open to change on the PR, except the herd, which is Jeffrey's. The screens are `rudolph-*` in [docs/screens](screens/README.md).
 
 | Moment | Decision | Rejected, and why |
 |---|---|---|
-| The start | Everyone at once, off the database's clock: "Your time starts now", 3 seconds of "Eyes on your phone", Rudolph for 3 seconds, then the dark for 10 (from the words "You have 10 seconds."; the host's ✎ time wins). | Each guest starting their own: neighbours would see where the nose is before their go. Rudolph straight away: half the room is still looking at the TV. |
-| The look | His nose is lit, then the lights go out. He's tilted and off to one side. | Showing him without a nose: guests would argue about where on the muzzle it goes. Dead centre: anyone could guess it from the phone's edges. |
+| The start | Everyone at once, off the database's clock: "Your time starts now", 3 seconds of "Eyes on your phone", the reindeer for 3 seconds, then the dark for 10 (from the words "You have 10 seconds."; the host's ✎ time wins). | Each guest starting their own: neighbours would see where the nose is before their go. The reindeer straight away: half the room is still looking at the TV. |
+| The look | Nine reindeer: eight with black noses, one with none, and that's Rudolph (Jeffrey). The three seconds go on finding him. He's somewhere new each round, the same on every phone, so the TV can pin everyone's noses on one poster. | One big Rudolph with his nose lit (the first build): a guest could hover a finger over the nose for three seconds and tap when it went dark (Jeffrey). Two thumb spots to hold while he shows: it stops the hovering, but finding him is more fun. A different herd on each phone: no shared reveal. |
 | The dark | The whole phone black over everything, one dim line at the edge. The first touch in the dark is the tap, and it's final; touches before it don't count. | A confirm or Undo: one tap is the game. |
-| The TV meanwhile | "Eyes on your phones", then the show's clock. Never Rudolph. | Showing him: it's a second look. |
+| The TV meanwhile | "Eyes on your phones", then the show's clock. Never the reindeer. | Showing them: it's a second look. |
 | The harder round | A switch on the host's page before the clock: phones upside down in the dark. The picture's place on the glass doesn't move, only the guest does; the dim line is upside down to match. It can't be enforced: the host watches. | A separate task, or a second round added on: one task has one set of points. Turning the picture instead: the guest would only need to remember a different spot. |
 | Measuring | Inches on the poster (10 × 12½ in), to a tenth, so big and small phones compare. A tap off the poster counts, on the wall. | Real inches on the glass: a browser doesn't know them, and a small phone would have the edge. |
 | Scoring | Closest wins (5, 4, 3, 2, 1), ties share. Never tapping is a DQ. The host can change either on Points. | Only the second closest scores (the backlog's twist): the reveal is a race to his nose, and the room would cheer the wrong guest. |
-| The reveal | "▶ Pin the noses": one poster, his nose missing, everyone's flying in, the furthest off first, each on a string to a name tag. Then "🔴 Light his nose": the real one lights, with everyone's inches and the gold 5. | Names on the noses: they land on top of each other. |
+| The reveal | "▶ Pin the noses": the same poster, everyone's noses flying in, the furthest off first, each on a string to a name tag. Then "🔴 Light his nose": the real one lights, with everyone's inches and the gold 5. | Names on the noses: they land on top of each other. |
 | The phone after | "Nose pinned." and their nose in the dark. It never says how close. | |
-| The zip | Rudolph with his nose lit and the guest's pinned, as a PNG. | |
+| The zip | The poster with Rudolph's nose lit and the guest's pinned, as a PNG. | |
 
 ## Notes for building
 
