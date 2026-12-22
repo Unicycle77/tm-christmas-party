@@ -130,10 +130,10 @@ function build() {
   if (/^(gb-|host-gb-|tv-gb-)/.test(shot)) { picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); gingerbreadShot(shot, tasks, session, ids); }
   // The twelve days (docs/guest-shots/twelve-days.ts): the same, on task 6.
   if (/^(td-|host-td-|tv-td-)/.test(shot)) { picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); twelveDaysShot(shot, tasks, session, ids); }
-  // Ugly jumper (docs/guest-shots/ugly-jumper.ts): the same, on task 6, everyone with their own face.
+  // Ugly jumper (docs/guest-shots/ugly-jumper.ts): the same, on task 6, everyone with their own face, cropped at the neck as a real headshot is.
   if (/^(uj-|host-uj-|tv-uj-)/.test(shot)) {
     picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true]));
-    for (const [id, src] of Object.entries({ ...PORTRAITS, tom: TOM })) contestants[id]!.photo = src;
+    for (const [id, src] of Object.entries({ ...PORTRAITS, tom: TOM })) Object.assign(contestants[id]!, { photo: src, crop: { x: 0.22, y: 0.09, w: 0.56, h: 0.589 } });
     uglyJumperShot(shot, tasks, session, ids);
   }
   // Pin the nose on Rudolph (docs/guest-shots/rudolph.ts): the same, on task 6.

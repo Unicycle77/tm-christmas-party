@@ -426,9 +426,9 @@ function Sheet() {
                 <div className="choices marks uj-hates">{[1, 2, 3, 4, 5].map((n) => <button key={n} aria-pressed={n === 4}>{n}</button>)}</div>
                 <div className="uj-ends"><span>I'd wear it again</span><span>Burn it</span></div>
               </div>
-              <div style={{ "--uj": "150px", background: "#2a0807", padding: "16px 24px 44px" } as React.CSSProperties}><Dressed knitted={knit(KNITTED.alex!)} /></div>
+              <div style={{ "--uj": "150px", background: "#2a0807", padding: "16px 24px 86px" } as React.CSSProperties}><Dressed knitted={knit(KNITTED.alex!)} /></div>
             </div>
-            <Cap>The jumper (<code>Jumper</code>): a V a stitch on a fixed outline, in five wools; a stitch nobody knitted is a loose net you can see through. Worn (<code>Dressed</code>): over the bottom of the headshot's frame, on the runway and on the scoreboard all night. How much the wearer hates it (<code>.uj-hates</code>) is the designer's points</Cap>
+            <Cap>The jumper (<code>Jumper</code>): a V a stitch on a fixed outline, in five wools; a stitch nobody knitted is a loose net you can see through. Worn (<code>Dressed</code>): its neckline at the bottom of the headshot, its body hanging below the frame, on the runway and on the scoreboard all night. How much the wearer hates it (<code>.uj-hates</code>) is the designer's points</Cap>
           </Sec>
           <Sec title="Rudolph" note="phone · stage">
             <div className="rn-sheet">
