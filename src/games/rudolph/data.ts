@@ -1,6 +1,6 @@
 import { ref, update } from "firebase/database";
 import { db } from "../../firebase";
-import { enterPoints, type TaskEntry } from "../../scoreboard/data";
+import { clearLastRound } from "../../scoreboard/data";
 import { limitsOf } from "../../clock/timesIn";
 import { decodePage, encodePage } from "../../drawing/strokes";
 import { useServerNow } from "../../serverTime";
@@ -72,13 +72,7 @@ export const pinNose = (code: string, uid: string, { x, y }: Spot) =>
 /** Host: "Your time starts now". The numbers and DQs from a round before go, so this round's take their place, and Rudolph
  * turns up somewhere new. The herd goes first, so no phone shows the last round's. */
 export async function startRound(code: string, session: Session, offset: number) {
-  const board = session.scoreboard;
-  const [id, task] = Object.entries(board?.tasks ?? {}).find(([, t]) => t.game === "rudolph") ?? [];
-  if (id && task && (task.results || task.dq)) {
-    const none = (o: object | undefined) => Object.fromEntries(Object.keys(o ?? {}).map((c) => [c, null]));
-    const entry: TaskEntry = { results: none(task.results), dq: none(task.dq) };
-    await enterPoints(code, board, session.display?.step === "scoreboard", id, entry);
-  }
+  await clearLastRound(code, session, "rudolph", ["results", "dq"]);
   await update(ref(db(), path(code)), { herd: Math.floor(Math.random() * 1e9) });
   await rudolphRound.startClock(code, session, offset);
 }

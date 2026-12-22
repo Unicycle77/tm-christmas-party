@@ -2,6 +2,7 @@ import type { ScoreboardTask, Session } from "../../types";
 import { limitsOf } from "../../clock/timesIn";
 import { decodePage, type Stroke } from "../../drawing/strokes";
 import { drawRound } from "../drawRound";
+import { clearLastRound } from "../../scoreboard/data";
 import { icingCover, type Icing } from "./shape";
 import { PALETTE } from "./Biscuit";
 
@@ -26,7 +27,14 @@ export const limitOf = (task: ScoreboardTask | undefined) => limitsOf(task)[0]?.
 const round = drawRound("gingerbread", limitOf);
 export const gingerbreadRound = round;
 export const gingerbreadTask = round.taskOf;
-export const { dataOf, started, closed, running, holdsScreen, sentCount, useRemaining, startClock, endNow } = round;
+export const { dataOf, started, closed, running, holdsScreen, sentCount, useRemaining, endNow } = round;
+
+/** Host: "Your time starts now". Everything on Points from a round before goes, so this round's icing and DQs take its place. */
+export async function startRound(code: string, session: Session, offset: number) {
+  await clearLastRound(code, session, "gingerbread", ["results", "dq", "given", "bonus"]);
+  await round.startClock(code, session, offset);
+}
+
 /** Sent by the guest, or in at time. */
 export const gingerbreadStatus = round.status;
 

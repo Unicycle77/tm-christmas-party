@@ -5,7 +5,7 @@ import { enterPoints, type TaskEntry } from "../../scoreboard/data";
 import { ordinal } from "../../scoreboard/measured";
 import { LockState, useTaskLock } from "../../scoreboard/partyLock";
 import { useServerOffset } from "../../serverTime";
-import { closed, endNow, running, sentCount, startClock, started, traysOf, useRemaining } from "./data";
+import { closed, endNow, running, sentCount, startRound, started, traysOf, useRemaining } from "./data";
 import { gingerbreadStandings } from "./standings";
 
 /** No one-at-a-time look: the trays are the whole reveal. */
@@ -59,7 +59,7 @@ export function Round({ code, session }: { code: string; session: Session }) {
               if (confirm(`Send everyone's biscuits now?${icing ? ` ${icing} ${icing === 1 ? "is" : "are"} still icing.` : ""}`)) void endNow(code, offset);
             }}>End now: send everyone's</button>
           </div>
-        ) : <button className="big" disabled={started(session)} onClick={() => void startClock(code, session, offset)}>Your time starts now</button>}
+        ) : <button className="big" disabled={started(session)} onClick={() => void startRound(code, session, offset)}>Your time starts now</button>}
       </div>
     );
   }
