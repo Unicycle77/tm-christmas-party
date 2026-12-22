@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { QRCodeSVG } from "qrcode.react";
 import "../../src/styles.css";
 import "./sheet.css";
+import { NeonSnowman, NeonTree } from "../../src/NeonSigns";
 import { Toggle } from "../../src/Toggle";
 import { TaskCard } from "../../src/TaskCard";
 import { RulesCard } from "../../src/scoreboard/RulesSetup";
@@ -54,6 +55,7 @@ const tokens: [string, string, string][] = [
   ["--ink", "#2b1d12", "text on paper"], ["--fg", "#f6ecd6", "text on curtain"],
   ["--muted", "#c9b48f", "secondary on curtain"], ["--stamp-red", "#a8201a", "the stamp only"],
   ["--bulb-red", "#e8412e", "the light's bulb"], ["--wood", "#9a6634", "the bulb's box"],
+  ["--neon-green", "#2fe07a", "the curtain's neon"], ["--neon-red", "#ff4030", "neon"], ["--neon-gold", "#ffb52e", "neon"], ["--neon-blue", "#4cc3ff", "neon"], ["--neon-white", "#cfe6ff", "neon"],
   ["pen (PDF only)", "#1f389e", "the scores PDF's marks"],
 ];
 const icons: [string, string][] = [
@@ -356,6 +358,10 @@ function Sheet() {
               <div className="crop-frame"><div className="crop-fill" style={cropFill(group, crop)} /><img src={frame} alt="" /></div>
             </div>
             <Cap>Not checked in yet: the scoreboard's 3 by 4 mosaic of the crop (<code>Mosaic</code>), and the reveal when they check in, a step every 400ms to the photo</Cap>
+          </Sec>
+          <Sec title="Neon signs" note="the curtain · the stage">
+            <div className="neon-sheet"><NeonTree /><NeonSnowman /></div>
+            <Cap><code>NeonSigns</code>: hung either side of the curtain and the gate, behind everything. Tubes only, one <code>--neon-*</code> colour each with a pale core; the baubles and the waving arm are two sets lit turn about, the off one dark glass</Cap>
           </Sec>
           <Sec title="Cracker &amp; paper hat" note="Christmas cracker · the stage · phone">
             <div style={{ display: "flex", ["--cracker-h" as string]: "64px" }}>

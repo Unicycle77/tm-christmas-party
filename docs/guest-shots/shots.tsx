@@ -139,6 +139,12 @@ function build() {
     case "host-run": case "host-run-handover":
       picked(); set("display", { step: "curtain" }); set("begun", true);
       break;
+    // The curtain at the same moment on the big screen: bare, with the Taskmaster's portrait, and with the join QR up too.
+    case "tv-curtain": case "tv-curtain-portrait": case "tv-curtain-qr":
+      picked(); set("display", { step: "curtain" }); set("begun", true);
+      if (shot !== "tv-curtain") set("portrait", portrait(["#4a3a2a", "#8a8078", "#d8a890", "#1f1a14"]));
+      if (shot === "tv-curtain-qr") set("showQr", true);
+      break;
     // Secret Tasks: Sam's secret is up on the big screen; on the host's phone, everyone has theirs and Tom hasn't looked yet.
     case "tv-secret": case "tv-secret-sealed":
       picked(); task("secretTasks"); set("display", { step: "envelopes" }); set("begun", true);

@@ -24,6 +24,11 @@
   --stamp-red: #a8201a;
   --wood: #9a6634;
   --wood-dark: #5e3a18;
+  --neon-green: #2fe07a;
+  --neon-red: #ff4030;
+  --neon-gold: #ffb52e;
+  --neon-blue: #4cc3ff;
+  --neon-white: #cfe6ff;
   --ok: #9be08a;
   --typewriter: "Typewriter", "Courier New", monospace;
   --bg-image: url("./assets/curtains.webp");
@@ -772,6 +777,34 @@ h2.contestant .muted { font-size: 0.6em; }
 /* between games: the party's Taskmaster portrait, centred, the frame half the screen's height */
 .between-games { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; }
 .between-games .frame img { width: auto; height: calc(50vh - 2 * var(--bw)); max-width: calc(100vw - 2 * var(--bw) - var(--pad)); }
+/* ---- the curtain's neon signs ---- */
+/* scenery: above body's curtain, behind everything else. Their bottom stays above the corner's join QR (24vh). */
+.neon-signs { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; overflow: hidden; }
+.neon-sign { position: absolute; top: 15vh; width: min(18vw, 38vh); aspect-ratio: 300 / 420; overflow: visible; animation: neon-on 0.9s step-end backwards; }
+.neon-tree { left: 4vw; --cast: var(--neon-green); }
+.neon-snowman { right: 4vw; --cast: var(--neon-white); animation-delay: 0.35s; }
+/* the light each sign throws on the cloth */
+.neon-sign { background: radial-gradient(closest-side, color-mix(in srgb, var(--cast) 20%, transparent), transparent); }
+.neon-sign path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.neon-wire { stroke: #1a0f08; stroke-width: 2; }
+.neon-tube { stroke: var(--tube); stroke-width: 6; filter: drop-shadow(0 0 3px var(--tube)) drop-shadow(0 0 12px var(--tube)); }
+.neon-tube .core { stroke: color-mix(in srgb, var(--tube) 25%, #fff); stroke-width: 2; }
+.neon-tube.green { --tube: var(--neon-green); }
+.neon-tube.red { --tube: var(--neon-red); }
+.neon-tube.gold { --tube: var(--neon-gold); }
+.neon-tube.blue { --tube: var(--neon-blue); }
+.neon-tube.white { --tube: var(--neon-white); }
+/* two sets lit turn about, in hard steps as a sign's transformer does it (and nothing to repaint in between); the one that's off is dark glass */
+.neon-tube.blink-a, .neon-tube.blink-b { animation: neon-blink 3s step-end infinite; }
+.neon-tube.blink-b { animation-delay: -1.5s; }
+@keyframes neon-blink { 0% { opacity: 1; } 50% { opacity: 0.16; } }
+@keyframes neon-on { 0% { opacity: 0.1; } 20% { opacity: 0.9; } 28% { opacity: 0.15; } 55% { opacity: 1; } 63% { opacity: 0.35; } 75% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .neon-sign, .neon-tube.blink-a, .neon-tube.blink-b { animation: none; }
+  .neon-snowman .blink-b { opacity: 0.16; }
+}
+/* a narrow or upright window has no room beside the portrait */
+@media (max-aspect-ratio: 7/5) { .neon-signs { display: none; } }
 .portrait-setting { display: flex; gap: 0.8rem; align-items: center; justify-self: stretch; }
 .portrait-setting img, .portrait-setting .ph { width: 5rem; height: 6.5rem; object-fit: cover; border: 3px solid var(--gold); border-radius: 2px; flex: none; }
 .portrait-setting .ph { display: grid; place-items: center; text-align: center; font-size: 0.8rem; color: var(--muted); border-style: dashed; }

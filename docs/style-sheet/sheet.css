@@ -58,3 +58,7 @@
 .td-sheet .td-days li { height: 26px; font-size: 0.85rem; grid-template-columns: 2em 1fr; padding: 0 8px; }
 .td-sheet .td-days li.now { transform: translateX(-6px) scale(1.04); }
 .td-sheet .td-missing { font-size: 1rem; padding: 14px 16px; max-width: none; }
+
+/* the curtain's neon signs, side by side rather than hung from the top of the screen */
+.neon-sheet { display: flex; justify-content: space-around; overflow: hidden; padding: 24px 0 12px; }
+.neon-sheet .neon-sign { position: static; width: 190px; }
