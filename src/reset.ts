@@ -9,8 +9,10 @@ const SCORED = ["scores", "given", "results", "dq", "overDq", "bonus"] as const;
 /**
  * Host: resets the party's scores, keeping its setup (contestants, tasks, the tiebreaker task, the Secret Tasks pool,
  * the light's trigger). Clears every task's points, the shown totals, the winner, the app games' progress (Christmas
- * cracker's hats and Ugly jumper's jumpers too), who got the light, and the dealt secret tasks (back on the pile). With `guests`, every player goes too, with their
- * check-in, headshot and submissions. The big screen goes back to the curtain. It can't be undone.
+ * cracker's hats and Ugly jumper's jumpers too), who got the light, the dealt secret tasks (back on the pile), and
+ * everyone's photos in Photos (every photo task's) and The twelve days, with the days dealt, so the same guests can play
+ * again. With `guests`, every player goes too, with their check-in, headshot and prize photos. The big screen goes back to
+ * the curtain. It can't be undone.
  *
  * Each path is written on its own, because the rules give the host phone write access leaf by leaf, not to `games`.
  */
@@ -37,7 +39,7 @@ export async function resetScores(code: string, session: Session, guests: boolea
     "games/cracker/round": null,
     // Ugly jumper: every jumper comes off too (the knitting goes with the drawing rounds below).
     "games/uglyJumper/looks": null,
-    // The twelve days' song: the photos stay (they're the guests' entries, like Photos'), and can be changed again.
+    // The twelve days' song; the days dealt and their photos go below, guest by guest.
     "games/twelveDays/sing": null,
     // Every door of the advent calendar shuts, with its photos (what's behind them is setup, outside the session, and stays).
     "games/advent": null,
@@ -57,6 +59,15 @@ export async function resetScores(code: string, session: Session, guests: boolea
     for (const part of GUEST_PARTS) for (const uid of keys(drawingOf(session, g)[part])) patch[`games/${g}/${part}/${uid}`] = null;
   }
 
+  // The guests' photos go too, so nobody opens a game on last time's entries.
+  for (const part of ["media", "unlocked", "shown"] as const) {
+    for (const uid of keys(games?.photos?.[part])) patch[`games/photos/${part}/${uid}`] = null;
+  }
+  if (games?.photos?.sets) patch["games/photos/sets"] = null;
+  for (const part of ["dealt", "media"] as const) {
+    for (const uid of keys(games?.twelveDays?.[part])) patch[`games/twelveDays/${part}/${uid}`] = null;
+  }
+
   if (guests) {
     for (const uid of keys(session.players)) patch[`players/${uid}`] = null;
     for (const uid of keys(session.moves)) patch[`moves/${uid}`] = null;
@@ -66,13 +77,6 @@ export async function resetScores(code: string, session: Session, guests: boolea
       patch[`scoreboard/contestants/${id}/crop`] = null;
     }
     for (const id of keys(games?.prize?.photos)) patch[`games/prize/photos/${id}`] = null;
-    for (const part of ["media", "unlocked", "shown"] as const) {
-      for (const uid of keys(games?.photos?.[part])) patch[`games/photos/${part}/${uid}`] = null;
-    }
-    if (games?.photos?.sets) patch["games/photos/sets"] = null;
-    for (const part of ["dealt", "media"] as const) {
-      for (const uid of keys(games?.twelveDays?.[part])) patch[`games/twelveDays/${part}/${uid}`] = null;
-    }
   }
 
   const secret = ((await get(ref(db(), `secretTasks/${code}`))).val() ?? {}) as SecretTasks;

@@ -599,6 +599,7 @@ Holiday backlog task 1, built on 2026-12-21 on Photos' upload and Secret Tasks' 
 | The host | "▶ Sing it" (asking first if photos are missing), "⏭ Skip to the twelfth day" for a long night, "⏹ Stop the song". After it, "◫ All twelve" and each day to put up big and count, the list reminding "count 7". | Auto-scoring the count: the app can't count mugs, and the host's "how many swans was that, Greg?" is the point. |
 | Scoring | By hand on Points, as the host likes; the task's words say a point off for a wrong count. | A built-in −1 toggle: Points already lets the host give one fewer. |
 | The zip | Each guest's photos, named "day 7 - seven swans a-swimming". | |
+| Playing again | Reset scores clears the days dealt and everyone's photos, as it does in Photos, whether or not the guests go too, so the same guests start on a fresh deal (Jeffrey). | Keeping the photos unless the guests were removed (the first build): the game opened on last time's entries. A reset for one game on its own: a party reset is enough (Jeffrey). |
 
 ## Ugly jumper
 
