@@ -421,3 +421,22 @@ The twelve days (holiday task 1), from the ABCD party's Christmas night with The
 | `twelve-days-host-singing.jpg` | During the song: "On the big screen: the song", "♪ The seventh day of Christmas · 1:46 left", "⏭ Skip to the twelfth day", "⏹ Stop the song", each day with who and "count 7" (party ABCD, 2026-12-21) |
 | `twelve-days-host-count.jpg` | After the song, Greg's swans up: "On the big screen: day 7, seven swans a-swimming", gold "◫ All twelve on the big screen", day 7 pressed in (party ABCD, 2026-12-21) |
 | `twelve-days-host-locked.jpg` | The completed party: tapping "Deal the other 6 as second days" says "🔒 The party is completed, so the days stay as they were dealt. Unlock The twelve days to deal them." (party ABCD, 2026-12-21) |
+
+Ugly jumper (backlog task 6), from the ABCD party's Christmas night with Ugly jumper as task 6 of 8, drawn by `docs/guest-shots/ugly-jumper.ts` (each jumper goes to the next guest on the list: Alex's on Greg, Greg's on Mei, Mei's on Priya, Priya's on Sam, Sam's on Tom, Tom's on Alex):
+
+| File | What it shows |
+|---|---|
+| `ugly-jumper-guest-before.jpg` | Sam's phone before the clock: "Task 6 of 8 · Knitting", "Ugly jumper", the jumper as a bare net, "Your time starts when the host says." (party ABCD, 2026-12-22) |
+| `ugly-jumper-guest-knitting.jpg` | Mid-knit: "It's task time. 1:52 left.", the top half in zigzags and pink sleeves, the rest still net, the five wools with red ringed, ↶ Undo and gold "Send my jumper" (party ABCD, 2026-12-22) |
+| `ugly-jumper-guest-sent.jpg` | The receipt: "Jumper sent. 1 thing left to do.", the jumper small, "✓ Submitted", "🔒 Your jumper is on its way to the runway. Watch the big screen." (party ABCD, 2026-12-22) |
+| `ugly-jumper-guest-wearing.jpg` | Mei's phone once Greg's jumper is on Mei: "You're wearing Greg's jumper.", "Your jumper for tonight", "How much do you hate it?", 1 ("I'd wear it again") to 5 ("Burn it") with 4 pressed in, gold "Hate it 4 out of 5" (party ABCD, 2026-12-22) |
+| `ugly-jumper-guest-hated.jpg` | After sending it: "You hate it 4 out of 5. 1 thing left to do." and the "✓ Hated" stamp (party ABCD, 2026-12-22) |
+| `ugly-jumper-main-walk.jpg` | The TV: Greg's jumper at the front of the runway, one sleeve never knitted, "Knitted by Greg", "UGLY JUMPER · 2 of 6" (party ABCD, 2026-12-22) |
+| `ugly-jumper-main-worn.jpg` | "▶ Put it on Mei": Mei's headshot in the gold frame in Greg's jumper, "Hated 4 out of 5" under the name (party ABCD, 2026-12-22) |
+| `ugly-jumper-main-everyone.jpg` | "Show everyone": all six in the jumper they were given, "by Alex · hated 2" and so on, Tom's (on Alex) most hated and ringed in gold, "UGLY JUMPER · most hated wins" (party ABCD, 2026-12-22) |
+| `ugly-jumper-main-scores.jpg` | The scoreboard afterwards: every headshot still in its jumper, Mei's with Christmas cracker's gold hat too (party ABCD, 2026-12-22) |
+| `ugly-jumper-host-clock.jpg` | The host's task page while they knit: the clock at 1:52, "End now: send everyone's", Alex "✓ Submitted" (party ABCD, 2026-12-22) |
+| `ugly-jumper-host-done.jpg` | Time's up: "the task, 6 of 6 submitted", gold "▶ Start the runway", "Each jumper goes to the next guest on your list." (party ABCD, 2026-12-22) |
+| `ugly-jumper-host-worn.jpg` | Mei just dressed: "On the big screen: Mei in Greg's jumper", gold "▶ Send out Mei's", Greg's "waiting for Mei", the ones to come dimmed, Alex's 2 already on Points (party ABCD, 2026-12-22) |
+| `ugly-jumper-host-everyone.jpg` | "Show everyone" pressed in, every hate in, and the same numbers on Points (party ABCD, 2026-12-22) |
+| `ugly-jumper-host-locked.jpg` | The same page on the completed party: "· 🔒 locked" after the list's line and on Points (party ABCD, 2026-12-22) |

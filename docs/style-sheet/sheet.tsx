@@ -24,6 +24,10 @@ import { Burst, CrackerBody, CrackerEnd, PaperHat } from "../../src/games/cracke
 import { HATS } from "../../src/games/cracker/contents";
 import { Handbells } from "../../src/games/bells/Handbells";
 import { Biscuit } from "../../src/games/gingerbread/Biscuit";
+import { Dressed, Jumper } from "../../src/games/uglyJumper/Jumper";
+import { WOOLS, knit } from "../../src/games/uglyJumper/knit";
+import { Pens } from "../../src/drawing/Pens";
+import { KNITTED } from "../guest-shots/ugly-jumper";
 
 const noop = () => {};
 // Mei's photo from the ABCD party's Photos task (the most festive thing in the room).
@@ -411,6 +415,18 @@ function Sheet() {
             </div>
             <Cap>The plate (<code>Biscuit</code> with <code>plate</code>, <code>.gb-plate</code>): one gingerbread person, a fixed outline on a white plate, iced with one fat piping bag of white icing (<code>.gb-bag</code> where the swatches would be) and ↶ Undo. Measured against the outline: the share iced, and any icing past its edge is on the plate</Cap>
             <Cap>On the stage: a baking tray of three (<code>.gb-tray</code>, parchment in a steel rim) slides up out of the oven's glow; then every biscuit together, most iced first (<code>.gb-line</code>), the most iced glowing gold with its 5, icing on the plate ringed in <code>--bulb-red</code> (<code>.gb-smear</code>) and labelled DQ</Cap>
+          </Sec>
+          <Sec title="Ugly jumper" note="phone · stage · scoreboard">
+            <div className="pair" style={{ alignItems: "center" }}>
+              <div className="slot guest-card" style={{ width: 340 }}>
+                <Jumper knitted={knit(KNITTED.greg!)} />
+                <div className="uj-wools"><Pens palette={WOOLS} marker={3} onMarker={() => {}} canUndo onUndo={() => {}} /></div>
+                <div className="choices marks uj-hates">{[1, 2, 3, 4, 5].map((n) => <button key={n} aria-pressed={n === 4}>{n}</button>)}</div>
+                <div className="uj-ends"><span>I'd wear it again</span><span>Burn it</span></div>
+              </div>
+              <div style={{ "--uj": "150px", background: "#2a0807", padding: "16px 24px 44px" } as React.CSSProperties}><Dressed knitted={knit(KNITTED.alex!)} /></div>
+            </div>
+            <Cap>The jumper (<code>Jumper</code>): a V a stitch on a fixed outline, in five wools; a stitch nobody knitted is a loose net you can see through. Worn (<code>Dressed</code>): over the bottom of the headshot's frame, on the runway and on the scoreboard all night. How much the wearer hates it (<code>.uj-hates</code>) is the designer's points</Cap>
           </Sec>
           <Sec title="The twelve days" note="phone · stage">
             <div className="td-sheet">

@@ -1,0 +1,70 @@
+/* ---- Ugly jumper (games/uglyJumper): the knitting on the phone, the runway on the TV, the jumper on a headshot ---- */
+.uj-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.uj-net { fill: none; stroke: #8a7a63; stroke-width: 0.8; opacity: 0.55; }
+/* the V's right half, in shadow, so each stitch reads as wool */
+.uj-shade { fill: #000; opacity: 0.16; }
+
+/* the phone */
+.uj-knitting { position: relative; margin-top: 0.3rem; }
+.uj-pad { position: absolute; touch-action: none; }
+.uj-pad.live { cursor: crosshair; }
+/* five wools and Undo on one line */
+.uj-wools .ink { width: 2.1rem; height: 2.1rem; }
+.uj-wools .undo { white-space: nowrap; }
+.uj-small { width: 58%; justify-self: center; margin: 0.3rem 0; }
+.uj-hates button { flex: 1 1 0; font-family: var(--typewriter); font-size: 1.3rem; }
+.uj-ends { display: flex; justify-content: space-between; color: #7a6a55; font-size: 0.8rem; }
+
+/* the host */
+.uj-round { display: grid; gap: 0.7rem; }
+.uj-round > .muted { margin: 0; }
+
+/* the TV: the net is pale yarn there, against the dark */
+.uj-stage { display: grid; place-items: center; overflow: hidden; padding-bottom: 10vh; }
+.uj-stage .uj-net, .uj-dressed .uj-net, .scoreboard-stage .sb-jumper .uj-net { stroke: #f6eedb; opacity: 0.6; }
+/* the catwalk: pale boards narrowing away into the dark */
+.uj-runway {
+  position: absolute; left: 50%; bottom: 0; width: 90vw; height: 74vh; transform: translateX(-50%); pointer-events: none;
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(to top, #0000 45%, var(--burgundy-deep)),
+    #d8c8a4;
+}
+.uj-stage figure { position: relative; margin: 0; display: grid; justify-items: center; gap: 1.6vh; }
+.uj-stage figcaption { display: grid; justify-items: center; gap: 0.6vh; }
+.uj-stage figcaption span {
+  background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.15rem 0.8rem;
+  font-family: var(--typewriter); font-size: clamp(0.9rem, 2.4vmin, 1.8rem); letter-spacing: 0.05em; box-shadow: 0 3px 8px #000a; white-space: nowrap;
+}
+.uj-stage figcaption .by, .uj-stage figcaption .hate { font-size: clamp(0.8rem, 1.9vmin, 1.4rem); }
+.uj-stage figcaption .by b { color: var(--burgundy); }
+.uj-stage figcaption .hate { color: var(--burgundy); animation: uj-in 0.5s ease-out backwards; }
+/* down the runway: from small at the back to the front, swaying at the hips it doesn't have */
+.uj-walk { width: min(66vh, 80vw); transform-origin: 50% 100%; animation: uj-walk 4s cubic-bezier(0.3, 0, 0.4, 1) backwards; }
+.uj-walk .uj-svg { filter: drop-shadow(0 1.6vh 1.4vh #0009); animation: uj-sway 1s ease-in-out 4 alternate; }
+.uj-walk figcaption { animation: uj-in 0.6s 3.6s ease-out backwards; }
+@keyframes uj-walk { from { transform: translateY(-22vh) scale(0.12); opacity: 0; } 12% { opacity: 1; } }
+@keyframes uj-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes uj-in { from { opacity: 0; transform: translateY(2vh); } }
+
+/* a headshot in the scoreboard's frame (205 by 250, 33 of it frame each side), `--uj` wide, in a jumper */
+.uj-dressed { position: relative; width: var(--uj); aspect-ratio: 205 / 250; filter: drop-shadow(0 1.2vh 1vh #0008); }
+.uj-dressed > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.uj-face { position: absolute; inset: 13.2% 16.1%; background-color: #fff; background-repeat: no-repeat; }
+.uj-svg.uj-worn { position: absolute; width: 84%; left: 8%; top: 56%; filter: drop-shadow(0 0.5vh 0.5vh #0008); animation: uj-drop 0.9s 0.8s cubic-bezier(0.3, 1.3, 0.5, 1) backwards; }
+@keyframes uj-drop { from { opacity: 0; transform: translateY(-70vh) rotate(-14deg); } }
+/* clear of the hem, which hangs below the frame */
+.uj-stage .uj-model figcaption { margin-top: calc(var(--uj) * 0.2); }
+
+.uj-everyone { display: grid; gap: 2.4vh 3vw; justify-content: center; }
+.uj-everyone .uj-model { gap: 1vh; animation: uj-in 0.6s ease-out backwards; animation-delay: calc(var(--i) * 0.15s); }
+.uj-everyone .uj-worn { animation: none; }
+.uj-model.most .uj-dressed { filter: drop-shadow(0 0 1vh var(--gold-bright)) drop-shadow(0 0 2.6vh var(--gold)); }
+.uj-stage .uj-model.most .name { box-shadow: 0 0 0 4px var(--gold-bright), 0 0 32px var(--gold); }
+
+/* the scoreboard: on their frame for the rest of the night, swaying with it, under any paper hat and behind the seal */
+.scoreboard-stage .sb-jumper { position: absolute; z-index: 1; width: 84%; left: 8%; top: 56%; filter: drop-shadow(3px 5px 3px rgba(0, 0, 0, 0.45)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .uj-walk, .uj-walk .uj-svg, .uj-walk figcaption, .uj-stage figcaption .hate, .uj-svg.uj-worn, .uj-everyone .uj-model { animation: none; }
+}
