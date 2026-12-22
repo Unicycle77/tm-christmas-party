@@ -2,6 +2,7 @@ import type { ComponentType, ReactNode } from "react";
 import { activeGameId } from "../session";
 import type { SubmissionStatus } from "../submission";
 import type { Display, GameId, Session, Step } from "../types";
+import { advent } from "./advent";
 import { bells } from "./bells";
 import { gingerbread } from "./gingerbread";
 import { headshotsGame } from "./headshots";
@@ -85,12 +86,12 @@ export interface Game {
    * big screen) itself, e.g. over one column of two. Otherwise the remote puts it above the lobby.
    */
   headInLobby?: boolean;
-  /** Host phone: the buttons above the player list (e.g. show everyone at once). */
-  HostLobby: ComponentType<{ code: string; session: Session; display: Display; head?: ReactNode }>;
+  /** Host phone: the buttons above the player list (e.g. show everyone at once). `quiet`: gold is on "Show the task", so its own next action is paper. */
+  HostLobby: ComponentType<{ code: string; session: Session; display: Display; head?: ReactNode; quiet?: boolean }>;
 }
 
 /** In the order the game picker shows them. */
-export const GAMES: Record<GameId, Game> = { photos, secretTasks, headshots: headshotsGame, prize, snowflake, bells, gingerbread, cracker, twelveDays, uglyJumper, rudolph };
+export const GAMES: Record<GameId, Game> = { photos, secretTasks, headshots: headshotsGame, prize, snowflake, bells, gingerbread, cracker, twelveDays, uglyJumper, rudolph, advent };
 
 /** The games on the game picker (the rest only start from the scoreboard's task list). */
 export const PICKER_GAMES = Object.values(GAMES).filter((g) => !g.scoreboardOnly);

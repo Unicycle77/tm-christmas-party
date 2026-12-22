@@ -2,7 +2,7 @@
 
 Ideas for the app tasks in TM Christmas Party. We'll build five, so these are more than we need on purpose. Each one is written as a Taskmaster task: a simple job, with a twist in how it's scored or revealed.
 
-Status: the first five are decided (2026-12-20) and are the first five we build, in this order. The rest stay here to revisit; Ugly jumper and Pin the nose on Rudolph were picked next (2026-12-22). Nothing is designed or built yet: each one still goes through the pair-design-feature skill before the add-app-task checklist.
+Status: the first five are decided (2026-12-20) and are the first five we build, in this order. The rest stay here to revisit; Ugly jumper, Pin the nose on Rudolph and Advent calendar were picked next (2026-12-22). Nothing is designed or built yet: each one still goes through the pair-design-feature skill before the add-app-task checklist.
 
 **Build effort** is on top of the app ported from tm-party-games, so every sibling below is in this repo:
 
@@ -91,14 +91,14 @@ If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-ju
 - **Why it's Christmas:** carol singing, badly.
 - **Effort:** S. Before & After's recording and upload, audio only, with the length measured.
 
-### 8. Advent calendar
-**Pitch:** Twenty-four doors on your phone. Open one when the host says.
+### 8. Advent calendar ✓ built (2026-12-22)
+**Pitch:** Six doors, three minutes each. Photograph what's behind yours.
 
-- **On the phone:** an advent calendar that runs all night, like Secret Tasks. When the host opens a door, every phone's door opens on a tiny task ("Bring me something red", "Photo of the tallest thing in the house"). The first good photo back wins that door.
-- **The reveal:** the TV shows the calendar filling up with the winning photos behind each door.
+- **On the phone:** the bells ring and a door opens on a prompt ("Something in the fridge wearing a scarf"). Everyone gets the same six, in a different order, so no two guests have the same one at once.
+- **The reveal:** the photos are judged live, a door at a time and without names, and the winners fill a tree of doors on the TV.
 - **Scoring:** a point per door won.
-- **Why it's Christmas:** the advent calendar.
-- **Effort:** M. A background task like Secret Tasks, with first-in submissions.
+- **Why it's Christmas:** the advent calendar, in the shape of a tree.
+- **Effort:** M. Timed rounds and photos. It was pitched as an all-night task with twenty-four doors; see [the decisions](redesign-decisions.md#advent-calendar).
 
 ### 9. Pin the nose on Rudolph ✓ built (2026-12-22)
 **Pitch:** Your screen goes dark. Tap where Rudolph's nose goes.

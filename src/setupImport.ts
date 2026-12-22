@@ -1,6 +1,7 @@
-import { get, push, ref, update } from "firebase/database";
+import { get, push, ref, set, update } from "firebase/database";
 import { db } from "./firebase";
 import { GAMES } from "./games";
+import { DOORS, MAX_PROMPT, doorKey } from "./games/advent/doors";
 import { same } from "./games/secretTasks/data";
 import { MODES, TRIGGERS, findMode, findTrigger } from "./light/triggers";
 import { rulesCount } from "./rules";
@@ -81,6 +82,15 @@ export function parseSetup(text: string): { setup: Setup; warnings: string[] } |
     for (const t of raw.secretTasks) { const s = str(t, 300); if (s && !pool.some((p) => same(p, s))) pool.push(s); }
     setup.secretTasks = pool;
   }
+  if (obj(raw.adventDoors)) {
+    const doors: Record<string, string> = {};
+    for (const [n, v] of Object.entries(raw.adventDoors)) {
+      const text = str(v, MAX_PROMPT);
+      if (text && Number.isInteger(Number(n)) && Number(n) >= 1 && Number(n) <= DOORS) doors[String(Number(n))] = text;
+      else warnings.push(`Advent door ${n} isn't one the app can use, so it's left out.`);
+    }
+    if (Object.keys(doors).length) setup.adventDoors = doors;
+  }
   if (obj(raw.rules)) {
     // Kept as written, an empty string too: that's a party with no rules (or no last paragraph, or no sign-off).
     const r = raw.rules, rules: PartyRules = {};
@@ -111,6 +121,8 @@ export interface ImportPlan {
   /** The secret pool the file brings, and the players whose dealt task isn't in it (they get it back to pick again). */
   secret?: { count: number; takenBack: string[] };
   light?: string;
+  /** How many of the advent calendar's doors the file brings (the rest are the app's own). */
+  doors?: number;
   /** The rules the file brings, counted ("5 rules", "no rules"). */
   rules?: string;
   /** Songs the tasks name that aren't in this party's music folder. Absent until the main screen has read a folder. */
@@ -168,6 +180,7 @@ export function planImport(setup: Setup, warnings: string[], session: Session, s
     ...(setup.tiebreaker && { tiebreaker: setup.tiebreaker.name || "Tiebreaker task" }),
     ...(pool && { secret: { count: pool.length, takenBack } }),
     ...(light && { light }),
+    ...(setup.adventDoors && { doors: Object.keys(setup.adventDoors).length }),
     ...(setup.rules && { rules: rulesCount({ ...session, rules: setup.rules }) }),
     missingSongs: tracks ? [...new Set(songs.filter((s) => !tracks.includes(s)))] : [],
   };
@@ -213,13 +226,15 @@ export function importWrites(setup: Setup, session: Session, secret: SecretTasks
     }
   }
   const rules = setup.rules && { text: setup.rules.text ?? null, last: setup.rules.last ?? null, signOff: setup.rules.signOff ?? null };
-  return { board, light, rules, secret: secretPatch };
+  // The file's doors, and only those: any other the host had written goes back to the app's own.
+  const doors = setup.adventDoors && Object.fromEntries(Object.entries(setup.adventDoors).map(([n, text]) => [doorKey(Number(n)), text]));
+  return { board, light, rules, doors, secret: secretPatch };
 }
 
 /**
  * Host: makes the party match the file. The task list is the file's, in its order: matched tasks are updated in place and keep their
  * points, new ones are added, the rest go unless something was scored on them (those stay at the end). The tiebreaker, secret pool,
- * light and Taskmaster rules are replaced when the file has them; a dealt secret task that isn't in the new pool goes back to its player to pick again.
+ * light, advent doors and Taskmaster rules are replaced when the file has them; a dealt secret task that isn't in the new pool goes back to its player to pick again.
  */
 export async function applyImport(code: string, session: Session, setup: Setup): Promise<void> {
   const secretRef = ref(db(), `secretTasks/${code}`);
@@ -229,5 +244,6 @@ export async function applyImport(code: string, session: Session, setup: Setup):
   await update(ref(db(), `sessions/${code}/scoreboard`), writes.board);
   if (writes.light) await update(ref(db(), `sessions/${code}/light`), writes.light);
   if (writes.rules) await update(ref(db(), `sessions/${code}/rules`), writes.rules);
+  if (writes.doors) await set(ref(db(), `adventDoors/${code}`), writes.doors);
   if (writes.secret) await update(secretRef, writes.secret);
 }

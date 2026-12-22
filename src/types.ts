@@ -1,5 +1,5 @@
 /** Every game a session can play. The players are shared; each game keeps its own submissions. */
-export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "snowflake", "bells", "gingerbread", "cracker", "twelveDays", "uglyJumper", "rudolph"] as const;
+export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "snowflake", "bells", "gingerbread", "cracker", "twelveDays", "uglyJumper", "rudolph", "advent"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 /** What can be on the task list as an app game: a game, or the light (which runs all evening, so it's never started). */
 export type TaskGame = GameId | "light";
@@ -20,7 +20,9 @@ export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "ru
   /** Ugly jumper: the runway, a jumper at a time, then everyone in theirs. */
   | "runway"
   /** Pin the nose on Rudolph: everyone's noses on the one poster. */
-  | "noses";
+  | "noses"
+  /** Advent calendar: the tree of doors, and each door's photos as they're judged. */
+  | "advent";
 
 export interface Display {
   uid?: string;
@@ -165,6 +167,36 @@ export interface TwelveDaysData {
    * Skipping ahead moves `at` back. `stopped`: the host stopped it before the end. Once sung, the guests' photos are final.
    */
   sing?: { at: number; stopped?: true };
+}
+
+/**
+ * Advent calendar: six doors, "door1" to "door6" (numbered keys would make the database store a list), a prompt behind each.
+ * Every three minutes from `startedAt` a new round begins, on every screen by itself: which one it is, and who's at which door,
+ * is worked out from the time (see games/advent/data.ts). The host's own prompts are outside the session, at adventDoors/{code}.
+ */
+export interface AdventData {
+  /** When the first doors opened (database time). Moved on when a pause ends. */
+  startedAt?: number;
+  /** When the host paused it; absent while it runs. */
+  heldAt?: number;
+  /** The host stopped it early, or has begun the judging: no more photos. */
+  finished?: true;
+  /** Six, or one for each guest if there are more. */
+  rounds?: number;
+  /** Which round each guest opens each door in, from 0, by guest then door. A guest who isn't here came too late to play. */
+  turns?: Record<string, Record<string, number>>;
+  /** Each guest's photo for each door (a download URL), by guest then door. */
+  media?: Record<string, Record<string, string>>;
+  /** The judging: what each door asked for, put here as it's opened, */
+  prompts?: Record<string, string>;
+  /** who sent a photo for it, in the shuffled order of their letters (A is the first), */
+  lineup?: Record<string, string[]>;
+  /** and who won it ("": nobody sent one). */
+  won?: Record<string, string>;
+  /** The door up now, and how far in: 0 its prompt, then each photo, then all of them. Absent: the tree. */
+  view?: { door: number; at: number };
+  /** The door judged last, for the tree's "Alex wins door 5". */
+  last?: number;
 }
 
 /** Kept outside the session (at bellsSecrets/{code}) so only the host and the main screen can read it: each bell's note. */
@@ -566,6 +598,7 @@ export interface Session {
     /** Christmas cracker: the pull on now, and who has won and worn what all night (see `CrackerData`). */
     cracker?: CrackerData;
     twelveDays?: TwelveDaysData;
+    advent?: AdventData;
     /** Ugly jumper: one jumper each, its stitches as page "p1", and who wears whose, by the wearer, once the runway starts. */
     uglyJumper?: DrawingData & { looks?: Record<string, JumperLook> };
     /** Pin the nose on Rudolph: each guest's one tap as page "p1" (a one-point stroke on the poster); `turned` is the harder round, phones upside down in the dark; `herd` is the round's seed for which of the nine reindeer is Rudolph and how they sit (see src/games/rudolph/poster.ts). */

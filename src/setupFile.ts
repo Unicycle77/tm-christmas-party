@@ -1,5 +1,6 @@
 import { get, ref } from "firebase/database";
 import { db } from "./firebase";
+import { ownDoors } from "./games/advent/data";
 import { asParts, sorted } from "./scoreboard/tasks";
 import type { PartyRules, ScoreboardTask, Session, TaskGame, TaskPart, TaskUnit } from "./types";
 
@@ -42,6 +43,8 @@ export interface Setup {
   /** Like a task, but with no id and no winner: every party has one and it's played only on a tie. */
   tiebreaker?: Omit<SetupTask, "id">;
   secretTasks?: string[];
+  /** The advent calendar's doors the host wrote themselves, by number ("5"). The rest are the app's own. */
+  adventDoors?: Record<string, string>;
   /** The light's trigger and mode. Never whether it's switched on: a new party's light starts off. */
   light?: { trigger?: string; mode?: "smiles" | "all" };
   /** The Taskmaster rules, only where they differ from the standard words (`{}` is the standard rules; "" is none). */
@@ -67,8 +70,8 @@ const taskOf = (t: ScoreboardTask): Omit<SetupTask, "id"> => ({
   ...(t.checkin && { checkin: true as const }),
 });
 
-/** The setup file's content for a party. `secretTasks` is the pool, which lives outside the session. */
-export function buildSetup(session: Session, secretTasks: string[]): Setup {
+/** The setup file's content for a party. `secretTasks` is the pool and `adventDoors` the host's own doors, which live outside the session. */
+export function buildSetup(session: Session, secretTasks: string[], adventDoors: Record<string, string> = {}): Setup {
   const board = session.scoreboard;
   const tb = board?.tiebreaker;
   const tiebreaker = tb && taskOf({ order: 0, name: tb.name, description: tb.description, song: tb.song, type: tb.type, text: tb.text, limit: tb.limit, parts: tb.parts });
@@ -80,6 +83,7 @@ export function buildSetup(session: Session, secretTasks: string[]): Setup {
     tasks: sorted(board?.tasks).map(([id, t]) => ({ id, ...taskOf(t) })),
     ...(tiebreaker && Object.keys(tiebreaker).length > 0 && { tiebreaker }),
     ...(secretTasks.length > 0 && { secretTasks }),
+    ...(Object.keys(adventDoors).length > 0 && { adventDoors }),
     ...((trigger || mode) && { light: { ...(trigger && { trigger }), ...(mode && { mode }) } }),
     rules: { ...session.rules },
   };
@@ -95,7 +99,8 @@ export const setupFileName = (session: Session, code: string) =>
  */
 export async function exportSetup(code: string, session: Session): Promise<void> {
   const pool = ((await get(ref(db(), `secretTasks/${code}/pool`))).val() ?? {}) as Record<string, string>;
-  const setup = buildSetup(session, Object.values(pool));
+  const doors = ownDoors((await get(ref(db(), `adventDoors/${code}`))).val());
+  const setup = buildSetup(session, Object.values(pool), doors);
   const name = setupFileName(session, code);
   const file = new File([JSON.stringify(setup, null, 2) + "\n"], name, { type: "application/json" });
   if (navigator.canShare?.({ files: [file] })) {
