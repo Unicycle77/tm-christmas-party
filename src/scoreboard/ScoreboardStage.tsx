@@ -91,7 +91,7 @@ export function ScoreboardStage({ board, players, hats, jumpers }: {
 
   return (
     <div className="scoreboard-stage">
-      <div className="scoreboard-main" style={{ transform: `scale(${m})`, left: (box.w - wm * m) / 2 }}>
+      <div className={Object.keys(jumpers ?? {}).length ? "scoreboard-main sb-dressed" : "scoreboard-main"} style={{ transform: `scale(${m})`, left: (box.w - wm * m) / 2 }}>
         {/* The original adds the last contestant first, so each one overlaps the next to its left. */}
         {[...ids].reverse().map((id) => {
           const i = order.indexOf(id);

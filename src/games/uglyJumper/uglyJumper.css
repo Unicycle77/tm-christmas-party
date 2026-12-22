@@ -47,14 +47,17 @@
 @keyframes uj-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 @keyframes uj-in { from { opacity: 0; transform: translateY(2vh); } }
 
+/* Worn, here and on the scoreboard: the neckline just inside the bottom of the frame's opening, as headshots are cropped at the
+   neck. The hem hangs 0.47 of the frame's width below it. */
+.uj-svg.uj-worn, .scoreboard-stage .sb-jumper { position: absolute; width: 84%; left: 8%; top: 79%; }
 /* a headshot in the scoreboard's frame (205 by 250, 33 of it frame each side), `--uj` wide, in a jumper */
 .uj-dressed { position: relative; width: var(--uj); aspect-ratio: 205 / 250; filter: drop-shadow(0 1.2vh 1vh #0008); }
 .uj-dressed > img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .uj-face { position: absolute; inset: 13.2% 16.1%; background-color: #fff; background-repeat: no-repeat; }
-.uj-svg.uj-worn { position: absolute; width: 84%; left: 8%; top: 56%; filter: drop-shadow(0 0.5vh 0.5vh #0008); animation: uj-drop 0.9s 0.8s cubic-bezier(0.3, 1.3, 0.5, 1) backwards; }
+.uj-svg.uj-worn { filter: drop-shadow(0 0.5vh 0.5vh #0008); animation: uj-drop 0.9s 0.8s cubic-bezier(0.3, 1.3, 0.5, 1) backwards; }
 @keyframes uj-drop { from { opacity: 0; transform: translateY(-70vh) rotate(-14deg); } }
 /* clear of the hem, which hangs below the frame */
-.uj-stage .uj-model figcaption { margin-top: calc(var(--uj) * 0.2); }
+.uj-stage .uj-model figcaption { margin-top: calc(var(--uj) * 0.49); }
 
 .uj-everyone { display: grid; gap: 2.4vh 3vw; justify-content: center; }
 .uj-everyone .uj-model { gap: 1vh; animation: uj-in 0.6s ease-out backwards; animation-delay: calc(var(--i) * 0.15s); }
@@ -63,7 +66,10 @@
 .uj-stage .uj-model.most .name { box-shadow: 0 0 0 4px var(--gold-bright), 0 0 32px var(--gold); }
 
 /* the scoreboard: on their frame for the rest of the night, swaying with it, under any paper hat and behind the seal */
-.scoreboard-stage .sb-jumper { position: absolute; z-index: 1; width: 84%; left: 8%; top: 56%; filter: drop-shadow(3px 5px 3px rgba(0, 0, 0, 0.45)); }
+.scoreboard-stage .sb-jumper { z-index: 1; filter: drop-shadow(3px 5px 3px rgba(0, 0, 0, 0.45)); }
+/* once anyone wears one, every seal drops 58px to clear the hems, and the board grows by as much to stay centred */
+.scoreboard-main.sb-dressed { height: 471px; }
+.scoreboard-stage .sb-dressed .sb-frame-container { margin-bottom: 83px; }
 
 @media (prefers-reduced-motion: reduce) {
   .uj-walk, .uj-walk .uj-svg, .uj-walk figcaption, .uj-stage figcaption .hate, .uj-svg.uj-worn, .uj-everyone .uj-model { animation: none; }

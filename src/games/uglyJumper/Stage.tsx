@@ -30,7 +30,7 @@ export function Stage({ session, display }: { code: string; session: Session; di
     <main className="stage uj-stage">
       <Runway />
       {worn ? (
-        <figure key={`${look.wearer}-on`} className="uj-model" style={{ "--uj": "min(50vh, 60vw)" } as CSSProperties}>
+        <figure key={`${look.wearer}-on`} className="uj-model" style={{ "--uj": "min(41vh, 60vw)" } as CSSProperties}>
           <Dressed contestant={session.scoreboard?.contestants?.[look.wearer]} knitted={look.knit} />
           <figcaption><span className="name">{nameOf(session, look.wearer)}</span>{hated(look)}</figcaption>
         </figure>
@@ -55,8 +55,8 @@ function Everyone({ session, looks }: { session: Session; looks: Look[] }) {
   const cols = n <= 4 ? n : n <= 12 ? Math.ceil(n / 2) : Math.ceil(n / 3);
   const rows = Math.ceil(n / cols);
   const most = Math.max(...looks.map((l) => l.hate ?? 0));
-  // As wide as fits: a frame and the hem below it are 1.42 times as tall as wide, and each needs room for two paper labels.
-  const size = `min(${84 / cols - 3}vw, ${(84 / rows - 11) / 1.42}vh)`;
+  // As wide as fits: a frame and the hem below it are 1.69 times as tall as wide, and each needs room for two paper labels.
+  const size = `min(${84 / cols - 3}vw, ${(84 / rows - 11) / 1.69}vh)`;
   return (
     <main className="stage uj-stage">
       <div className="uj-everyone" style={{ "--uj": size, gridTemplateColumns: `repeat(${cols}, auto)` } as CSSProperties}>

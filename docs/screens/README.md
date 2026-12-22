@@ -432,9 +432,10 @@ Ugly jumper (backlog task 6), from the ABCD party's Christmas night with Ugly ju
 | `ugly-jumper-guest-wearing.jpg` | Mei's phone once Greg's jumper is on Mei: "You're wearing Greg's jumper.", "Your jumper for tonight", "How much do you hate it?", 1 ("I'd wear it again") to 5 ("Burn it") with 4 pressed in, gold "Hate it 4 out of 5" (party ABCD, 2026-12-22) |
 | `ugly-jumper-guest-hated.jpg` | After sending it: "You hate it 4 out of 5. 1 thing left to do." and the "✓ Hated" stamp (party ABCD, 2026-12-22) |
 | `ugly-jumper-main-walk.jpg` | The TV: Greg's jumper at the front of the runway, one sleeve never knitted, "Knitted by Greg", "UGLY JUMPER · 2 of 6" (party ABCD, 2026-12-22) |
-| `ugly-jumper-main-worn.jpg` | "▶ Put it on Mei": Mei's headshot in the gold frame in Greg's jumper, "Hated 4 out of 5" under the name (party ABCD, 2026-12-22) |
+| `ugly-jumper-main-worn.jpg` | "▶ Put it on Mei": Mei's headshot in the gold frame, the neck of Greg's jumper at the bottom of it, "Hated 4 out of 5" under the name (party ABCD, 2026-12-22) |
 | `ugly-jumper-main-everyone.jpg` | "Show everyone": all six in the jumper they were given, "by Alex · hated 2" and so on, Tom's (on Alex) most hated and ringed in gold, "UGLY JUMPER · most hated wins" (party ABCD, 2026-12-22) |
-| `ugly-jumper-main-scores.jpg` | The scoreboard afterwards: every headshot still in its jumper, Mei's with Christmas cracker's gold hat too (party ABCD, 2026-12-22) |
+| `ugly-jumper-main-scores.jpg` | The scoreboard afterwards: every headshot still in its jumper, Mei's with Christmas cracker's gold hat too, the seals lower to clear the hems (party ABCD, 2026-12-22) |
+| `ugly-jumper-main-before-after.jpg` | Where a worn jumper sits, before (left: over the mouth of a headshot cropped at the neck) and after (right: its neck at the bottom of the portrait), on the runway, everyone and the scoreboard (party ABCD, 2026-12-22) |
 | `ugly-jumper-host-clock.jpg` | The host's task page while they knit: the clock at 1:52, "End now: send everyone's", Alex "✓ Submitted" (party ABCD, 2026-12-22) |
 | `ugly-jumper-host-done.jpg` | Time's up: "the task, 6 of 6 submitted", gold "▶ Start the runway", "Each jumper goes to the next guest on your list." (party ABCD, 2026-12-22) |
 | `ugly-jumper-host-worn.jpg` | Mei just dressed: "On the big screen: Mei in Greg's jumper", gold "▶ Send out Mei's", Greg's "waiting for Mei", the ones to come dimmed, Alex's 2 already on Points (party ABCD, 2026-12-22) |
