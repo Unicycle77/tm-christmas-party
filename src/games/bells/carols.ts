@@ -69,7 +69,7 @@ export const CAROLS: Carol[] = [
   // Not a carol, and still in copyright (1994), unlike the rest: only the title's own eight notes.
   {
     id: "alliwant", name: "All I Want for Christmas Is You", beat: 0.34,
-    line: line(["All", "B4", 1], ["I", "A4", 1], ["want", "G4", 1], ["for", "E4", 1], ["Christ-", "D#4", 2], ["mas", "A4", 1], ["is", "B4", 1], ["you", "G4", 4]),
+    line: line(["All", "B4", 1], ["I", "A4", 1], ["want", "G4", 1], ["for", "E4", 1], ["Christ-", "D#4", 1], ["mas", "A4", 2], ["is", "B4", 1], ["you", "G4", 4]),
   },
 ];
 
