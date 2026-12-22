@@ -39,6 +39,8 @@ export async function resetScores(code: string, session: Session, guests: boolea
     "games/uglyJumper/looks": null,
     // The twelve days' song: the photos stay (they're the guests' entries, like Photos'), and can be changed again.
     "games/twelveDays/sing": null,
+    // Every door of the advent calendar shuts, with its photos (what's behind them is setup, outside the session, and stays).
+    "games/advent": null,
     // Rudolph's harder round goes back to off, and his herd is forgotten.
     "games/rudolph/turned": null,
     "games/rudolph/herd": null,

@@ -464,3 +464,31 @@ Pin the nose on Rudolph (backlog task 9), from the ABCD party with it as task 6 
 | `rudolph-host-noses.jpg` | The noses on: gold "🔴 Light his nose", "Closest first · 5, 4, 3, 2, 1 on Points", each guest's inches, place and points, Tom "Never tapped" and DQ (party ABCD, 2026-12-22) |
 | `rudolph-host-lit.jpg` | His nose lit: the button pressed in, the same list, Points filled in (party ABCD, 2026-12-22) |
 | `rudolph-host-locked.jpg` | The same page on the completed party: "· 🔒 locked" after the list's line and on Points (party ABCD, 2026-12-22) |
+
+Advent calendar (backlog task 8), from the ABCD party with it as task 8 of 8, drawn by `docs/guest-shots/advent.ts` (the photos by `docs/guest-shots/advent/draw.py`; Alex and Greg win two doors each, Mei and Priya one, Sam sent nothing for door 5). The two sitting-out screens have a seventh guest, Nina, because it takes seven:
+
+| File | What it shows |
+|---|---|
+| `advent-guest-before.jpg` | Mei's phone once the task is on: "It's task time. The doors open soon.", "Six doors, one at a time" (party ABCD, 2026-12-22) |
+| `advent-guest-open.jpg` | The first door: "Your door is open.", door 5 swung open on "Something in the fridge wearing a scarf.", gold "📷 Take the photo", "Next door in 2:58" (party ABCD, 2026-12-22) |
+| `advent-guest-sent.jpg` | "Photo sent.", Mei's photo under the door, a paper "📷 Take another", "You can change it until the next door opens." (party ABCD, 2026-12-22) |
+| `advent-guest-out.jpg` | A seventh guest, Nina, sitting a round out: "Have a rest", "Your next door in 2:58" (party ABCD, 2026-12-22) |
+| `advent-guest-judging.jpg` | The judging: "Time's up. Watch the big screen.", "You sent 6 of 6 photos", "They're judged without names, so don't give yours away." (party ABCD, 2026-12-22) |
+| `advent-main-before.jpg` | The TV before the bells: the tree with its six card doors shut, the star dull, "Six doors. Three minutes each." (party ABCD, 2026-12-22) |
+| `advent-main-open.jpg` | The doors open: everyone's face at the door they're at, "Your door is open", "Look at your phone.", "Next door in 2:58", never a prompt (party ABCD, 2026-12-22) |
+| `advent-main-out.jpg` | The same with seven playing: "Sitting out: Nina" (party ABCD, 2026-12-22) |
+| `advent-main-prompt.jpg` | Door 5 opened for judging: its prompt on paper, big (party ABCD, 2026-12-22) |
+| `advent-main-photo.jpg` | Its photos one at a time in the gold frame, by letter: "C · Something in the fridge wearing a scarf." (party ABCD, 2026-12-22) |
+| `advent-main-judging.jpg` | All five together, A to E, no names (party ABCD, 2026-12-22) |
+| `advent-main-named.jpg` | The host has picked: the names are up, Alex's ringed in gold, and Sam's place says "Nothing." (party ABCD, 2026-12-22) |
+| `advent-main-winner.jpg` | Alex's photo in the tree: "Alex wins door 5", "Doors won" so far (party ABCD, 2026-12-22) |
+| `advent-main-final.jpg` | Door 6 is in and the star is lit: "Priya wins door 6", "Doors won, final count", Alex and Greg in gold (party ABCD, 2026-12-22) |
+| `advent-host-before.jpg` | The host's page before the doors open: gold "Show the task", the task's words, paper "▶ Open the doors", "6 doors, 3 minutes each: 18 minutes." (party ABCD, 2026-12-22) |
+| `advent-host-open.jpg` | "Round 1 of 6, 2:58 left", "⏸ Pause", who's at which door, Greg's and Tom's "✓ in", "Stop here and judge" (party ABCD, 2026-12-22) |
+| `advent-host-between.jpg` | Between doors: gold "Open door 6", the five already judged with "look again" (party ABCD, 2026-12-22) |
+| `advent-host-photo.jpg` | A photo at a time: C, big, gold "Next photo", "← The one before" (party ABCD, 2026-12-22) |
+| `advent-host-judge.jpg` | All five by letter, C tapped, gold "✓ C wins door 5", "Then the names go up. One guest sent nothing." (party ABCD, 2026-12-22) |
+| `advent-host-named.jpg` | The names are up: gold "Put Alex's in the tree", "Sent nothing: Sam", "Pick again" (party ABCD, 2026-12-22) |
+| `advent-host-final.jpg` | "★ Every door is judged. The points are below", a point a door filled in on Points (party ABCD, 2026-12-22) |
+| `advent-host-locked.jpg` | The same page on the completed party, "Start again…" tapped: "The party is completed, so the doors stay as they are." (party ABCD, 2026-12-22) |
+| `advent-host-plan.jpg` | Plan the party: "🚪 Advent doors · 6 prompts, ready" open, rewording door 4 (party ABCD, 2026-12-22) |

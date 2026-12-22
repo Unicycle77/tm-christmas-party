@@ -8,6 +8,7 @@ import { Screen, screenState } from "./Screen";
 import { StageLight } from "./light/StageLight";
 import { StageGate } from "./StageGate";
 import { PinStep } from "./HostPin";
+import { DoorBells } from "./games/advent/DoorBells";
 import { RoundCloser } from "./games/RoundCloser";
 import { JoinError, PinNeededError, checkResume, createSession, ensureSignedIn, resumeSession, resumeWithPin, store, useSession, useUid, watchHost } from "./session";
 
@@ -172,6 +173,8 @@ export function MainScreen() {
         : <StageGate code={code} session={session} onRaised={() => setRaised(true)} onEnd={end} />}
       {/* A drawing round ends on time whatever is up, even behind the curtain or the setup gate. */}
       <RoundCloser code={code} session={session} />
+      {/* The advent calendar's bells, as its doors open. */}
+      {raised && <DoorBells session={session} />}
       {raised && <ClockSongStarter code={code} session={session} />}
       {raised && <StingDriver code={code} session={session} />}
       {/* The light, when the host starts it here: out of sight, whatever is on screen. */}

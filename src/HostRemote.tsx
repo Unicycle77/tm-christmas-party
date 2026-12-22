@@ -232,7 +232,7 @@ export function GameControls({ code, session, quiet, head }: { code: string; ses
   // Games the host runs (Box): no entries to collect, and the game lays out its own setup.
   if (!status) {
     return game.headInLobby ? <game.HostLobby code={code} session={session} display={display} head={head} />
-      : <>{head}<game.HostLobby code={code} session={session} display={display} /></>;
+      : <>{head}<game.HostLobby code={code} session={session} display={display} quiet={quiet} /></>;
   }
 
   const collecting = display.step === "list";

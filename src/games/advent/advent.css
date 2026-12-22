@@ -1,0 +1,80 @@
+/* ---- Advent calendar (games/advent): the tree of doors, the open door on a phone, and the judging ---- */
+.card-0 { background: var(--burgundy); color: var(--gold-bright); }
+.card-1 { background: var(--paper); color: var(--burgundy); }
+.card-2 { background: var(--gold); color: var(--burgundy-deep); }
+.card-3 { background: var(--stamp-red); color: var(--paper); }
+
+/* the TV: the tree on the left, sized by the screen's height, and what to do on the right */
+.stage.tree-stage { grid-template-columns: 1fr 34vw; place-items: center stretch; gap: 3vw; padding: 0 5vw 0 4vw; box-sizing: border-box; }
+.tree { --u: min(1vh, 0.56vw); height: calc(88 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.tree-star { width: calc(9 * var(--u)); height: calc(9 * var(--u)); margin-bottom: calc(-1.2 * var(--u)); z-index: 2; fill: #6d5a2c; stroke: var(--gold-dark); stroke-width: 1.4; stroke-linejoin: round; }
+.tree-star.lit { fill: var(--gold-bright); stroke: var(--gold-edge); filter: drop-shadow(0 0 calc(3 * var(--u)) var(--gold-bright)); animation: star-lit 1.2s 0.4s backwards; }
+@keyframes star-lit { from { fill: #6d5a2c; filter: none; transform: scale(0.6) rotate(-40deg); } }
+.tree-row { display: flex; gap: calc(1.8 * var(--u)); padding: calc(1.4 * var(--u)); margin-top: -3px; background: linear-gradient(var(--wood), var(--wood-dark)); border: 3px solid var(--gold); border-radius: 4px; box-shadow: 0 1vh 2.4vh #000a; }
+.tree-trunk { width: calc(15 * var(--u)); height: calc(7 * var(--u)); background: linear-gradient(90deg, var(--wood-dark), var(--wood), var(--wood-dark)); border: 3px solid var(--gold); border-top: 0; }
+.tree .door { position: relative; width: calc(24 * var(--u)); height: calc(21 * var(--u)); display: grid; place-items: center; overflow: hidden; border-radius: 2px; font-family: var(--typewriter); background: #1a0f08; box-shadow: inset 0 2px 6px #000; }
+/* a shut door: coloured card, scored down its hinge, with a thumb cut on the other side */
+.tree .door.shut { font-size: calc(11 * var(--u)); line-height: 1; box-shadow: 0 2px 6px #0009, inset 4px 0 0 #0003; }
+.tree .door.card-0 { background: var(--burgundy); }
+.tree .door.card-1 { background: var(--paper); }
+.tree .door.card-2 { background: var(--gold); }
+.tree .door.card-3 { background: var(--stamp-red); }
+.tree .door.shut::after { content: ""; position: absolute; right: 0; top: 50%; width: calc(1.8 * var(--u)); height: calc(3.6 * var(--u)); transform: translateY(-50%); border-radius: 100% 0 0 100% / 50%; background: #0005; }
+.tree .door img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: 50% 25%; border: 0; border-radius: 0; }
+.tree .door:not(.shut) { animation: door-in 0.7s cubic-bezier(0.3, 0.1, 0.2, 1) backwards; transform-origin: left; }
+@keyframes door-in { from { transform: perspective(60vh) rotateY(-85deg); } }
+.door-n { position: absolute; left: 0; top: 0; background: var(--paper); color: var(--burgundy); font-size: calc(4.6 * var(--u)); line-height: 1; padding: calc(0.8 * var(--u)) calc(1.2 * var(--u)); }
+.door-who { position: absolute; inset: auto 0 0; background: var(--paper); color: var(--ink); font-size: calc(3.6 * var(--u)); line-height: 1.15; padding: calc(0.6 * var(--u)) calc(0.6 * var(--u)); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.door-empty { color: var(--muted); font-size: calc(3.4 * var(--u)); }
+.tree .door.fresh { z-index: 3; outline: 4px solid var(--gold-bright); box-shadow: 0 0 7vh 1.4vh var(--gold-bright); }
+.fresh .door-who { background: var(--gold-gradient); }
+.tree-side h1 { font-size: clamp(2.2rem, 9vmin, 6rem); line-height: 1.1; margin: 0 0 3vh; overflow-wrap: anywhere; }
+.tree-side p { font: clamp(1.3rem, 5.2vmin, 3.4rem) / 1.35 var(--typewriter); margin: 0 0 5vh; }
+.tree-side h2 { font-size: clamp(1.1rem, 3.4vmin, 2.3rem); margin: 0 0 1vh; }
+.tree-side .tree-clock { font-size: clamp(3rem, 13vmin, 8.6rem); line-height: 1.1; color: var(--gold-bright); margin: 0 0 3vh; }
+.tree-side .tree-out { font-size: clamp(1rem, 3.2vmin, 2.1rem); color: var(--muted); margin: 0; }
+.tree-side ul { list-style: none; margin: 2vh 0 0; padding: 0; display: grid; gap: 1.2vh; }
+.tree-side li { display: flex; justify-content: space-between; gap: 1vw; background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.8vh 1.2vw; font: clamp(1.1rem, 4vmin, 2.7rem) / 1.2 var(--typewriter); }
+.tree-side li.most { background: var(--gold-gradient); border-color: var(--gold-edge); }
+
+/* judging: the prompt on paper with its door's number, and the photos, whole, never cropped */
+.door-prompt { margin: 0; display: flex; align-items: center; gap: 2vw; max-width: 90vw; box-sizing: border-box; background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 1.2vh 2.4vw 1.2vh 1.2vh; font: clamp(1.4rem, 5vmin, 3.2rem) / 1.2 var(--typewriter); box-shadow: 0 1vh 2.4vh #000a; }
+.door-prompt b { flex: none; font-weight: normal; font-size: 1.2em; line-height: 1; padding: 1.4vh 2vh; box-shadow: inset 4px 0 0 #0003, inset 0 0 0 1px #0003; }
+.door-prompt.big { font-size: clamp(2rem, 8.5vmin, 5.6rem); max-width: 80vw; padding: 5vh 5vw 5vh 5vh; gap: 4vw; }
+.stage.judging-stage { grid-template-rows: auto minmax(0, 1fr); gap: 2.4vh; padding: 3vh 3vw; box-sizing: border-box; }
+.judging { list-style: none; margin: 0; padding: 0; width: 100%; height: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 2vh; }
+.judging li { --h: calc((76vh - (var(--rows) - 1) * 2vh) / var(--rows)); height: var(--h); width: min(calc((92vw - (var(--cols) - 1) * 2vh) / var(--cols)), calc(var(--h) * 1.25)); box-sizing: border-box; display: grid; grid-template-rows: minmax(0, 1fr) auto; border: 0.7vh solid var(--gold); background: #1a0f08; box-shadow: 0 1vh 2.4vh #000a; }
+.judging li > div { display: grid; place-items: center; min-height: 0; position: relative; }
+.judging img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; border: 0; border-radius: 0; }
+.judging span { font: clamp(1rem, 3.2vmin, 2rem) var(--typewriter); color: var(--muted); }
+.judging p { margin: 0; background: var(--paper); color: var(--ink); font: clamp(1.1rem, 3.6vmin, 2.3rem) / 1.1 var(--typewriter); text-align: center; padding: 0.7vh; }
+.judging li.won { border-color: var(--gold-bright); box-shadow: 0 0 5vh 1vh var(--gold-bright); z-index: 1; }
+.judging li.won p { background: var(--gold-gradient); }
+
+/* the guest's phone: a door swung open on its prompt, paper in a dark hole, the back of the door folded out past its hinge at the left */
+.open-door { --leaf: 2.6rem; position: relative; display: grid; align-items: center; min-height: 9rem; padding: 1rem; box-sizing: border-box; width: calc(100% - var(--leaf)); margin: 0.9rem 0 0.9rem var(--leaf); background: #1a0f08; border: 3px solid var(--gold); border-radius: 3px; perspective: 100rem; }
+.open-door-leaf { position: absolute; left: -3px; top: 0; bottom: 0; width: 100%; display: grid; place-items: center; transform-origin: left; transform: rotateY(-91deg); box-shadow: inset 0 0 0 1px #0004, inset 0 0 0 100vmax #0003; animation: door-swing 0.9s cubic-bezier(0.3, 0.1, 0.2, 1) backwards; pointer-events: none; transform-style: preserve-3d; }
+.open-door-leaf b { font-family: var(--typewriter); font-weight: normal; font-size: 5rem; line-height: 1; backface-visibility: hidden; }
+.guest-card .open-door-task { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--typewriter); font-size: 1.25rem; line-height: 1.35; padding: 0.9rem; overflow-wrap: anywhere; }
+@keyframes door-swing { from { transform: rotateY(0); } }
+.guest-card .door-next { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--typewriter); border-top: 1px dashed var(--gold-dark); padding-top: 0.7rem; margin-top: 0.5rem; }
+.door-next b { font-weight: normal; font-size: 1.6rem; color: var(--burgundy); }
+
+/* the host remote */
+.host-doors { display: grid; gap: 0.7rem; }
+.host-doors > p, .host-doors > h2 { margin: 0; }
+.host-doors .door-behind { background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.7rem 0.9rem; font-family: var(--typewriter); font-size: 1.1rem; line-height: 1.35; }
+.door-behind b { display: block; color: var(--burgundy); font-weight: normal; font-size: 0.85rem; }
+.door-one { margin: 0; border: 3px solid var(--gold); background: #000; }
+.door-one img { display: block; width: 100%; max-height: 45vh; object-fit: contain; border: 0; border-radius: 0; }
+.door-one figcaption { background: var(--paper); color: var(--ink); font: 1.4rem / 1 var(--typewriter); text-align: center; padding: 0.4rem; }
+.door-photos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.door-photos button { display: block; width: 100%; padding: 0; overflow: hidden; border-radius: 3px; opacity: 1; box-shadow: none; }
+.door-photos img { display: block; width: 100%; height: 6.4rem; max-height: none; object-fit: contain; background: #1a0f08; border: 0; border-radius: 0; }
+.door-photos span { display: block; font: 1.3rem / 1 var(--typewriter); padding: 0.4rem; }
+.door-photos button.on { border-color: var(--gold-bright); outline: 3px solid var(--gold-bright); }
+.door-photos .on span { background: var(--gold-gradient); }
+.doors-list b { flex: none; width: 1.6rem; font-family: var(--typewriter); font-weight: normal; color: var(--gold); }
+.doors-list .task-edit { flex: 1; }
+
+@media (prefers-reduced-motion: reduce) { .open-door-leaf, .tree .door:not(.shut), .tree-star.lit { animation: none; } }

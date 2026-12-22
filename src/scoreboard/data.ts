@@ -1,5 +1,6 @@
 import { push, ref, remove, set, update } from "firebase/database";
 import { db, storage } from "../firebase";
+import { adventDefaults } from "../games/advent/doors";
 import { gingerbreadDefaults } from "../games/gingerbread/data";
 import { twelveDaysDefaults } from "../games/twelveDays/data";
 import { DEFAULT_WORDS } from "../games/secretTasks/data";
@@ -85,7 +86,7 @@ export async function setHeadshotCrop(code: string, id: string, crop: HeadshotCr
 export async function addTask(code: string, board: Scoreboard | undefined, task: { name: string; description?: string } | { game: TaskGame }) {
   const key = push(at(code, "tasks")).key!;
   const entry: ScoreboardTask = "game" in task
-    ? { order: nextOrder(board?.tasks), game: task.game, ...(task.game === "secretTasks" && DEFAULT_WORDS), ...(task.game === "snowflake" && snowflakeDefaults()), ...(task.game === "gingerbread" && gingerbreadDefaults()), ...(task.game === "twelveDays" && twelveDaysDefaults()), ...(task.game === "uglyJumper" && uglyJumperDefaults()), ...(task.game === "rudolph" && rudolphDefaults()) }
+    ? { order: nextOrder(board?.tasks), game: task.game, ...(task.game === "secretTasks" && DEFAULT_WORDS), ...(task.game === "snowflake" && snowflakeDefaults()), ...(task.game === "gingerbread" && gingerbreadDefaults()), ...(task.game === "twelveDays" && twelveDaysDefaults()), ...(task.game === "uglyJumper" && uglyJumperDefaults()), ...(task.game === "rudolph" && rudolphDefaults()), ...(task.game === "advent" && adventDefaults()) }
     : { order: nextOrder(board?.tasks), name: task.name.trim(), ...(task.description?.trim() ? { description: task.description.trim() } : {}) };
   await set(at(code, `tasks/${key}`), entry);
   return key;

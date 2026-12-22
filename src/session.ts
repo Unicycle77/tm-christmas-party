@@ -259,6 +259,12 @@ export async function allowMove(code: string, session: Session, to: string) {
   // The twelve days: their days and their photos of them.
   carry("games/twelveDays/dealt", session.games?.twelveDays?.dealt?.[from]);
   carry("games/twelveDays/media", session.games?.twelveDays?.media?.[from]);
+  // Advent calendar: which door they're at when, their photos, and their letter and wins in the judging.
+  const advent = session.games?.advent;
+  carry("games/advent/turns", advent?.turns?.[from]);
+  carry("games/advent/media", advent?.media?.[from]);
+  for (const [door, uids] of Object.entries(advent?.lineup ?? {})) if (uids.includes(from)) u[`games/advent/lineup/${door}`] = uids.map((id) => (id === from ? to : id));
+  for (const [door, uid] of Object.entries(advent?.won ?? {})) if (uid === from) u[`games/advent/won/${door}`] = to;
   if (session.display?.uid === from) u["display/uid"] = to;
   // Mid-cracker, their end goes with them (their counts and hat are by contestant, so they stay theirs anyway).
   const cracker = session.games?.cracker?.round;
@@ -438,6 +444,8 @@ export const removePlayer = async (code: string, uid: string) => {
     remove(ref(db(), `secretTasks/${code}/assigned/${uid}`)),
     remove(ref(db(), `secretTasks/${code}/seen/${uid}`)),
     remove(ref(db(), `sessions/${code}/games/bells/played/${uid}`)),
+    remove(ref(db(), `sessions/${code}/games/advent/turns/${uid}`)),
+    remove(ref(db(), `sessions/${code}/games/advent/media/${uid}`)),
     // Their days of Christmas go back to nobody, for the host to deal again.
     remove(ref(db(), `sessions/${code}/games/twelveDays/media/${uid}`)),
     remove(ref(db(), `sessions/${code}/games/twelveDays/dealt/${uid}`)),

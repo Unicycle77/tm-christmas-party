@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { GAMES } from "../games";
+import { DoorsSetup } from "../games/advent/DoorsSetup";
 import { PileSetup, usePileCount } from "../games/secretTasks/TaskPile";
 import { PartySummary } from "../PartySetup";
 import { removePlayer, useUid } from "../session";
@@ -38,6 +39,7 @@ export function PlanParty({ code, session, onBack, onEdit, onCrop }: {
       <Contestants code={code} session={session} board={board} contestants={sorted(board?.contestants)} onCrop={onCrop} locked={locked} onBack={onBack} />
       <RulesSetup code={code} session={session} />
       <Envelopes code={code} />
+      <DoorsSetup code={code} session={session} />
       <PrintGroup code={code} session={session} />
       <SetupFile code={code} session={session} />
     </div>

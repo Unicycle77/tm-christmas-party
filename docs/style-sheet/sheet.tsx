@@ -29,6 +29,7 @@ import { WOOLS, knit } from "../../src/games/uglyJumper/knit";
 import { Pens } from "../../src/drawing/Pens";
 import { KNITTED } from "../guest-shots/ugly-jumper";
 import { RudolphPoster } from "../../src/games/rudolph/Rudolph";
+import { Tree } from "../../src/games/advent/Tree";
 
 const noop = () => {};
 // Mei's photo from the ABCD party's Photos task (the most festive thing in the room).
@@ -437,6 +438,19 @@ function Sheet() {
               <div className="rn-tag right won"><span className="name">Priya</span><span className="length">0.3 in off</span><span className="five">5</span></div>
             </div>
             <Cap>The poster (<code>RudolphPoster</code>): nine reindeer, eight with black noses and Rudolph with none, for three seconds; the dark, with only the guest's own nose, after the tap; and on the stage, a guest's smaller red nose pinned on, Rudolph's own lit, with a gold string to a paper tag (<code>.rn-tag</code>), the closest with the gold 5</Cap>
+          </Sec>
+          <Sec title="Advent calendar" note="phone · stage">
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, alignItems: "center" }}>
+              <div style={{ zoom: 0.33, display: "grid", justifyItems: "center" }}>
+                <Tree lit inside={(n) => n === 4 ? { name: "Alex", photo: "/docs/guest-shots/advent/door4.jpg" } : n === 5 ? { name: "Alex", photo: "/docs/guest-shots/advent/door5-alex.jpg", fresh: true } : undefined} />
+              </div>
+              <div className="slot guest-card">
+                <div className="open-door"><span className="open-door-leaf card-1" aria-hidden="true"><b>5</b></span><p className="open-door-task">Something in the fridge wearing a scarf.</p></div>
+                <p className="door-next"><span>Next door in</span><b>2:58</b></p>
+              </div>
+            </div>
+            <p className="door-prompt" style={{ fontSize: "1.1rem", gap: 14, padding: "8px 16px 8px 8px", boxShadow: "none" }}><b className="card-1" style={{ padding: "8px 12px" }}>5</b><span>Something in the fridge wearing a scarf.</span></p>
+            <Cap>The tree (<code>Tree</code>): shut card doors, open ones with a photo and a paper name, the one just won in gold, and the star, lit with the last door. On the phone the door swings open on its prompt (<code>.open-door</code>) over the countdown. A door's prompt on the stage (<code>.door-prompt</code>) sits above its photos, which carry letters until the host picks</Cap>
           </Sec>
           <Sec title="The twelve days" note="phone · stage">
             <div className="td-sheet">

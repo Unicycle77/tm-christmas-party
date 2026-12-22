@@ -271,6 +271,46 @@
               ".validate": false
             }
           },
+          "advent": {
+            ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+            "startedAt": { ".validate": "newData.isNumber()" },
+            "heldAt": { ".validate": "newData.isNumber()" },
+            "finished": { ".validate": "newData.val() === true" },
+            "rounds": { ".validate": "newData.isNumber() && newData.val() >= 6 && newData.val() <= 200" },
+            "turns": {
+              "$uid": {
+                "$door": { ".validate": "$door.matches(/^door[1-6]$/) && newData.isNumber() && newData.val() >= 0 && newData.val() < 200" }
+              }
+            },
+            "media": {
+              "$uid": {
+                "$door": {
+                  ".write": "auth != null && auth.uid === $uid && newData.exists() && !root.child('sessions').child($code).child('scoreboard').child('locked').isNumber() && !root.child('sessions').child($code).child('games').child('advent').child('finished').exists() && root.child('sessions').child($code).child('games').child('advent').child('turns').child($uid).child($door).isNumber() && (root.child('sessions').child($code).child('games').child('advent').child('heldAt').isNumber() ? root.child('sessions').child($code).child('games').child('advent').child('heldAt').val() : now) >= root.child('sessions').child($code).child('games').child('advent').child('startedAt').val() + root.child('sessions').child($code).child('games').child('advent').child('turns').child($uid).child($door).val() * 180000 && (root.child('sessions').child($code).child('games').child('advent').child('heldAt').isNumber() ? root.child('sessions').child($code).child('games').child('advent').child('heldAt').val() : now) < root.child('sessions').child($code).child('games').child('advent').child('startedAt').val() + (root.child('sessions').child($code).child('games').child('advent').child('turns').child($uid).child($door).val() + 1) * 180000 + 20000",
+                  ".validate": "$door.matches(/^door[1-6]$/) && newData.isString() && newData.val().length < 2000"
+                }
+              }
+            },
+            "prompts": {
+              "$door": { ".validate": "$door.matches(/^door[1-6]$/) && newData.isString() && newData.val().length > 0 && newData.val().length <= 200" }
+            },
+            "lineup": {
+              "$door": {
+                ".validate": "$door.matches(/^door[1-6]$/)",
+                "$i": { ".validate": "newData.isString() && newData.val().length <= 100" }
+              }
+            },
+            "won": {
+              "$door": { ".validate": "$door.matches(/^door[1-6]$/) && newData.isString() && newData.val().length <= 100" }
+            },
+            "view": {
+              ".validate": "newData.hasChildren(['door', 'at'])",
+              "door": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 6" },
+              "at": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+              "$other": { ".validate": false }
+            },
+            "last": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 6" },
+            "$other": { ".validate": false }
+          },
           "twelveDays": {
             "dealt": {
               ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
@@ -483,7 +523,7 @@
         },
         "game": {
           ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
-          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize' || newData.val() === 'snowflake' || newData.val() === 'bells' || newData.val() === 'gingerbread' || newData.val() === 'cracker' || newData.val() === 'twelveDays' || newData.val() === 'uglyJumper' || newData.val() === 'rudolph'"
+          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize' || newData.val() === 'snowflake' || newData.val() === 'bells' || newData.val() === 'gingerbread' || newData.val() === 'cracker' || newData.val() === 'twelveDays' || newData.val() === 'uglyJumper' || newData.val() === 'rudolph' || newData.val() === 'advent'"
         },
         "jukebox": {
           "tracks": {
@@ -839,6 +879,16 @@
         },
         "$other": {
           ".validate": false
+        }
+      }
+    },
+    "adventDoors": {
+      "$code": {
+        ".read": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+        ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+        "$door": {
+          ".read": "auth != null && root.child('sessions').child($code).child('games').child('advent').child('turns').child(auth.uid).child($door).isNumber() && (root.child('sessions').child($code).child('games').child('advent').child('heldAt').isNumber() ? root.child('sessions').child($code).child('games').child('advent').child('heldAt').val() : now) >= root.child('sessions').child($code).child('games').child('advent').child('startedAt').val() + root.child('sessions').child($code).child('games').child('advent').child('turns').child(auth.uid).child($door).val() * 180000",
+          ".validate": "$door.matches(/^door[1-6]$/) && newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
         }
       }
     },

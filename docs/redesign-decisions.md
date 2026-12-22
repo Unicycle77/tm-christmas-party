@@ -660,3 +660,25 @@ Backlog idea 3 ("Two guests, one cracker. Pull."). Built straight from the backl
 | Lock | On a completed party the host's buttons explain instead (`LockedLine`), and the rules refuse a guest's pull. | |
 
 Not done yet: the download zip's scoreboard picture doesn't draw the hats.
+
+## Advent calendar
+
+Backlog task 8, built on 2026-12-22 after a pair-design session: Claude proposed, Jeffrey shaped. The backlog had it running all night with a race for each door; it became a task of its own. The screens are `advent-*` in [docs/screens](screens/README.md).
+
+| Moment | Decision | Rejected, and why |
+|---|---|---|
+| Shape | One self-contained task: six doors in the shape of a Christmas tree, a new one every three minutes, 18 minutes in all (Jeffrey). | Twenty-four doors all night, as the backlog had it. Twelve doors. |
+| Who gets which prompt | Everyone gets the same six prompts, in a different order, and no two people have the same one at once (Jeffrey). | One prompt for all: everybody would rush for the fridge (Jeffrey). |
+| Telling the room | The TV rings two handbells each round, whatever is up. | The host calling it out; the picture alone, which a phone in a pocket would miss. |
+| Where the prompt is | Only on the phone (Jeffrey). A guest can't read a door before it opens for them: the database refuses. | On the TV too: the first idea, dropped for the choke point. |
+| The TV as doors open | The tree with everyone's face at the door they're at, "Look at your phone." and the countdown. | One open door glowing on the tree: each player has a different door open (Jeffrey). |
+| The phone | The door swung open on its prompt, one gold "📷 Take the photo". It goes as soon as it's taken, and can be taken again until the next door opens. | A race for the first good photo: with three minutes there's time for a better one. |
+| When it's judged | Live, once every photo is in, a door at a time (Jeffrey): the prompt, the photos one by one, then all together. | Judging as they come in. Guest by guest: like for like is easier to compare. |
+| Names | The host judges without knowing whose photo is whose (Jeffrey): letters on the TV and the host's phone, shuffled for each door, until the pick. Who sent nothing shows only with the names, since it would be a clue. | Names from the start. |
+| Scoring | One winner a door, a point each, put on Points when the last door is judged. No photos: the door stays empty and nobody gets it. | Ranking every photo: 36 marks for six guests. One verdict at the end. |
+| The end | The winner's photo goes in the tree, and the star lights with the last door. | |
+| The prompts | Six built in, each doable in any house in three minutes; the host can reword any on Plan the party. | "The saddest decoration in the house": it could hurt the feelings of whoever's house it is (Jeffrey). Singing a carol to camera: it's just a photo, so "A Christmas carol, captured in one picture." (Jeffrey) |
+| More than six | At most six take photos at a time and the rest sit the round out (Jeffrey), with a round more for each extra guest, so everyone still opens all six. Late arrivals watch. | Two people at a door. |
+| Host's controls | Pause stops the clock on every screen. "Stop here and judge", "Start again…" and "Pick again" are Claude's additions, open to change. | |
+| At time | Four bells coming down, and photos taken as they ring still land for 20 seconds. Claude's additions. | |
+| Lock | On a completed party the doors, the winners and starting again explain instead, and no phone can send. | |
