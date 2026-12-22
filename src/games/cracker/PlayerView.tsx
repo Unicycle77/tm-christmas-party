@@ -4,7 +4,7 @@ import { useServerNow, useServerOffset } from "../../serverTime";
 import type { CrackerPull, CrackerRound, Session } from "../../types";
 import { CrackerBody, CrackerEnd, PaperHat } from "./Art";
 import { nameOf, roundOf, sendPull } from "./data";
-import { EARLY_REACH, WINDOW, pullAtOf } from "./pull";
+import { EARLY_REACH, pullAtOf, shutAtOf } from "./pull";
 import { phaseOf } from "./Stage";
 
 /**
@@ -30,11 +30,15 @@ function MyEnd({ code, uid, session, round, side, label }: {
   const pullAt = pullAtOf(round);
   const other = nameOf(session, side === "left" ? round.b : round.a);
   const mine = round.pulls?.[uid];
+  const theirs = round.pulls?.[side === "left" ? round.b : round.a];
   const [error, setError] = useState<string>();
   // How far the end is out, a share of the screen's width, while the finger's on it (then where it was let go).
   const [out, setOut] = useState(0);
   const drag = useRef<{ x: number; at?: number; reach: number; peakAt: number; sent: boolean }>();
   const serverNow = () => Date.now() + offset;
+
+  // The first of the two to move opens the window; until then Pull! just stays up.
+  const shutAt = () => pullAt === undefined ? undefined : shutAtOf(pullAt, drag.current?.at, theirs?.at);
 
   const send = (pull: CrackerPull) => {
     if (drag.current) drag.current.sent = true;
@@ -47,8 +51,9 @@ function MyEnd({ code, uid, session, round, side, label }: {
   };
   // The window shuts with the finger still down: what it reached by then is the pull.
   useEffect(() => {
-    if (pullAt === undefined || mine) return;
-    const t = window.setTimeout(finish, Math.max(0, pullAt + WINDOW - serverNow()));
+    const shut = shutAt();
+    if (shut === undefined || mine) return;
+    const t = window.setTimeout(finish, Math.max(0, shut - serverNow()));
     return () => window.clearTimeout(t);
   });
   // A buzz at Pull! where the phone can (not iPhones).
@@ -71,7 +76,8 @@ function MyEnd({ code, uid, session, round, side, label }: {
       if (reach > EARLY_REACH) send({ at: t, reach, peakAt: t, early: true });
       return;
     }
-    if (t > pullAt + WINDOW) return finish();
+    const shut = shutAt();
+    if (shut !== undefined && t > shut) return finish();
     if (reach > 0.02) d.at ??= t;
     if (reach > d.reach) { d.reach = reach; d.peakAt = t; }
   };

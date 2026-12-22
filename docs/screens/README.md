@@ -396,6 +396,7 @@ Christmas cracker (2026-12-21, task 7 of the ABCD Christmas party: Mei beat Priy
 | `cracker-guest-watch.jpg` | Sam's phone while the two pull: "Alex and Greg are pulling a cracker. Watch the big screen." and no card (party ABCD, 2026-12-21) |
 | `cracker-host-pick.jpg` | The task's page between crackers: "Who's pulling?", Alex then Greg picked, "Pick two who've pulled least", gold "🎄 Hand Alex and Greg the cracker"; "Crackers so far" (Mei 1 won of 1, Priya 0 won of 1) and the points, "Most crackers wins · counted from the pulls" (party ABCD, 2026-12-21) |
 | `cracker-host-hold.jpg` | The cracker handed over: "Alex × Greg", "Hands on their ends. Say Pull! when you're ready: the TV says it a moment later.", gold "Pull!" beside paper "Next two →" (party ABCD, 2026-12-21) |
+| `cracker-host-slow.jpg` | Pull! said 8 seconds ago and neither has moved: "Nobody's pulled yet. It waits until one of them does.", "Pull!" greyed beside paper "Next two →" (party ABCD, 2026-12-22) |
 | `cracker-host-won.jpg` | Greg's win: "Greg got the bigger half!", each pull ("Alex 71% of the way, 0.64 s after Pull!", "Greg 96% of the way, 0.48 s after Pull!"), "Greg has won 1 cracker, and wears the hat on the scoreboard. Most crackers wins.", gold "Next two →"; Greg on 1, 1st, in the points (party ABCD, 2026-12-21) |
 | `cracker-host-locked.jpg` | The locked party: the hand-over tapped, paper instead of gold, "🔒 The party is completed, so Christmas cracker stays as it ended. Unlock Christmas cracker to pull another." (party ABCD, 2026-12-21) |
 

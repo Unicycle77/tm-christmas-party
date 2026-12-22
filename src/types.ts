@@ -296,7 +296,7 @@ export interface MoveRequest {
 export interface CrackerPull {
   /** When their end first moved outwards. */
   at: number;
-  /** The furthest it got outwards, as a share of the phone's width (0 to 1), by the end of the pull's window. */
+  /** The furthest it got outwards, as a share of the phone's width (0 to 1), by the end of the pull's window (which the first pull opens). */
   reach: number;
   /** When it got there. */
   peakAt: number;
@@ -323,9 +323,9 @@ export interface CrackerRound {
   pulls?: Record<string, CrackerPull>;
   /**
    * How it ended, once decided: the winner (none if nobody won) and why. "stronger": the faster, longer pull; "early": the
-   * other one pulled before Pull!; "alone": only the winner pulled; "both-early" and "nobody" have no winner.
+   * other one pulled before Pull!; "alone": only the winner pulled; "both-early" has no winner. It waits for a pull, so it never ends with nobody pulling.
    */
-  result?: { winner?: string; why: "stronger" | "early" | "alone" | "both-early" | "nobody" };
+  result?: { winner?: string; why: "stronger" | "early" | "alone" | "both-early" };
 }
 
 /**

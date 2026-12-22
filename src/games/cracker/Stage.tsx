@@ -26,7 +26,6 @@ export function verdict(session: Session, round: CrackerRound): { head: string; 
   const loser = nameOf(session, r.winner === round.a ? round.b : round.a);
   switch (r.why) {
     case "both-early": return { head: "Both too soon!", how: "Nobody wins it. Pull it again." };
-    case "nobody": return { head: "Nobody pulled!", how: "Pull it again." };
     case "early": return { head: `${winner} got the bigger half!`, how: `Too soon, ${loser}.` };
     case "alone": return { head: `${winner} got the bigger half!`, how: `${loser} never pulled.` };
     default: return { head: `${winner} got the bigger half!` };
@@ -35,7 +34,7 @@ export function verdict(session: Session, round: CrackerRound): { head: string; 
 
 /**
  * Main screen: the two guests either end of one cracker. "Hands on your ends", then "Wait for it…" once the host has said
- * Pull!, then PULL! at the surprise moment, on every screen at once. When it's decided it snaps with a bang, the body
+ * Pull!, then PULL! at the surprise moment, on every screen at once, until one of them pulls. When it's decided it snaps with a bang, the body
  * going with the winner, and their half spills a paper hat, a joke and a tiny prize. The main screen (not an extra one)
  * is also a referee: it decides the cracker if the host remote hasn't (see `settle`).
  */
@@ -113,13 +112,15 @@ function useBang(round: CrackerRound | undefined, enabled: boolean) {
 
 /**
  * Backup controls for the main screen (the host phone does the same). Keys:
- *   P = Pull! (or pull it again)     N = next two
+ *   P = Pull! (or pull it again)     N = next two (not between Pull! and the snap: only the host phone, which asks
+ *                                        first, can take a cracker back mid-pull)
  */
 function StageControls({ code, round }: { code: string; round: CrackerRound | undefined }) {
   const visible = useStageBarVisible();
   const canPull = !!round && (round.armedAt === undefined || (!!round.result && !round.result.winner));
   const pull = () => { if (round && canPull) void (round.result ? pullAgain(code).then(() => sayPull(code)) : sayPull(code)); };
-  const next = () => { if (round) void putAway(code); };
+  const canNext = !!round && (round.armedAt === undefined || !!round.result);
+  const next = () => { if (canNext) void putAway(code); };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -136,7 +137,7 @@ function StageControls({ code, round }: { code: string; round: CrackerRound | un
   return (
     <GameBar>
       <button onClick={pull} disabled={!canPull} tabIndex={tab}>Pull!</button>
-      <button onClick={next} tabIndex={tab}>Next two →</button>
+      <button onClick={next} disabled={!canNext} tabIndex={tab}>Next two →</button>
     </GameBar>
   );
 }

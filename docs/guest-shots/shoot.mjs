@@ -224,10 +224,11 @@ const SHOTS = {
   "cracker-guest-pull": ["cracker-pull", "&who=alex"],
   "cracker-guest-won": ["cracker-won", "&who=greg"],
   "cracker-guest-watch": ["cracker-hold", "&who=sam"],
-  // the host's page: picking Alex then Greg; the cracker handed over; Greg's win with both pulls and the points under it;
+  // the host's page: picking Alex then Greg; the cracker handed over; Pull! said and neither has yet; Greg's win with both pulls and the points under it;
   // and the locked party's page, the hand-over tapped
   "cracker-host-pick": ["host-cracker-pick", "", async (p) => { await p.getByRole("button", { name: "Alex", exact: true }).click(); await p.getByRole("button", { name: "Greg", exact: true }).click(); await p.evaluate(() => window.scrollTo(0, 0)); }],
   "cracker-host-hold": ["host-cracker-hold"],
+  "cracker-host-slow": ["host-cracker-slow"],
   "cracker-host-won": ["host-cracker-won"],
   "cracker-host-locked": ["host-cracker-locked", "", async (p) => {
     await p.getByRole("button", { name: "Alex", exact: true }).click(); await p.getByRole("button", { name: "Greg", exact: true }).click();

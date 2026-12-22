@@ -493,7 +493,7 @@
                   ".validate": "newData.isString()"
                 },
                 "why": {
-                  ".validate": "newData.val() === 'stronger' || newData.val() === 'early' || newData.val() === 'alone' || newData.val() === 'both-early' || newData.val() === 'nobody'"
+                  ".validate": "newData.val() === 'stronger' || newData.val() === 'early' || newData.val() === 'alone' || newData.val() === 'both-early'"
                 },
                 "$other": {
                   ".validate": false
