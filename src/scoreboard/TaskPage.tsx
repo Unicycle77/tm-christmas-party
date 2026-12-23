@@ -13,8 +13,10 @@ import { contestantsOf, pickNext, startFromTask, takeTurns, useClock } from "../
 import { limitsOf, timeLabel } from "../clock/timesIn";
 import { useServerOffset } from "../serverTime";
 import { ReplayStrip } from "./ReplayStrip";
-import type { Session } from "../types";
+import type { GameId, Session } from "../types";
 import { lockedAt, lowerCurtain, setTiebreakerWinner, showOnPhones, showTaskText, startSting, startTask, takeDownPhones } from "./data";
+import { scoresLanded } from "../games/uglyJumper/data";
+import { useServerNow } from "../serverTime";
 import { Points } from "./Points";
 import { LockedLine, TaskLockContext, type TaskLock } from "./partyLock";
 import { activeTaskId, list, scored, titleOf } from "./tasks";
@@ -44,6 +46,15 @@ export async function beginTask(code: string, session: Session, id: string) {
   if ((task.transition || task.transitionImage || task.transitionVideo) && session.jukebox?.open) {
     await startSting(code, id, session.jukebox.state?.playing === true);
   }
+}
+
+/**
+ * Puts a game on off the run of show. A drawing task's round from before is settled first, as Start does on the run of show:
+ * left as it was, its clock could never start again. A completed party keeps what it has.
+ */
+async function playAdHoc(code: string, session: Session, game: GameId) {
+  if (isDrawGame(game) && lockedAt(session.scoreboard) === undefined) await ROUNDS[game]?.settleOldRound(code, session, !wipeDrawings(session, game));
+  await setGame(code, game);
 }
 
 const isDrawGame = (g: string): g is DrawGame => (DRAW_GAMES as readonly string[]).includes(g);
@@ -243,7 +254,7 @@ export function TaskPage({ code, session, id, onBack }: {
   return (
     <TaskLockContext.Provider value={lock}>
       <section className="remote task-page">
-        {game ? <GameControls code={code} session={session} quiet={textFirst} head={top} /> : top}
+        {game ? <GameControls code={code} session={session} quiet={textFirst} head={top} onDone={onBack} /> : top}
         <Points code={code} session={session} board={board} onScreen={session.display?.step === "scoreboard"} id={id} onDone={onBack} />
       </section>
     </TaskLockContext.Provider>
@@ -257,6 +268,8 @@ export function TaskPage({ code, session, id, onBack }: {
 export function AdHocPage({ code, session, onBack }: { code: string; session: Session; onBack: () => void }) {
   const game = activeGame(session);
   const listed = activeTaskId(session);
+  const now = useServerNow(session.game === "uglyJumper" && session.display?.step === "runway");
+  const end = () => void setGame(code, null);
   const top = (
     <>
       <button className="link back" onClick={onBack}>← Run of show</button>
@@ -273,15 +286,16 @@ export function AdHocPage({ code, session, onBack }: { code: string; session: Se
       <section className="remote task-page">
         {top}
         <div className="steps">
-          {PICKER_GAMES.map((g) => <button key={g.id} onClick={() => void setGame(code, g.id)}>{g.name}</button>)}
+          {PICKER_GAMES.map((g) => <button key={g.id} onClick={() => void playAdHoc(code, session, g.id)}>{g.name}</button>)}
         </div>
       </section>
     );
   }
   return (
     <section className="remote task-page">
-      <GameControls code={code} session={session} head={top} />
-      <button className="link" onClick={() => void setGame(code, null)}>End {game.name}</button>
+      <GameControls code={code} session={session} head={top} onDone={end} />
+      {/* Not under Ugly jumper's own gold "Done", which does the same. */}
+      {!scoresLanded(session, now) && <button className="link" onClick={end}>End {game.name}</button>}
     </section>
   );
 }

@@ -474,7 +474,7 @@ if (shot.startsWith("host-gb-")) localStorage.setItem("ba.hostTab", JSON.stringi
 // Christmas cracker's shots open on its task page, task 7.
 if (shot.startsWith("host-cracker")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t7" }));
 // Ugly jumper's and The twelve days' host shots too.
-if (shot.startsWith("host-uj-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
+if (shot.startsWith("host-uj-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: shot === "host-uj-adhoc" ? "adhoc" : "t6" }));
 if (shot.startsWith("host-td-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
 // Rudolph's host shots as well.
 if (shot.startsWith("host-rn-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));

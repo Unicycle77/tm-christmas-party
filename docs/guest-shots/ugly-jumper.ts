@@ -76,7 +76,10 @@ const HATED: Record<string, number> = { alex: 2, greg: 4, mei: 3, priya: 3, sam:
  * - `uj-before`, `uj-knitting`, `uj-sent`, `host-uj-clock`: the clock not started, then 68 seconds in.
  * - `host-uj-done`: time's up, the runway not started.
  * - `tv-uj-walk`: Greg's, second down the runway. `tv-uj-worn`, `uj-wearing`, `host-uj-worn`: Mei is in it.
- * - `tv-uj-everyone`, `host-uj-everyone`, `tv-uj-scores`, `uj-hated`, `host-uj-locked`: everyone's dressed, every hate in.
+ * - `tv-uj-everyone`, `host-uj-everyone`, `uj-hated`: everyone's dressed, every hate in, the scores still to go up.
+ *   `host-uj-waiting`: Mei hasn't scored Greg's.
+ * - `tv-uj-landed`, `host-uj-landed`, `host-uj-locked`: the scores are up. `host-uj-adhoc`: the same, off the run of show.
+ * - `tv-uj-scores`: the scoreboard after.
  */
 export function uglyJumperShot(shot: string, tasks: Record<string, unknown>, session: Record<string, unknown>, ids: string[]) {
   const now = Date.now();
@@ -106,17 +109,19 @@ export function uglyJumperShot(shot: string, tasks: Record<string, unknown>, ses
   const looks: Record<string, JumperLook> = dealJumpers(session as unknown as Session);
   round.looks = looks;
   const partway = shot === "tv-uj-walk" || shot === "tv-uj-worn" || shot === "uj-wearing" || shot === "host-uj-worn";
+  const landed = ["tv-uj-landed", "host-uj-landed", "host-uj-locked", "host-uj-adhoc", "tv-uj-scores"].includes(shot);
   const given: Record<string, number> = {};
   for (const l of Object.values(looks)) {
     if (partway && l.order > (shot === "tv-uj-walk" ? 0 : 1)) continue;
     l.on = true;
     if (partway && l.order === 1 && shot !== "tv-uj-worn") continue;
-    l.hate = given[l.by] = HATED[l.by]!;
-    l.counted = true;
+    if (shot === "host-uj-waiting" && l.order === 1) continue;
+    l.hate = HATED[l.by]!;
+    if (landed) { given[l.by] = l.hate; l.counted = true; }
   }
-  task.given = given;
-  task.scores = given;
-  session.display = shot === "tv-uj-scores" ? { step: "scoreboard" } : { step: "runway", out: partway ? (shot === "tv-uj-walk" ? 2 : 3) : 12 };
+  if (landed) { task.given = given; task.scores = given; }
+  if (shot === "host-uj-adhoc") delete tasks.t6;
+  session.display = shot === "tv-uj-scores" ? { step: "scoreboard" } : { step: "runway", out: partway ? (shot === "tv-uj-walk" ? 2 : 3) : landed ? 13 : 12, ...(landed ? { revealAt: now - 60_000 } : {}) };
   if (shot === "tv-uj-scores") {
     (session.scoreboard as Record<string, unknown>).shown = { t6: given };
     games.cracker = { hats: { mei: 2 } };

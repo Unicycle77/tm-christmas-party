@@ -610,7 +610,7 @@ Holiday backlog task 1, built on 2026-12-21 on Photos' upload and Secret Tasks' 
 
 ## Ugly jumper
 
-Holiday backlog task 6, built on 2026-12-22 on the drawing round. Designed from the backlog's pitch without a pair-design session, like the first five, so every row is a first choice, open to change on the PR.
+Holiday backlog task 6, built on 2026-12-22 on the drawing round. Designed from the backlog's pitch without a pair-design session, like the first five, so every row is a first choice, open to change on the PR, unless it's dated: the scores and the ending were designed with Jeffrey one moment at a time, after playing it.
 
 | Moment | Decision | Rejected, and why |
 |---|---|---|
@@ -622,8 +622,13 @@ Holiday backlog task 6, built on 2026-12-22 on the drawing round. Designed from 
 | The runway | Two taps a guest: the jumper walks down alone ("Knitted by Greg"), then "▶ Put it on Mei" drops it onto Mei's headshot. So the host can milk the pause. | Dressing them on a timer: the host can't talk over it. |
 | The rest of the night | The jumper stays on the wearer's scoreboard headshot, under any cracker hat. It's kept by contestant, so it survives a new phone or the designer leaving. Reset scores takes it off. | Changing the headshot photo itself: it couldn't come off again. |
 | Where a jumper sits | Its neckline at the bottom of the portrait, the body hanging below the frame, the same on the runway, everyone and the scoreboard. Jeffrey, 2026-12-22: headshots are likely to be neck up. The scoreboard's seals drop to clear the hems. | Over the bottom half of the portrait, as first built: it covered the mouth of a neck-up headshot. |
-| Scoring | The wearer's phone asks "How much do you hate it?", 1 to 5, once. That's the designer's points. The host remote enters it as it comes in; points the host gave first stay, and any can be changed on Points. The backlog offered the host or the wearer: this is both. | By place (5, 4, 3…): two people can hate two jumpers equally. |
-| Everyone | "Show everyone": all of them dressed on one screen, the most hated ringed in gold (ties share it). | The gold 5: more than one can have earned it. |
+| Scoring | The wearer's phone asks "How much do you hate it?", 1 to 5, once. That's the designer's points. The host remote enters it once the scores have landed on the TV (2026-12-22), or once the game is over if they were never shown; points the host gave first stay, and any can be changed on Points. The backlog offered the host or the wearer: this is both. | By place (5, 4, 3…): two people can hate two jumpers equally. |
+| The scores held back (2026-12-22) | Once a wearer scores, the TV stamps "✓ Hated", never the number. The host's phone doesn't say either, so the host finds out with the room (Jeffrey). | Each number on the TV as it's sent, as first built: nothing was left to reveal, and the room could work out the winner. |
+| Everyone (2026-12-22) | "Show everyone": all of them dressed on one screen, each under its knitter's name, the wearer's small under it. | The wearer's name big, as first built: the points are the knitter's, and the face says who's wearing it. |
+| The scores (2026-12-22) | "Show the scores" plays through from one tap at Snowflake's pace: least hated first, a pause, then the most hated in gold, its jumper and its knitter's name glowing (ties all land together). It can be shown again. | A gold ring round the wearer's face, as first built: it lit up the wrong person. |
+| Someone hasn't scored (2026-12-22) | The host sees who it's waiting for, and can go on without them. That jumper gets no number; one sent later still lands and counts. | |
+| The ending (2026-12-22) | Once the scores have landed, the host's gold button, still in the same place, is "Done": back to Run of show, or off the run of show "Done: end Ugly jumper". Points doesn't repeat it. | A small "End Ugly jumper" link under the list as the only way out off the run of show. |
+| Playing it again (2026-12-22) | "Your time starts now" clears the last go's points. Off the run of show, picking any drawing task again settles its old round as Start does, asking before drawings are wiped; left as it was, its clock could never start again. | |
 | Lock | On a completed party the clock, the runway's start and dressing explain instead, and a wearer's phone can't score. | |
 | The zip | Each guest's own jumper as a 1000-pixel PNG, "ugly jumper". The zip's scoreboard picture doesn't draw the jumpers, as it doesn't the hats. | |
 

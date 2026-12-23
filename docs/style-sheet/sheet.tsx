@@ -439,6 +439,12 @@ function Sheet() {
               <div style={{ "--uj": "150px", background: "#2a0807", padding: "16px 24px 86px" } as React.CSSProperties}><Dressed knitted={knit(KNITTED.alex!)} /></div>
             </div>
             <Cap>The jumper (<code>Jumper</code>): a V a stitch on a fixed outline, in five wools; a stitch nobody knitted is a loose net you can see through. Worn (<code>Dressed</code>): its neckline at the bottom of the headshot, its body hanging below the frame, on the runway and on the scoreboard all night. How much the wearer hates it (<code>.uj-hates</code>) is the designer's points</Cap>
+            <div className="uj-stage" style={{ display: "flex", justifyContent: "start", gap: 44, alignItems: "end", background: "#2a0807", padding: "30px 24px 20px" }}>
+              <figure><figcaption style={{ gap: 6 }}><span className="name" style={{ fontSize: 22 }}>Mei</span><div className="uj-sealed"><b className="stamp" style={{ fontSize: 20 }}>✓ Hated</b></div></figcaption></figure>
+              <figure><figcaption style={{ gap: 6 }}><div className="uj-tag"><span className="name" style={{ fontSize: 22 }}>Greg's</span><b className="uj-points" style={{ fontSize: 30 }}>4</b></div><span className="by" style={{ fontSize: 17 }}>worn by Mei</span></figcaption></figure>
+              <div className="uj-model most"><figure><figcaption style={{ marginTop: 0, gap: 6 }}><div className="uj-tag"><span className="name" style={{ fontSize: 22 }}>Tom's</span><b className="uj-points" style={{ fontSize: 46 }}>5</b></div><span className="by" style={{ fontSize: 17 }}>worn by Alex</span></figcaption></figure></div>
+            </div>
+            <Cap>On the stage: once the wearer has scored it, only their phone's own stamp (<code>.uj-sealed</code>). At the end the scores land on the knitters' names (<code>.uj-points</code>), the most hated last, bigger and gold</Cap>
           </Sec>
           <Sec title="Rudolph" note="phone · stage">
             <div className="rn-sheet">
