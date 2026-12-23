@@ -530,3 +530,22 @@ Secret Santa (backlog task 13), from the ABCD party with it as task 8 of 8, draw
 | `secret-santa-host-guess.jpg` | "Mei guessed Tom", gold "Was it Tom?", "← Change the order" (party ABCD, 2026-12-23) |
 | `secret-santa-host-results.jpg` | It's over: "Everyone knows who it was. The points are below", the points and bonus points filled in (party ABCD, 2026-12-23) |
 | `secret-santa-host-locked.jpg` | The same page on the completed party, "Start again…" tapped: "The party is completed, so the presents stay as they are." (party ABCD, 2026-12-23) |
+| `deck-tree-guest-given.jpg` | Mei's phone on their turn: "A brass bell", the tree as it leans on the TV, the bell in the corner, "Tap a hook." (party ABCD, 2026-12-23) |
+| `deck-tree-guest-hang.jpg` | The bell tried on a hook, glowing: "Tap another hook to move it.", gold "Let go" (party ABCD, 2026-12-23) |
+| `deck-tree-guest-pick.jpg` | It held, so Mei picks for Tom: "What does Tom hang next?", three pictures and no words, the candy cane picked, gold "Give it to Tom" (party ABCD, 2026-12-23) |
+| `deck-tree-guest-out.jpg` | Tom is out, and picks for Alex: "You're out. Take someone with you.", "If it tips the tree, you get a bonus point." (party ABCD, 2026-12-23) |
+| `deck-tree-guest-waiting.jpg` | Sam's phone while Mei is up: no card, "Mei is up. You're after Greg." (party ABCD, 2026-12-23) |
+| `deck-tree-main-hang.jpg` | The TV on Mei's turn: the bell glowing on the hook they're trying, and big beside the tree (party ABCD, 2026-12-23) |
+| `deck-tree-main-hurry.jpg` | The same with the host's "Hurry up": 7 seconds left (party ABCD, 2026-12-23) |
+| `deck-tree-main-swing.jpg` | Let go: the tree swings, and nobody knows yet (party ABCD, 2026-12-23) |
+| `deck-tree-main-held.jpg` | "It held." (party ABCD, 2026-12-23) |
+| `deck-tree-main-pick.jpg` | Between turns: "Tom's next", "Mei is choosing." (party ABCD, 2026-12-23) |
+| `deck-tree-main-going.jpg` | Tom's candy cane takes the tree over (party ABCD, 2026-12-23) |
+| `deck-tree-main-fell.jpg` | The fall: "Tom tipped it.", "A candy cane, solid iron", "Mei picked it." and "+1" (party ABCD, 2026-12-23) |
+| `deck-tree-main-fell-left.jpg` | The same when it falls to the left: the words are on the right (party ABCD, 2026-12-23) |
+| `deck-tree-main-won.jpg` | The end: Alex's portrait, "Alex wins.", "Last one standing." (party ABCD, 2026-12-23) |
+| `deck-tree-host-before.jpg` | The host's page before: gold "Show the task", the words, "Start", the playing order and "Shuffle again" (party ABCD, 2026-12-23) |
+| `deck-tree-host-hang.jpg` | Mei's turn: who gave it, paper "Hurry up", "Tree 1 of 5", who's up now and next (party ABCD, 2026-12-23) |
+| `deck-tree-host-fell.jpg` | After the fall: what it was, who picked it, gold "Stand it up again" (party ABCD, 2026-12-23) |
+| `deck-tree-host-won.jpg` | It's over: "Alex wins", the points and bonus points filled in (party ABCD, 2026-12-23) |
+| `deck-tree-host-locked.jpg` | The same page on the completed party, "Start again…" tapped: "The party is completed, so Deck the tree stays as it ended." (party ABCD, 2026-12-23) |

@@ -715,3 +715,29 @@ Backlog task 13, built on 2026-12-23 after a pair-design session: Claude propose
 | Lock | On a completed party the clock, the judging and the reveals explain instead, and no phone can send, unwrap or guess. | |
 
 Not done: the download zip's scoreboard picture doesn't draw the hat, as it doesn't draw the paper hats.
+
+## Deck the tree
+
+Backlog task 12, built on 2026-12-23 after a pair-design session: Claude proposed, Jeffrey shaped. The screens are `deck-tree-*` in [docs/screens](screens/README.md).
+
+| Moment | Decision | Rejected, and why |
+|---|---|---|
+| Weight | You guess it from the thing itself: a picture, and what it's made of (Jeffrey). | Bigger is heavier: the move is too obvious. Hidden: pure luck, so a crash is nobody's fault. |
+| What's hung | Ten pictures, each in three materials, so the same bell is brass one turn and papier-mâché the next. Only whoever hangs it reads which; not the picker, the TV or the host (Jeffrey). | Telling the picker. |
+| Who picks | The player before you picks yours from three pictures. The very first thing is dealt. | Picking your own; everything dealt. |
+| A turn | Tap a hook to try it, and the TV shows it there live (Jeffrey). "Let go" is final. One thing a hook; the further out, the more it leans. | Only a name on the TV until it's let go: a dead wait for everybody else. |
+| The fall | On the TV, a line at a time: "Tom tipped it.", what it was, "Mei picked it." Both are blamed (Jeffrey). It waits for the host's "Stand it up again". | Naming only whoever hung it. |
+| Out | You pick for those still in, in rotation, for the rest of the game. | Sitting it out. |
+| Bonus | +1 when your pick tips somebody, once a game at most. You go on picking, and being named, after that. | +1 every time, or up to 2 (see the sums). |
+| Points | 5 for the last one standing, then 4, 3, 2 and 1 by how long you lasted. | |
+| A slow turn | No clock until the host taps "Hurry up": ten seconds on the TV, then it's let go where it hovers, or on any free hook. A slow picker's is picked at random (Jeffrey). | A clock on every turn; no way to hurry anyone, so a dead phone stops the game. |
+| Order | Shuffled, and shown to the host before Start. After a fall, the player after the one who tipped it starts the next tree. | |
+| Length | About 15 minutes whatever the number: 30 or so turns for six to eight, 8 or 9 for two. Fewer trees are harder to tip, each tree is easier than the last, and every hang makes the tree less steady, so it always falls by the last hook. | |
+| Late or gone | Arrive after Start and you watch this one. The host can tap a name to take them out; leaving the party does the same. | |
+| Sound | A creak and a crash, made by the main screen. No files to find. | |
+| Host's controls | "Shuffle again", "End it here…" (whoever's still in shares first place) and the winner's screen are Claude's additions, open to change. | |
+| Lock | On a completed party the host's controls explain instead, and no phone can pick, hang or let go. | |
+
+**The bonus, in sums** (Jeffrey asked). 40,000 pretend games of six, average points from the first one out to the winner. One bonus at most: 2.0, 1.8, 2.6, 3.4, 4.2, 5.2, so lasting longer always pays but for the first two out, who are level near enough. Without the limit the first one out averages 3.1, more than the next two, and beats somebody who outlasted them for more points in 45% of games.
+
+**Where the lean comes from.** Weight times how far out the hook is, added up over the tree (`physics.ts`). A swing overshoots before it settles, so a thing hung on the light side can still take the tree over. To change what hangs on the tree, or how heavy it is, edit `things.ts`.

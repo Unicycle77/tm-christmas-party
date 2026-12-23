@@ -199,8 +199,9 @@ export function TaskPage({ code, session, id, onBack, onLight }: {
   const rows = !task.game && parts.length > 0;
   // Secret Tasks is the reveal: its words are on paper or the guests' phones already, so only Part 2 (the reveal's) can go up, never gold.
   const secret = task.game === "secretTasks";
-  // Once the advent calendar's doors are open, or Secret Santa's names are drawn, the host works fast from its controls, so its words make way for them.
-  const inPlay = playing && (task.game === "advent" || task.game === "secretSanta") && session.games?.[task.game]?.startedAt !== undefined;
+  // Once the advent calendar's doors are open, Secret Santa's names are drawn or the tree is up, the host works fast from its controls, so its words make way for them.
+  const inPlay = playing && (task.game === "advent" || task.game === "secretSanta") && session.games?.[task.game]?.startedAt !== undefined
+    || playing && task.game === "deckTree" && !!session.games?.deckTree?.round;
   const textFirst = !inPlay && !secret && !!task.text && !rows && !textSeen && !textOn;
   const startable = task.game && task.game !== "light" && !playing;
   const partyLocked = lockedAt(board) !== undefined;

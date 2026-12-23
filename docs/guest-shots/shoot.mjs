@@ -438,6 +438,27 @@ const SHOTS = {
   "secret-santa-host-guess": ["host-ss-guess"],
   "secret-santa-host-results": ["host-ss-results"],
   "secret-santa-host-locked": ["host-ss-locked", "", async (p) => { await p.getByRole("button", { name: "Start again…" }).click(); }],
+  // Deck the tree, from the ABCD party (docs/guest-shots/deck-tree.ts): Mei hangs a bell and picks Tom a candy cane, Tom tips the tree, and Alex wins.
+  "deck-tree-guest-given": ["dt-given", "&who=mei"],
+  "deck-tree-guest-hang": ["dt-hang", "&who=mei"],
+  "deck-tree-guest-pick": ["dt-pick", "&who=mei", (p) => p.getByRole("button", { name: "The cane" }).click()],
+  "deck-tree-guest-out": ["dt-out", "&who=tom", (p) => p.getByRole("button", { name: "The soldier" }).click()],
+  "deck-tree-guest-waiting": ["dt-hang", "&who=sam"],
+  "deck-tree-main-hang": ["tv-dt-hang"],
+  "deck-tree-main-hurry": ["tv-dt-hurry"],
+  // mid-swing, and mid-fall: with motion, on the stopped clock
+  "deck-tree-main-swing": ["tv-dt-swing", "&motion=1"],
+  "deck-tree-main-held": ["tv-dt-held", "&motion=1"],
+  "deck-tree-main-pick": ["tv-dt-pick"],
+  "deck-tree-main-going": ["tv-dt-going", "&motion=1"],
+  "deck-tree-main-fell": ["tv-dt-fell", "&motion=1"],
+  "deck-tree-main-fell-left": ["tv-dt-left", "&motion=1"],
+  "deck-tree-main-won": ["tv-dt-won"],
+  "deck-tree-host-before": ["host-dt-before"],
+  "deck-tree-host-hang": ["host-dt-hang"],
+  "deck-tree-host-fell": ["host-dt-fell"],
+  "deck-tree-host-won": ["host-dt-won"],
+  "deck-tree-host-locked": ["host-dt-locked", "", async (p) => { await p.getByRole("button", { name: "Start again…" }).click(); }],
 };
 // Drags a finger across the guest's folded wedge, through points in wedge units (0 to 1000 each way).
 async function cutOnPad(p, pts) {

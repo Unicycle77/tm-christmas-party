@@ -282,6 +282,16 @@ export async function allowMove(code: string, session: Session, to: string) {
   if (cracker?.a === from) u["games/cracker/round/a"] = to;
   if (cracker?.b === from) u["games/cracker/round/b"] = to;
   if (cracker?.pulls?.[from]) carry("games/cracker/round/pulls", cracker.pulls[from]);
+  // Deck the tree: their place in it, wherever they're named.
+  const deck = session.games?.deckTree?.round;
+  if (deck?.order.includes(from)) {
+    const swap = (id: string) => (id === from ? to : id), at = "games/deckTree/round";
+    u[`${at}/order`] = deck.order.map(swap);
+    if (deck.out) u[`${at}/out`] = deck.out.map(swap);
+    for (const part of ["hanger", "picker"] as const) if (deck[part] === from) u[`${at}/${part}`] = to;
+    for (const part of ["by", "picker"] as const) if (deck.fell?.[part] === from) u[`${at}/fell/${part}`] = to;
+    for (const part of ["gone", "bonus"] as const) carry(`${at}/${part}`, deck[part]?.[from]);
+  }
   // Ugly jumper: the looks go by contestant, so they stay theirs; only a guest who isn't on the scoreboard is in them by phone.
   const looks = session.games?.uglyJumper?.looks ?? {};
   for (const [wearer, l] of Object.entries(looks)) {

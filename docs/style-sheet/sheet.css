@@ -86,3 +86,7 @@
 .sf-stage.sf-sheet figcaption .name { font-size: 1rem; }
 .sf-sheet .sf-points { font-size: 1.2rem; }
 .sf-sheet .top.named .sf-points { font-size: 1.7rem; }
+/* Deck the tree, small: the tree leaning, and everything there is to hang on it. */
+.deck-sheet { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: center; }
+.deck-sheet-things { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 8px; }
+.deck-sheet-things svg { display: block; width: 100%; }

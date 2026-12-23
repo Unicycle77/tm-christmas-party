@@ -45,6 +45,8 @@ export async function resetScores(code: string, session: Session, guests: boolea
     "games/advent": null,
     // Secret Santa: every present, tag, guess and the hat (the draw, outside the session, goes below).
     "games/secretSanta": null,
+    // Deck the tree: the game, wherever it had got to (what everything was made of, outside the session, goes below).
+    "games/deckTree/round": null,
     // Rudolph's harder round goes back to off, and his herd is forgotten.
     "games/rudolph/turned": null,
     "games/rudolph/herd": null,
@@ -92,5 +94,7 @@ export async function resetScores(code: string, session: Session, guests: boolea
     remove(ref(db(), `bellsSecrets/${code}`)),
     // Who Secret Santa drew for whom.
     remove(ref(db(), `santaDraws/${code}`)),
+    // What everything on Deck the tree's trees was made of.
+    remove(ref(db(), `deckDeals/${code}`)),
   ]);
 }
