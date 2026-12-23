@@ -30,6 +30,8 @@ import { Pens } from "../../src/drawing/Pens";
 import { KNITTED } from "../guest-shots/ugly-jumper";
 import { RudolphPoster } from "../../src/games/rudolph/Rudolph";
 import { Tree } from "../../src/games/advent/Tree";
+import { GiftTag, Portrait, SantaHat } from "../../src/games/secretSanta/Parts";
+import { PAPERS, Present } from "../../src/games/secretSanta/Present";
 
 const noop = () => {};
 // Mei's photo from the ABCD party's Photos task (the most festive thing in the room).
@@ -37,6 +39,8 @@ const tree = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://w
 // A wide group shot cropped onto the person on the left, as on the crop page.
 const group = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 200 120"><rect width="200" height="120" fill="#3a2a1c"/>${[[40, "#8a7556"], [100, "#5a4a36"], [160, "#5a4a36"]].map(([x, c]) => `<circle cx="${x}" cy="46" r="17" fill="${c}"/><path d="M${+x - 34} 120 C${+x - 30} 88 ${+x - 15} 72 ${x} 72 C${+x + 15} 72 ${+x + 30} 88 ${+x + 34} 120 Z" fill="${c}"/>`).join("")}</svg>`)}`;
 const crop = { x: 0.05, y: 0.08, w: 0.27, h: 0.59 };
+/** Enough of a party for Secret Santa's portraits: Greg. */
+const SANTA = { players: { greg: { name: "Greg", joinedAt: 1, contestant: "greg" } }, scoreboard: { contestants: { greg: { name: "Greg", order: 1, photo: group, crop } } } } as unknown as Session;
 const headshotCrop = { left: "5%", top: "8%", width: "27%", height: "59%" };
 // A task's song strip, idle, playing and unable to play, drawn by the real component from a pretend jukebox.
 const jukebox = (playing: boolean, open = true) => ({
@@ -451,6 +455,18 @@ function Sheet() {
             </div>
             <p className="door-prompt" style={{ fontSize: "1.1rem", gap: 14, padding: "8px 16px 8px 8px", boxShadow: "none" }}><b className="card-1" style={{ padding: "8px 12px" }}>5</b><span>Something in the fridge wearing a scarf.</span></p>
             <Cap>The tree (<code>Tree</code>): shut card doors, open ones with a photo and a paper name, the one just won in gold, and the star, lit with the last door. On the phone the door swings open on its prompt (<code>.open-door</code>) over the countdown. A door's prompt on the stage (<code>.door-prompt</code>) sits above its photos, which carry letters until the host picks</Cap>
+          </Sec>
+          <Sec title="Secret Santa" note="phone · stage · scoreboard">
+            <div className="ss-sheet">
+              <div className="ss-sheet-papers">{PAPERS.map((p, i) => <Present key={p.name} paper={i} />)}</div>
+              <div className="slot guest-card"><GiftTag hand to="Mei" message="I saw this and thought of you." /></div>
+              <div className="ss-sheet-hung">
+                <Portrait session={SANTA} uid="greg" state="wrong" />
+                <Portrait session={SANTA} uid="greg" state="right" />
+                <Portrait session={SANTA} uid="greg"><SantaHat className="ss-hat" /></Portrait>
+              </div>
+            </div>
+            <Cap>Six wrapping papers (<code>Present</code>), in the order the presents are opened; the paper gift tag (<code>GiftTag</code>), its cut corners and hole on the left, 80 characters at most. A guest's framed headshot (<code>Portrait</code>): <code>wrong</code>, in shadow and hung crooked; <code>right</code>, glowing (it wobbles once); and the best Secret Santa's hat (<code>SantaHat</code>) on the right corner, since a paper crown has the left</Cap>
           </Sec>
           <Sec title="The twelve days" note="phone · stage">
             <div className="td-sheet">

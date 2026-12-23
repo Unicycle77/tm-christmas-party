@@ -686,3 +686,30 @@ Backlog task 8, built on 2026-12-22 after a pair-design session: Claude proposed
 | Host's controls | Pause stops the clock on every screen. "Stop here and judge", "Start again…" and "Pick again" are Claude's additions, open to change. | |
 | At time | Four bells coming down, and photos taken as they ring still land for 20 seconds. Claude's additions. | |
 | Lock | On a completed party the doors, the winners and starting again explain instead, and no phone can send. | |
+
+## Secret Santa
+
+Backlog task 13, built on 2026-12-23 after a pair-design session: Claude proposed, Jeffrey shaped. The backlog had it as Re-gift; it's a secret Santa gift exchange, so it's called that (Jeffrey). The screens are `secret-santa-*` in [docs/screens](screens/README.md).
+
+| Moment | Decision | Rejected, and why |
+|---|---|---|
+| The task | "Find the best present in this house for the person on your phone." Best, not worst (Jeffrey). | The worst present in the house, as the backlog had it. |
+| The draw | Names are drawn at random as the clock starts. Everybody gives one and gets one, never their own. | A chain down the guest list, as Ugly jumper does: anyone could work it out. |
+| Keeping it secret | The draw is outside the party's data, and each phone can read only its own line. A present is kept under whoever it's for. | |
+| The time | Three minutes for the hunt, the photo and the tag together. The host can change it in ✎. | |
+| The tag | Written straight onto the tag, 80 characters at most. "Wrap it" is final; at 0:00 a photo not yet wrapped goes as it is. | |
+| The TV meanwhile | The Christmas tree, a wrapped box landing under it for each present, and the clock. No names. | |
+| Unwrapping | One at a time, shuffled. The recipient reads the tag out loud and taps to unwrap it from their own phone (Jeffrey). The host has a quiet backup. | The host unwrapping them. |
+| The box | The hole and cut corners of the tag are on its left, the message is on the tag, and the box stays when it's open, in one of six papers, one of them with ducks (all Jeffrey). | The message under the box; the box vanishing. |
+| Guessing | After unwrapping, the recipient taps who they think it was (Jeffrey). It's final, and the TV doesn't show it. | Saying it out loud for the host to mark. |
+| When it's told | All the guesses are saved until after the judging, then shown one at a time by the host: a right one glows and wobbles, a wrong one goes into shadow, hangs crooked, and the real Santa hangs beside it (Jeffrey). | Telling after each present; the Santa owning up. |
+| Judging | All the presents together, no givers. The host taps the four best in order: 5, 4, 3, 2, and 1 for any other. Sent nothing: 0. A right guess is a bonus point. | Scoring each out of five as it's opened: the first has nothing to compare it to. |
+| The results | One screen: every Santa, their present and their points, and only there who the best Secret Santa is (Jeffrey). | Announcing the winner before the results. |
+| The hat | The best Secret Santa wears a Santa hat on the scoreboard for the rest of the night, on the right corner. Christmas cracker's paper crown moved to the left corner to make room (Jeffrey). | The crown in the middle. |
+| No present | The recipient unwraps an empty box ("There's nothing in it.") and still guesses who forgot them. | |
+| More than ten | The judging screen drops the messages, so the photos keep their size. Claude's addition. | |
+| Host's controls | "Stop the clock", "← Change the order" and "Start again…" are Claude's additions, open to change. | |
+| Late or gone | Arrive after the clock starts and you watch this one. Leave, and your present goes with you. | |
+| Lock | On a completed party the clock, the judging and the reveals explain instead, and no phone can send, unwrap or guess. | |
+
+Not done: the download zip's scoreboard picture doesn't draw the hat, as it doesn't draw the paper hats.

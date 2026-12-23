@@ -69,8 +69,8 @@
 .cracker-tally-head { margin: 0.4rem 0 0; color: var(--gold); font-family: var(--typewriter); }
 .cracker-tally li { display: flex; justify-content: space-between; padding: 0.55rem 0.2rem; font-family: var(--typewriter); }
 
-/* the scoreboard: the winner's paper hat sits on their frame for the rest of the night, swaying with it */
-.scoreboard-stage .sb-hat { position: absolute; z-index: 2; width: 62%; left: 19%; top: -46px; rotate: -10deg; filter: drop-shadow(4px 6px 3px rgba(0, 0, 0, 0.45)); }
+/* the scoreboard: the winner's paper hat sits on the left corner of their frame for the rest of the night, swaying with it (the right corner is for the best Secret Santa's hat) */
+.scoreboard-stage .sb-hat { position: absolute; z-index: 2; width: 62%; left: -13%; top: -42px; rotate: -16deg; filter: drop-shadow(4px 6px 3px rgba(0, 0, 0, 0.45)); }
 
 @media (prefers-reduced-motion: reduce) {
   .cracker-stage *, .cracker-phone, .cracker-phone * { animation: none !important; transition: none !important; }

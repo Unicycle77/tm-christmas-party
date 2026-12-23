@@ -1,5 +1,5 @@
 /** Every game a session can play. The players are shared; each game keeps its own submissions. */
-export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "snowflake", "bells", "gingerbread", "cracker", "twelveDays", "uglyJumper", "rudolph", "advent"] as const;
+export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "snowflake", "bells", "gingerbread", "cracker", "twelveDays", "uglyJumper", "rudolph", "advent", "secretSanta"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 /** What can be on the task list as an app game: a game, or the light (which runs all evening, so it's never started). */
 export type TaskGame = GameId | "light";
@@ -22,7 +22,9 @@ export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "ru
   /** Pin the nose on Rudolph: everyone's noses on the one poster. */
   | "noses"
   /** Advent calendar: the tree of doors, and each door's photos as they're judged. */
-  | "advent";
+  | "advent"
+  /** Secret Santa: the hunt, the presents, the guesses and the results. */
+  | "santa";
 
 export interface Display {
   uid?: string;
@@ -197,6 +199,45 @@ export interface AdventData {
   view?: { door: number; at: number };
   /** The door judged last, for the tree's "Alex wins door 5". */
   last?: number;
+}
+
+/** Secret Santa: a present, kept under whoever it's for. Who gave it is only in the draw (see `SantaData`). */
+export interface SantaPresent {
+  photo?: string;
+  /** What the gift tag says, 80 characters at most. */
+  message?: string;
+  /** When it was wrapped (database time): from then on it's final, and it's under the tree on the big screen. */
+  wrapped?: number;
+}
+
+/**
+ * Secret Santa: everyone draws a name as the clock starts and finds that guest a present. The draw itself is outside the session,
+ * at santaDraws/{code} (each phone can read only its own line), so nothing here says who gave what until the host's reveal puts it in `santas`.
+ */
+export interface SantaData {
+  startedAt?: number;
+  /** When the time is up (database time). The host can bring it forward. */
+  endsAt?: number;
+  /** Everyone whose name was drawn, in the order their presents are opened. */
+  order?: string[];
+  /** By whoever it's for. */
+  presents?: Record<string, SantaPresent>;
+  /** Whose present is on the big screen (or was, last). */
+  up?: string;
+  opened?: Record<string, true>;
+  /** Who each guest thinks their Santa is ("": the host skipped it). Not on the big screen until its reveal. */
+  guesses?: Record<string, string>;
+  /** All the presents are up together, to be judged. */
+  judging?: true;
+  /** The best presents, by whoever they're for, best first: four at most. */
+  ranking?: string[];
+  /** Whose guess is up, */
+  reveal?: string;
+  /** and who gave each present, once the room has been told. */
+  santas?: Record<string, string>;
+  results?: true;
+  /** The scoreboard contestant who gave the best present: they wear the Santa hat for the rest of the night. */
+  hat?: string;
 }
 
 /** Kept outside the session (at bellsSecrets/{code}) so only the host and the main screen can read it: each bell's note. */
@@ -599,6 +640,7 @@ export interface Session {
     cracker?: CrackerData;
     twelveDays?: TwelveDaysData;
     advent?: AdventData;
+    secretSanta?: SantaData;
     /** Ugly jumper: one jumper each, its stitches as page "p1", and who wears whose, by the wearer, once the runway starts. */
     uglyJumper?: DrawingData & { looks?: Record<string, JumperLook> };
     /** Pin the nose on Rudolph: each guest's one tap as page "p1" (a one-point stroke on the poster); `turned` is the harder round, phones upside down in the dark; `herd` is the round's seed for which of the nine reindeer is Rudolph and how they sit (see src/games/rudolph/poster.ts). */

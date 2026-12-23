@@ -48,7 +48,8 @@ export async function submitMedia(
   file: Blob,
   onProgress: (fraction: number) => void,
   // alreadySized: frames we already resized/encoded ourselves. signal: aborting it cancels the upload.
-  opts: { alreadySized?: boolean; signal?: AbortSignal } = {},
+  // publish: puts the URL somewhere other than the player's own entry (Secret Santa's present, kept under whoever it's for).
+  opts: { alreadySized?: boolean; signal?: AbortSignal; publish?: (url: string) => Promise<void> } = {},
 ): Promise<void> {
   const tooBig = kind === "video" ? videoTooBig(file) : undefined;
   if (tooBig) throw new Error(tooBig);
@@ -71,5 +72,6 @@ export async function submitMedia(
   }
   opts.signal?.throwIfAborted();
   const url = await getDownloadURL(task.snapshot.ref);
+  if (opts.publish) return opts.publish(url);
   await update(dbRef(db(), `sessions/${code}/games/${game}/media/${uid}`), { [kind]: url });
 }

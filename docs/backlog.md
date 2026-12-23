@@ -135,14 +135,14 @@ If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-ju
 - **Why it's Christmas:** decorating the tree.
 - **Effort:** L. It needs a simple physics model on the TV and a turn order across phones.
 
-### 13. Re-gift
-**Pitch:** You have two minutes to find the worst present in the house. Wrap it.
+### 13. Secret Santa ✓ built (2026-12-23)
+**Pitch:** Find the best present in this house for the person on your phone. They guess it was you.
 
-- **On the phone:** a photo of the gift, and a gift tag written for a guest the app picks.
-- **The reveal:** every gift sits wrapped under a tree on the TV; the host unwraps them one at a time and reads the tag.
-- **Scoring:** the host, or each recipient scores the gift they got.
-- **Why it's Christmas:** re-gifting, and the faces people make.
-- **Effort:** S. Photos with a tag, and a wrapped-present stage.
+- **On the phone:** as the clock starts, everyone draws a name. Photograph a present for them and write its gift tag, in three minutes.
+- **The reveal:** the presents are unwrapped one at a time on the TV. The recipient reads the tag out loud, unwraps it from their own phone and guesses who their Santa was. The guesses are shown at the end, right or wrong.
+- **Scoring:** the host puts the presents in order (5, 4, 3, 2, then 1), with a bonus point for guessing right. The best Secret Santa wears the hat on the scoreboard all night.
+- **Why it's Christmas:** a secret Santa gift exchange, with whatever is lying around.
+- **Effort:** M. Photos with a tag, a wrapped-present stage and a secret draw. It was pitched as Re-gift, the worst present in the house; see [the decisions](redesign-decisions.md#secret-santa).
 
 ## Small extras (not tasks)
 

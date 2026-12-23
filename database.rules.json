@@ -319,6 +319,47 @@
             "last": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 6" },
             "$other": { ".validate": false }
           },
+          "secretSanta": {
+            ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+            "startedAt": { ".validate": "newData.isNumber()" },
+            "endsAt": { ".validate": "newData.isNumber()" },
+            "order": {
+              "$i": { ".validate": "newData.isString() && newData.val().length <= 100" }
+            },
+            "presents": {
+              "$to": {
+                ".write": "auth != null && newData.exists() && !data.child('wrapped').exists() && root.child('santaDraws').child($code).child(auth.uid).val() === $to && !root.child('sessions').child($code).child('scoreboard').child('locked').isNumber() && !root.child('sessions').child($code).child('games').child('secretSanta').child('up').exists() && now < root.child('sessions').child($code).child('games').child('secretSanta').child('endsAt').val() + 20000",
+                "photo": { ".validate": "newData.isString() && newData.val().length < 2000" },
+                "message": { ".validate": "newData.isString() && newData.val().length <= 80" },
+                "wrapped": { ".validate": "newData.isNumber()" },
+                "$other": { ".validate": false }
+              }
+            },
+            "up": { ".validate": "newData.isString() && newData.val().length <= 100" },
+            "opened": {
+              "$uid": {
+                ".write": "auth != null && auth.uid === $uid && newData.exists() && !root.child('sessions').child($code).child('scoreboard').child('locked').isNumber() && root.child('sessions').child($code).child('games').child('secretSanta').child('up').val() === $uid",
+                ".validate": "newData.val() === true"
+              }
+            },
+            "guesses": {
+              "$uid": {
+                ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists() && !root.child('sessions').child($code).child('scoreboard').child('locked').isNumber() && root.child('sessions').child($code).child('games').child('secretSanta').child('up').val() === $uid && root.child('sessions').child($code).child('games').child('secretSanta').child('opened').child($uid).exists()",
+                ".validate": "newData.isString() && newData.val().length <= 100 && newData.val() !== $uid"
+              }
+            },
+            "judging": { ".validate": "newData.val() === true" },
+            "ranking": {
+              "$i": { ".validate": "newData.isString() && newData.val().length <= 100" }
+            },
+            "reveal": { ".validate": "newData.isString() && newData.val().length <= 100" },
+            "santas": {
+              "$to": { ".validate": "newData.isString() && newData.val().length <= 100" }
+            },
+            "results": { ".validate": "newData.val() === true" },
+            "hat": { ".validate": "newData.isString() && newData.val().length <= 100" },
+            "$other": { ".validate": false }
+          },
           "twelveDays": {
             "dealt": {
               ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
@@ -531,7 +572,7 @@
         },
         "game": {
           ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
-          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize' || newData.val() === 'snowflake' || newData.val() === 'bells' || newData.val() === 'gingerbread' || newData.val() === 'cracker' || newData.val() === 'twelveDays' || newData.val() === 'uglyJumper' || newData.val() === 'rudolph' || newData.val() === 'advent'"
+          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize' || newData.val() === 'snowflake' || newData.val() === 'bells' || newData.val() === 'gingerbread' || newData.val() === 'cracker' || newData.val() === 'twelveDays' || newData.val() === 'uglyJumper' || newData.val() === 'rudolph' || newData.val() === 'advent' || newData.val() === 'secretSanta'"
         },
         "jukebox": {
           "tracks": {
@@ -887,6 +928,16 @@
         },
         "$other": {
           ".validate": false
+        }
+      }
+    },
+    "santaDraws": {
+      "$code": {
+        ".read": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+        ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 100 && newData.val() !== $uid"
         }
       }
     },

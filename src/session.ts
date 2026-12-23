@@ -265,6 +265,17 @@ export async function allowMove(code: string, session: Session, to: string) {
   carry("games/advent/media", advent?.media?.[from]);
   for (const [door, uids] of Object.entries(advent?.lineup ?? {})) if (uids.includes(from)) u[`games/advent/lineup/${door}`] = uids.map((id) => (id === from ? to : id));
   for (const [door, uid] of Object.entries(advent?.won ?? {})) if (uid === from) u[`games/advent/won/${door}`] = to;
+  // Secret Santa: their present, guess and place in the unwrapping, wherever they're named, and their line of the draw (outside the session).
+  const santa = session.games?.secretSanta;
+  if (santa?.order?.includes(from)) {
+    const swap = (id: string) => (id === from ? to : id);
+    for (const part of ["presents", "opened", "guesses", "santas"] as const) carry(`games/secretSanta/${part}`, santa[part]?.[from]);
+    for (const part of ["guesses", "santas"] as const) for (const [id, who] of Object.entries(santa[part] ?? {})) if (who === from) u[`games/secretSanta/${part}/${swap(id)}`] = to;
+    for (const part of ["order", "ranking"] as const) if (santa[part]?.includes(from)) u[`games/secretSanta/${part}`] = santa[part]!.map(swap);
+    for (const part of ["up", "reveal"] as const) if (santa[part] === from) u[`games/secretSanta/${part}`] = to;
+    const draw = ((await get(ref(db(), `santaDraws/${code}`))).val() ?? {}) as Record<string, string>;
+    await set(ref(db(), `santaDraws/${code}`), Object.fromEntries(Object.entries(draw).map(([by, who]) => [swap(by), swap(who)])));
+  }
   if (session.display?.uid === from) u["display/uid"] = to;
   // Mid-cracker, their end goes with them (their counts and hat are by contestant, so they stay theirs anyway).
   const cracker = session.games?.cracker?.round;
@@ -435,6 +446,8 @@ export const removePlayer = async (code: string, uid: string) => {
   // On the guest list, they stay on the scoreboard (the host manages that), free to check in again.
   const guests = ((await get(ref(db(), `sessions/${code}/scoreboard/contestants`))).val() ?? {}) as Record<string, ScoreboardContestant>;
   const listed = Object.entries(guests).filter(([, c]) => c.uid === uid);
+  // Secret Santa: the present they gave goes, wherever it is (it's kept under whoever it's for), and so does their line of the draw.
+  const drew = (await get(ref(db(), `santaDraws/${code}/${uid}`))).val() as string | null;
   await Promise.all([
     ...listed.map(([id]) => remove(ref(db(), `sessions/${code}/scoreboard/contestants/${id}/uid`))),
     remove(ref(db(), `sessions/${code}/players/${uid}`)),
@@ -446,6 +459,8 @@ export const removePlayer = async (code: string, uid: string) => {
     remove(ref(db(), `sessions/${code}/games/bells/played/${uid}`)),
     remove(ref(db(), `sessions/${code}/games/advent/turns/${uid}`)),
     remove(ref(db(), `sessions/${code}/games/advent/media/${uid}`)),
+    ...(drew ? [remove(ref(db(), `sessions/${code}/games/secretSanta/presents/${drew}`)), remove(ref(db(), `santaDraws/${code}/${uid}`))] : []),
+    ...["presents", "opened", "guesses"].map((part) => remove(ref(db(), `sessions/${code}/games/secretSanta/${part}/${uid}`))),
     // Their days of Christmas go back to nobody, for the host to deal again.
     remove(ref(db(), `sessions/${code}/games/twelveDays/media/${uid}`)),
     remove(ref(db(), `sessions/${code}/games/twelveDays/dealt/${uid}`)),

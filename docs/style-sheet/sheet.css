@@ -68,3 +68,14 @@
 .rn-sheet .rn-tag { position: relative; justify-self: start; transform: none; }
 .rn-sheet .rn-tag .name { font-size: 1rem; } .rn-sheet .rn-tag .length { font-size: 0.85rem; }
 .rn-sheet .rn-tag .five { width: 2rem; margin-top: -1rem; font-size: 1.3rem; left: calc(100% + 8px); }
+/* Secret Santa, small: the papers three to a row, the phone's tag, and the three ways a portrait hangs. */
+.ss-sheet { display: grid; gap: 18px; }
+.ss-sheet-papers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.ss-sheet .ss-box { filter: drop-shadow(0 5px 5px #0008); }
+.ss-sheet .ss-tag.ss-hand { margin: 0; }
+.ss-sheet .slot { width: 340px; }
+.ss-sheet-hung { display: flex; gap: 40px; padding: 30px 10px 10px; }
+.ss-sheet-hung .ss-hung { --uj: 110px; }
+/* the stage's glow is in vh, and the sheet is thousands of pixels tall */
+.ss-sheet .ss-hung.right { filter: drop-shadow(0 0 5px var(--gold-bright)) drop-shadow(0 0 14px var(--gold)); }
+.ss-sheet .ss-hung.wrong { filter: brightness(0.38) saturate(0.55) drop-shadow(0 5px 4px #000c); }
