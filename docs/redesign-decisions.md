@@ -731,6 +731,7 @@ Backlog task 12, built on 2026-12-23 after a pair-design session: Claude propose
 | Who picks | The player before you picks yours from three pictures. The very first thing is dealt. | Picking your own; everything dealt. |
 | A turn | Tap a hook to try it, and the TV shows it there live (Jeffrey). "Let go" is final. One thing a hook; the further out, the more it leans. | Only a name on the TV until it's let go: a dead wait for everybody else. |
 | The fall | On the TV, a line at a time: "Tom tipped it.", what it was, "Mei picked it." Both are blamed (Jeffrey). It waits for the host's "Stand it up again". | Naming only whoever hung it. |
+| The swing | Every hang that holds swings the tree far enough to look lost, then settles where the weight really puts it. Changed after the first live game: Jeffrey found the tree "just jumped" unless it was falling. | A swing only as big as the change in lean: true to the weight, but half of them moved the tree 3° or less, so nobody was worried. |
 | Out | You pick for those still in, in rotation, for the rest of the game. | Sitting it out. |
 | Bonus | +1 when your pick tips somebody, once a game at most. You go on picking, and being named, after that. | +1 every time, or up to 2 (see the sums). |
 | Points | 5 for the last one standing, then 4, 3, 2 and 1 by how long you lasted. | |
