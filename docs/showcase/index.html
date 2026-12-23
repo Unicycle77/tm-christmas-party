@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Taskmaster does Christmas</title>
+<meta name="claude:search" content="A phone-sized brochure for a Taskmaster-style Christmas party app. An advent calendar tree of ten Christmas tasks with four presents under it: tap one to jump to how it's played, with its TV screen, two guests' phones and who wins. Red curtains, gold frames, typewriter lettering.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ten Christmas tasks on the tree, four more under it. Tap one to see how it's played.">
+<style>
+/* One phone-wide column on the curtain: the tree, then a screen per task. Colours and materials are the app's (docs/style-guide.md). */
+@font-face { font-family: "Typewriter"; src: url("img/veteran_typewriter-webfont.woff2") format("woff2"); font-display: swap; }
+:root {
+  color-scheme: dark;
+  --burgundy-deep: #2a0807; --gold: #d9b24c; --gold-bright: #f3d37a; --gold-dark: #8a6a1f; --gold-edge: #7a5a14;
+  --paper: #efe6d2; --ink: #2b1d12; --fg: #f6ecd6; --muted: #c9b48f; --wood: #9a6634; --wood-dark: #5e3a18;
+  --typewriter: "Typewriter", "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--fg); background: var(--burgundy-deep); font: 16px/1.4 system-ui, sans-serif; overflow-x: clip; }
+/* the curtain stays put while the page scrolls over it */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(20, 0, 0, .25), rgba(20, 0, 0, .45)), url("img/curtains.webp") center / cover no-repeat; }
+main { max-width: 430px; margin: 0 auto; }
+h1, h2 { margin: 0; font: normal 33px/1.1 var(--typewriter); letter-spacing: .02em; color: var(--gold-bright); text-shadow: 0 2px 0 #000a, 0 0 24px #f3d37a33; text-wrap: balance; }
+p { margin: 0; text-wrap: balance; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+img { display: block; width: 100%; height: auto; }
+
+/* ---- the tree: Advent calendar's, with ten doors, and Secret Santa's presents under it ---- */
+#tree { padding: 22px 8px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.eyebrow { margin-bottom: 8px; font-family: var(--typewriter); font-size: 15px; letter-spacing: .06em; color: var(--gold-bright); }
+#tree .line { margin: 9px 0 2px; max-width: 21.5rem; }
+.star { width: 33px; margin-bottom: -4px; z-index: 2; fill: var(--gold-bright); stroke: var(--gold-edge); stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 0 11px var(--gold-bright)); }
+.row { display: flex; gap: 1%; padding: 4px; margin-top: -3px; background: linear-gradient(var(--wood), var(--wood-dark)); border: 3px solid var(--gold); border-radius: 4px; box-shadow: 0 8px 20px #000a; }
+.row:nth-of-type(1) { width: 27%; } .row:nth-of-type(2) { width: 51%; } .row:nth-of-type(3) { width: 75%; } .row:nth-of-type(4) { width: 99%; }
+.door { flex: 1; min-width: 0; border-radius: 2px; overflow: hidden; background: #1a0f08; text-decoration: none; }
+.door span { display: block; background: var(--paper); color: var(--ink); font: clamp(10.5px, 3.08vw, 13px)/20px var(--typewriter); letter-spacing: -.02em; white-space: nowrap; }
+.trunk { width: 54px; height: 16px; background: linear-gradient(90deg, var(--wood-dark), var(--wood), var(--wood-dark)); border: 3px solid var(--gold); border-top: 0; }
+.under { display: grid; grid-template-columns: repeat(4, 1fr); width: 94%; margin-top: -9px; z-index: 2; }
+.under a { display: grid; justify-items: center; text-decoration: none; }
+.under img { width: 60px; filter: drop-shadow(0 4px 5px #000a); }
+.under span { margin-top: 2px; padding: 0 2px; font: clamp(10.5px, 3.08vw, 13px)/18px var(--typewriter); letter-spacing: -.04em; white-space: nowrap; color: var(--ink); background: var(--paper); border: 1px solid var(--gold-dark); }
+
+/* ---- behind a door: the same screen for every task ---- */
+#tree, .task { min-height: 100svh; }
+.task { padding: 6px 10px 44px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+nav { width: 100%; display: flex; justify-content: space-between; }
+nav a { padding: 10px 0; font: 15px/24px var(--typewriter); color: var(--muted); text-underline-offset: 3px; }
+.task .line { margin: 6px 0 10px; max-width: 22rem; }
+.frame { width: 100%; border: 15px solid transparent; border-image: url("img/frame.png") 100 / 15px round; filter: drop-shadow(0 10px 14px #000b); }
+.cap { font: 13px/20px var(--typewriter); letter-spacing: -.02em; color: var(--ink); background: var(--paper); border: 2px solid var(--gold-dark); padding: 0 7px; box-shadow: 0 3px 8px #000a; }
+.frame + .cap { margin-top: 7px; }
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; padding: 0 2px; margin-top: 14px; }
+figure { margin: 0; display: grid; justify-items: center; align-content: start; gap: 7px; }
+figure img { border: 5px solid #120806; border-radius: 16px; outline: 1px solid #ffffff22; box-shadow: 0 12px 20px #000a; }
+.wins { margin-top: 14px; font: 17px/1.4 var(--typewriter); }
+.wins b { font-weight: normal; color: var(--gold-bright); margin-right: 6px; }
+/* ---- the ending ---- */
+.bring { margin-top: 26px; width: 17rem; padding: 12px 18px 14px; text-align: left; color: var(--ink); background: var(--paper); border: 2px solid var(--gold-dark); border-radius: 3px; box-shadow: 0 10px 18px #0009; transform: rotate(-1deg); font: 17px/1.55 var(--typewriter); }
+.bring h3 { margin: 0 0 6px; padding-bottom: 4px; border-bottom: 2px solid #580f0d; font: normal 20px/1.3 var(--typewriter); color: #580f0d; }
+.bring ul { margin: 0; padding: 0; list-style: none; }
+.now { margin-top: 34px; font: 38px/1.1 var(--typewriter); color: var(--gold-bright); text-shadow: 0 2px 0 #000a, 0 0 24px #f3d37a33; }
+@media (max-width: 379px) { figure .cap { font-size: 11.5px; padding: 0 4px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <section id="tree">
+    <p class="eyebrow">Taskmaster · the Christmas party</p>
+    <h1>The Taskmaster does Christmas.</h1>
+    <p class="line">Ten Christmas tasks on the tree, four more under it. Tap one to see how it’s played.</p>
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l3.2 7.3 7.8.7-5.9 5.2 1.8 7.8L12 17.9 5.1 22l1.8-7.8L1 9l7.8-.7z" /></svg>
+  </section>
+</main>
+<script>
+// In the tree's order, top to bottom, then the presents. `line` is the app's own pitch (src/games/<id>/index.ts), Headshot's aside.
+// Pictures: img/door-<id>, tv-<id>, phone-<id>-1 and -2, cut by crop.py. `alt` is what the TV shows.
+const TASKS = [
+  { id: "deck", name: "Deck the tree", line: "Hang something on the tree. Don’t be the one who tips it over.",
+    tv: "whose fault it was", alt: "The tree on its side: Tom tipped it with a candy cane, solid iron. Mei picked it, and gets a bonus point.",
+    phones: ["Pick a hook. Let go.", "Choose for the next one"], wins: "The last one standing." },
+  { id: "cracker", short: "Cracker", name: "Christmas cracker", line: "Two guests, one cracker. Pull.",
+    tv: "hat, joke, tiny prize", alt: "Greg got the bigger half, with a red paper hat and a joke: Who hides in the bakery at Christmas? A mince spy.",
+    phones: ["Alex pulls", "Greg gets the hat"], wins: "Whoever wins the most crackers." },
+  { id: "santa", name: "Secret Santa", line: "Find someone the best present in this house. They guess it was you.",
+    tv: "it wasn’t Tom", alt: "Mei’s present, Tom’s portrait in shadow under Mei guessed Tom, and Greg’s beside it: It was Greg.",
+    phones: ["Greg is Mei’s Santa", "Mei guesses Tom"], wins: "The best present. Guess your Santa for a bonus point." },
+  { id: "snowflake", name: "Snowflake", line: "Cut a snowflake. The coolest wins, if it stays in one piece.",
+    tv: "Greg’s fell apart", alt: "Six paper snowflakes on threads with their points. Mei has 5. Greg’s is in three pieces.",
+    phones: ["Cut the folded paper", "No taking it back"], wins: "The coolest, in one piece." },
+  { id: "days", short: "Twelve days", name: "The twelve days", line: "You’ve been dealt a day. Photograph it, with exactly that many things.",
+    tv: "count the swans", alt: "Greg’s photo for seven swans a-swimming: six mugs on a bath mat.",
+    phones: ["You’re dealt a day", "Anything will do"], wins: "The host decides. A point off if you can’t count." },
+  { id: "advent", short: "Advent", name: "Advent calendar", line: "Six doors, three minutes each. Photograph what’s behind yours.",
+    tv: "Sam found nothing", alt: "Something in the fridge wearing a scarf: five photos, Alex’s cheese the winner, and Sam’s place says Nothing.",
+    phones: ["Your door opens", "Three minutes to find it"], wins: "A point for the best photo behind each door." },
+  { id: "gingerbread", name: "Gingerbread", line: "Ice a gingerbread person. Most icing wins. Don’t touch the plate.",
+    tv: "Tom hit the plate", alt: "Six gingerbread people, most iced first. Priya wins with 86% iced. Tom is disqualified for icing on the plate.",
+    phones: ["One big piping bag", "Into the oven"], wins: "The most icing. Any on the plate and you’re out." },
+  { id: "jumper", name: "Ugly jumper", line: "Knit the worst jumper you can. Someone else has to wear it.",
+    tv: "worn all night", alt: "Six headshots, each in a jumper someone else knitted, with how much they hated it. Tom’s, on Alex, is hated most.",
+    phones: ["Sam knits one", "Mei has to wear Greg’s"], wins: "The most hated jumper." },
+  { id: "rudolph", short: "Rudolph", name: "Pin the nose on Rudolph", line: "Find the reindeer with no nose. In the dark, tap where it goes.",
+    tv: "where they all landed", alt: "Nine reindeer, Rudolph’s nose lit, and everyone’s red noses on strings to their names. Priya is closest.",
+    phones: ["Three seconds to look", "Then tap in the dark"], wins: "The closest nose." },
+  { id: "bells", short: "Bells", name: "Ring the bells", line: "Sixteen handbells. Ring the carol.",
+    tv: "Sam’s time", alt: "Every word of the first line of Jingle Bells in gold, a table of sixteen bells, and Sam’s time: 0:41.7, with 2 restarts.",
+    phones: ["Find the right bells", "Everyone else listens"], wins: "The fastest. A wrong note starts you again." },
+  { id: "prize", name: "Prize task", line: "Everyone’s prize, presented one by one.",
+    tv: "Alex takes the lot", alt: "The Prize Haul: Alex is the winner, with everyone’s prizes hung on either side.",
+    phones: ["Bring a prize", "Send photos of it"], wins: "The night’s winner takes every prize home." },
+  { id: "secret", name: "Secret Tasks", line: "A sealed envelope on your phone. Tell no one.",
+    tv: "Sam is found out", alt: "What was Sam’s secret? An open envelope: Hum a tune only you know.",
+    phones: ["Pick an envelope", "Tell no one"], wins: "A point for doing it, more if nobody guesses." },
+  { id: "photos", name: "Photos", line: "Everyone sends in one photo.",
+    tv: "the most festive things", alt: "Six festive photos in gold frames, one from each guest.",
+    phones: ["The host sets the subject", "Send one photo"], wins: "The host decides." },
+  { id: "headshot", name: "Headshot", line: "Bring your most unjustifiably confident headshot. It gets judged.",
+    tv: "judged on confidence", alt: "All six guests’ headshots in gold frames.",
+    phones: ["Add it as you arrive", "Your best side"], wins: "The host decides." },
+];
+const door = (t) => `<a class="door" href="#${t.id}"><img src="img/door-${t.id}.jpg" width="344" height="320" alt=""><span>${t.short ?? t.name}</span></a>`;
+const present = (t, i) => `<a href="#${t.id}"><img src="img/present-${i + 1}.svg" width="400" height="350" alt=""><span>${t.name}</span></a>`;
+const screen = (t, i) => {
+  const next = TASKS[i + 1];
+  return `<section class="task" id="${t.id}">
+    <nav><a href="#tree">← The tree</a>${next ? `<a href="#${next.id}">${next.short ?? next.name} →</a>` : `<a href="#your-time">The end →</a>`}</nav>
+    <h2>${t.name}</h2>
+    <p class="line">${t.line}</p>
+    <div class="frame"><img src="img/tv-${t.id}.jpg" width="1120" height="630" alt="${t.alt}"></div>
+    <span class="cap">On the TV: ${t.tv}</span>
+    <div class="phones">${t.phones.map((c, n) => `<figure><img src="img/phone-${t.id}-${n + 1}.jpg" alt=""><figcaption class="cap">${c}</figcaption></figure>`).join("")}</div>
+    <p class="wins"><b>Who wins</b> ${t.wins}</p>
+  </section>`;
+};
+const ending = `<section class="task" id="your-time">
+    <nav><a href="#tree">← The tree</a></nav>
+    <h2>By the end, you’ll look like this.</h2>
+    <p class="line">Paper hats and ugly jumpers stay on all night.</p>
+    <div class="frame"><img src="img/tv-end.jpg" width="1120" height="630" alt="The scoreboard: six headshots in jumpers other guests knitted, one in a gold paper hat, with their points on red wax seals."></div>
+    <span class="cap">On the TV: the scoreboard</span>
+    <div class="bring"><h3>Bring</h3><ul><li>Your phone</li><li>A prize you can bear to lose</li><li>A very confident headshot</li></ul></div>
+    <p class="now">Your time starts now.</p>
+  </section>`;
+const rows = [TASKS.slice(0, 1), TASKS.slice(1, 3), TASKS.slice(3, 6), TASKS.slice(6, 10)];
+document.getElementById("tree").insertAdjacentHTML("beforeend",
+  rows.map((r) => `<div class="row">${r.map(door).join("")}</div>`).join("") + `<div class="trunk"></div><div class="under">${TASKS.slice(10).map(present).join("")}</div>`);
+document.querySelector("main").insertAdjacentHTML("beforeend", TASKS.map(screen).join("") + ending);
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>

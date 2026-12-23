@@ -67,7 +67,7 @@ Search for an existing game id (`grep -rn "photos\|secretTasks" src` here, or `"
 - `docs/style-guide.md`, and `docs/style-sheet/sheet.tsx` with the re-rendered `docs/screens/style-sheet.jpg`, for any new component, token or pattern.
 - Screens from the ABCD party (see the abcd-screenshots skill): the guest phone, the TV at 1600x900, and the host remote, including the task's locked page. Add shots to `docs/guest-shots/shots.tsx` and `shoot.mjs`, and render them to `docs/screens/<id>-{guest,main,host}-*.jpg`, with a row for each in `docs/screens/README.md`.
 - `docs/redesign-decisions.md`: a `## <Task>` section with the agreed decisions and what was rejected.
-- The showcase: a task page in `docs/showcase/<id>.html`, an entry in `tasks.html`, and the sign-off links. See `docs/showcase/README.md`.
+- The showcase: an entry in `TASKS` in `docs/showcase/index.html` and its pictures in `docs/showcase/crop.py`. The tree holds exactly ten. See `docs/showcase/README.md`.
 
 ## 6. Check before the PR
 

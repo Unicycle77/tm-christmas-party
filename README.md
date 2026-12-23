@@ -6,7 +6,7 @@ It's a copy of [tm-party-games](https://github.com/Unicycle77/tm-party-games) (p
 
 Not deployed yet: it needs its own Firebase project (see Setup).
 
-The holiday tasks aren't built yet (see [docs/backlog.md](docs/backlog.md)); for now the app has the party staples below. The other tm-party-games tasks (Before & After, [BLANK] in a Box, Noisemaster, Flipchart, Acetate, Second longest snake, Median duck, Fruit selfie) were left behind on purpose and are the models to copy from there. The drawing core (`src/drawing`) and the one-rank-wins scoring (`src/scoreboard/ranked.ts`) came across for the holiday drawing tasks to build on. The showcase brochure (`docs/showcase`) didn't come across either: start a Christmas one once the five holiday tasks are in.
+The holiday tasks aren't built yet (see [docs/backlog.md](docs/backlog.md)); for now the app has the party staples below. The other tm-party-games tasks (Before & After, [BLANK] in a Box, Noisemaster, Flipchart, Acetate, Second longest snake, Median duck, Fruit selfie) were left behind on purpose and are the models to copy from there. The drawing core (`src/drawing`) and the one-rank-wins scoring (`src/scoreboard/ranked.ts`) came across for the holiday drawing tasks to build on. The brochure to send to friends is [docs/showcase](docs/showcase/README.md).
 
 Players join with a 4-letter code (or QR) on their phone. A session has several games that share the same players. Every session starts on a game selection screen, where the host picks a game (host phone or main screen). The host phone can then switch straight to another game from the (foldable) game section at the top; "← Games" goes back to the selection screen. Players' phones always show the active game (or wait while one is picked):
 

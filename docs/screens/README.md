@@ -18,7 +18,8 @@ Guest phone (`/play`, 390px wide), redrawn on 2026-10-18 in the host remote's la
 |---|---|
 | `guest-checkin-list.jpg` | Tap your name: "HELLO my name is" tags scattered on the curtain, everyone but Sam faded with "✓ here", status line "Find your name tag and tap it" |
 | `guest-checkin-confirm.jpg` | "You're Sam?" on the card: the host's headshot in a gold frame, the Headshot task's words under it, gold "That's me", "Checking in · step 1 of 3" (2026-10-24: the rules step counts) |
-| `guest-checkin-headshot.jpg` | No headshot on file: "To do now · Add your headshot", the same frame, the Headshot task's words, two paper buttons |
+| `guest-checkin-headshot.jpg` | No headshot on file: "To do now · Add your headshot", the same frame, the Headshot task's words, two paper buttons (re-shot 2026-12-22 from party ABCD: Sam, with no headshot yet) |
+| `guest-checkin-headshot-picked.jpg` | The same with a photo picked: Sam's face, "Not submitted yet. Is this the right one?", gold "Submit", "Use a different photo" (party ABCD, 2026-12-22) |
 | `guest-checkin-house-rules.jpg` | The Taskmaster rules at check-in, "Checking in · step 2 of 3": the rules card (numbered rules, the last paragraph, TASKMASTER with the seal under it) and gold "Got it →" (2026-10-24, ABCD party) |
 | `guest-checkin-arrival.jpg` | The arrival task, the last step of check-in, "Checking in · step 4 of 4": the task card (ARRIVAL TASK, "Make the most obsequious entrance." and three more paragraphs) and gold "Got it: make my entrance →" (2026-10-25, ABCD party) |
 | `guest-checkin-rules.jpg` | Secret Tasks at check-in, moment one: the whole rules card and gold "Got it: pick an envelope →" |
@@ -28,7 +29,7 @@ Guest phone (`/play`, 390px wide), redrawn on 2026-10-18 in the host remote's la
 | `guest-home-waiting.jpg` | Nothing left to do: Sam's own name tag, "Put your phone away. People are starting to stare.", the to-do list with "✓ Taskmaster rules · agreed" first, the finished rows receding and the prize still open, "add when ready →" in a gold-outlined tag (re-shot 2026-10-25) |
 | `guest-home-arrival.jpg` | Nothing left to do, entrance not yet scored: the to-do list unchanged, and the quiet link "Read the arrival task again" above "Not Sam? Not the right party?" (2026-10-25, ABCD party) |
 | `guest-task-photos.jpg` | A task on: "Task 2 of 8 · Photos", the task's words, the photo controls inside the card, "It's task time. Send your photo." |
-| `guest-task-photos-sent.jpg` | The receipt after sending: "✓ Submitted", the photo, the 🔒 line, "Photo sent. Put your phone away…" |
+| `guest-task-photos-sent.jpg` | The receipt after sending: "✓ Submitted", the photo, the 🔒 line, "Photo sent. Put your phone away…" (re-shot 2026-12-22: Sam's socks, the same photo as in `photos-main-everyone.jpg`) |
 | `guest-prize-photos.jpg` | "Your prize photos": the prize words, thumbnails with ≡ ✕ ★, the ★ line, gold "Submit 3 photos" |
 | `guest-join-code.jpg` | Joining without the QR: "Party code" with 📷 and "It's on the big screen.", Next waiting for 4 letters |
 | `clock-host-set.jpg` | ⏱ The clock, set from a task: Dice tower's time limits read from its words (3 min for part 1, which is on the big screen, 2 min for part 2), quick times, "Your own", "+ Song to end on", gold ▶ Start (2026-10-21) |
@@ -54,7 +55,7 @@ Guest phone (`/play`, 390px wide), redrawn on 2026-10-18 in the host remote's la
 | `points-host-given.jpg` | Host phone on the Prize task: Sam's prize on the big screen and the Points rows, four guests already scored (taken 2026-10-18 from the ABCD party) |
 | `scores-main-before.jpg` | Main screen: the scoreboard before the host updates it, six wax seals showing the totals so far (taken 2026-10-18 from the ABCD party, silhouette headshots) |
 | `scores-main-after.jpg` | Main screen: the same scoreboard after the update with the Prize task's points, seals ticked up and everyone in their new order, the leader's frame enlarged (taken 2026-10-18 from the ABCD party) |
-| `haul-main-winner.jpg` | Main screen: the Prize Haul with Alex in the centre as "Alex is the winner!" and the four prize photos hung around him with "from" placards (taken 2026-10-18 from the ABCD party, silhouette headshot) |
+| `haul-main-winner.jpg` | Main screen: the Prize Haul with Alex in the centre as "Alex is the winner!" and the four prize photos hung around him with "from" placards (re-shot 2026-12-22 from the ABCD party, with Alex's own drawn face) |
 | `haul-host-up.jpg` | Host phone with the haul on the big screen: "On the big screen: the prize haul", gold "Lower the curtain", "Back to the scoreboard" as a link, and under them the offer to lock the party (taken 2026-10-18 from the ABCD party; re-shot 2026-10-28 for the offer) |
 | `main-secret-tasks.jpg` | Secret Tasks on the big screen: "What was Sam's secret?" over the opened envelope, the task on its paper (2026-10-18) |
 | `main-secret-sealed.jpg` | Main screen during the Secret Tasks reveal before the envelope opens: "What was Sam's secret?" over the sealed envelope with the red TM wax seal (taken 2026-10-18 from the ABCD party) |

@@ -45,7 +45,7 @@ Every picture of the app comes from the real components, rendered over one made-
   - Render them through the same harness, from draft components if needed. Commit those as "Draft: …".
   - Show one moment per sketch, and name the sketch in the feature's notes file.
 - **The style sheet** gets re-rendered with `node docs/style-sheet/shoot.mjs` whenever the style guide changes.
-- **The showcase** uses crops from `docs/screens` in `docs/showcase/img/`. Re-export its share pictures with `NODE_PATH=$(npm root -g) node docs/showcase/export.cjs`.
+- **The showcase** uses crops from `docs/screens` in `docs/showcase/img/`. Cut them again with `python3 docs/showcase/crop.py`.
 
 ## Playwright
 

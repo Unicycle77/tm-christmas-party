@@ -8,6 +8,12 @@ const SHOTS = {
   "guest-checkin-list": ["checkin-list"],
   "guest-checkin-confirm": ["checkin-confirm", "", async (p) => { await p.getByRole("button", { name: /Sam/ }).click(); }],
   "guest-checkin-headshot": ["checkin-headshot"],
+  // Sam's own drawn face, picked and not sent yet
+  "guest-checkin-headshot-picked": ["checkin-headshot", "", async (p) => {
+    const chooser = p.waitForEvent("filechooser");
+    await p.getByRole("button", { name: /Choose/ }).click();
+    await (await chooser).setFiles(new URL("./faces/sam.png", import.meta.url).pathname);
+  }],
   "guest-checkin-house-rules": ["checkin-house-rules"],
   "guest-checkin-rules": ["checkin-rules"],
   "guest-checkin-arrival": ["checkin-arrival"],
