@@ -26,9 +26,30 @@ function swing(u: number, from: number, to: number) {
   return to + (from - to) * Math.exp(-DAMP * SPEED * u) * (Math.cos(TURN * u) + ((DAMP * SPEED) / TURN) * Math.sin(TURN * u));
 }
 
+/** The furthest a tree that holds may swing: just short of where one that doesn't stops and thinks about it. */
+const NEARLY = 21;
+/**
+ * The far end of a held hang's first swing. Most things only change the lean by a degree or two, and a swing that small looks like a jump,
+ * so even a paper star rocks the tree till it looks lost. It never gives the answer away: that's where it settles, which is the true weight.
+ */
+export function peakOf(from: number, to: number): number {
+  const way = Math.sign(to - from) || 1, end = to * way;
+  const own = end + OVERSHOOT * (end - from * way);
+  // On a tree already far over the other way, it's the swing back that nearly goes: leave that one room too.
+  const back = end + (NEARLY + end) / OVERSHOOT;
+  return way * Math.max(own, Math.min(NEARLY, back, Math.max(15 + 0.15 * own, end + 8)));
+}
+/** Still by the time the next turn starts, so the tree doesn't twitch as it does. */
+const settle = (t: number) => { const k = Math.max(0, Math.min(1, (ADVANCE_MS / 1000 - 0.2 - t) / 2)); return k * k * (3 - 2 * k); };
+
 /** The lean at `t` seconds after letting go. */
 export function leanAt(t: number, from: number, to: number, tips: boolean, side: 1 | -1): number {
-  if (!tips) return swing(t - DROP, from, to);
+  if (!tips) {
+    const peak = peakOf(from, to);
+    // Out to the far end, then back and forth from there to where it ends up.
+    if (t < PEAK) return swing(t - DROP, from, (peak + OVERSHOOT * from) / (1 + OVERSHOOT));
+    return to + (swing(t - PEAK, peak, to) - to) * settle(t);
+  }
   if (t < PEAK) return swing(t - DROP, from, (EDGE * side + OVERSHOOT * from) / (1 + OVERSHOOT));
   if (t < CRASH) return side * (EDGE + CREEP * (Math.exp(RATE * (t - PEAK)) - 1));
   const v = t - CRASH;

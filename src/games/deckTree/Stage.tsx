@@ -5,7 +5,7 @@ import type { DeckRound, Display, Session } from "../../types";
 import { Portrait } from "../secretSanta/Parts";
 import { ThingPicture } from "./Art";
 import { nameOf, roundOf, useReferee } from "./data";
-import { CRASH, FELL_MS, HELD_MS, VERDICT_MS, frameOf, leanAt, spotAt, tumble } from "./motion";
+import { CRASH, FELL_MS, HELD_MS, VERDICT_MS, frameOf, leanAt, peakOf, spotAt, tumble } from "./motion";
 import { HOOKS } from "./physics";
 import { HURRY_MS, stillIn } from "./play";
 import { crash, creak } from "./sound";
@@ -107,7 +107,7 @@ function useSounds(round: DeckRound, t: number, loud: boolean) {
   useEffect(() => {
     if (heard.current.turn !== round.turn) heard.current = { turn: round.turn, upTo: -1 };
     if (!swinging || !loud) return;
-    const strain = Math.min(1, Math.abs(round.lean - (round.from ?? 0)) / 20);
+    const strain = Math.min(1, Math.abs(peakOf(round.from ?? 0, round.lean) - (round.from ?? 0)) / 20);
     const cues: [number, () => void][] = round.tips
       ? [[0.3, () => creak(0.7)], [1.3, () => creak(1)], [2.2, () => creak(1)], [CRASH, crash]]
       : [[0.3, () => creak(strain)], [1.4, () => creak(strain * 0.7)], [2.6, () => creak(strain * 0.4)]];
