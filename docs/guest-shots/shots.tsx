@@ -78,12 +78,12 @@ function build() {
   const checkedIn = new Set(shot.includes("pixel") ? ["alex", "greg", "priya"] : arriving ? ids.filter((id) => id !== "sam") : ids);
   const contestants = Object.fromEntries(ids.map((id, i) => [id, {
     name: people[id], order: i,
-    ...(shot.endsWith("haul") ? { photo: "/docs/guest-shots/faces/silhouette.jpg" } : !(shot === "checkin-headshot" && id === who) && (id !== "tom" || shot.includes("scores") || shot.endsWith("haul")) ? { photo: face("#6b5a44") } : {}),
+    ...(!(shot === "checkin-headshot" && id === who) && (id !== "tom" || shot.includes("scores") || shot.endsWith("haul")) ? { photo: face("#6b5a44") } : {}),
     ...(checkedIn.has(id) && !arriving ? { uid: id } : {}),
   }]));
   if (shot.includes("pixel")) for (const [id, src] of Object.entries(PORTRAITS)) contestants[id]!.photo = src;
-  // The task pages' Headshot shots: everyone's own face.
-  if (shot.includes("headshot")) for (const [id, src] of Object.entries({ ...PORTRAITS, tom: TOM })) contestants[id]!.photo = src;
+  // The Headshot shots and the prize haul: everyone's own face, but whoever is adding theirs at check-in hasn't one yet.
+  if (shot.includes("headshot") || shot.endsWith("haul")) for (const [id, src] of Object.entries({ ...PORTRAITS, tom: TOM })) if (shot !== "checkin-headshot" || id !== who) contestants[id]!.photo = src;
   if (shot.startsWith("host-plan-crop") || shot === "host-crop") contestants.greg!.photo = group;
   // Back on the list after Save: the window the crop page shot left on Greg.
   if (shot === "host-plan-cropped" || shot === "tv-scores-cropped" || shot === "host-arrivals") Object.assign(contestants.greg!, { photo: group, crop: { x: 0.05, y: 0.08, w: 0.27, h: 0.59 } });
@@ -166,7 +166,7 @@ function build() {
     case "home-waiting": picked(); q.set("later", "1"); break;
     case "home-arrival": picked(); q.set("later", "1"); break;
     case "task-photos": picked(); q.set("later", "1"); task("photos"); g.photos!.task = "t2"; break;
-    case "task-photos-sent": picked(); q.set("later", "1"); task("photos"); g.photos!.task = "t2"; (g.photos!.media as Record<string, unknown>)[who] = { photo: pic("👑", "#3a2a1c") }; break;
+    case "task-photos-sent": picked(); q.set("later", "1"); task("photos"); g.photos!.task = "t2"; (g.photos!.media as Record<string, unknown>)[who] = { photo: pic("🧦", "#2a1a10") }; break;
     case "prize-check": picked(); q.set("pick", "1"); break;
     // Run of show mid-party: everyone has their secret task, and the curtain is down between tasks.
     case "host-run": case "host-run-handover":
