@@ -391,7 +391,7 @@ Christmas cracker (2026-12-21, task 7 of the ABCD Christmas party: Mei beat Priy
 | `cracker-main-pull.jpg` | Main screen: the surprise moment, a huge "PULL!" (party ABCD, 2026-12-21) |
 | `cracker-main-won.jpg` | Main screen, settled: "Greg got the bigger half!", the halves apart with the body on Greg's, the red paper hat on his end, the joke slip "Who hides in the bakery at Christmas? A mince spy." and "Inside: a fortune-telling fish"; Alex's label faded (party ABCD, 2026-12-21) |
 | `cracker-main-early.jpg` | Main screen: the same cracker won because Alex moved first, "Too soon, Alex." under the headline (party ABCD, 2026-12-21) |
-| `cracker-main-scores.jpg` | The scoreboard afterwards: Greg's red hat and Mei's gold one sitting on their frames, swaying with them (party ABCD, 2026-12-21) |
+| `cracker-main-scores.jpg` | The scoreboard afterwards: Greg's red hat and Mei's gold one on the left corner of their frames, swaying with them (party ABCD, 2026-12-23) |
 | `cracker-guest-hold.jpg` | Alex's phone: "You're pulling a cracker with Greg. Hold your end.", his end on the card ("Task 7 of 8 · Christmas cracker", "Your end of the cracker"), "Don't move it till the TV says Pull! Then drag it to the left, fast and far. Too soon and you lose it." (party ABCD, 2026-12-21) |
 | `cracker-guest-pull.jpg` | Alex's phone at Pull!: the gold "PULL!" over his end, "← Drag your end this way" (party ABCD, 2026-12-21) |
 | `cracker-guest-won.jpg` | Greg's phone once he's won: "You got the bigger half! Your hat's on the scoreboard.", the red hat on his end (party ABCD, 2026-12-21) |
@@ -437,7 +437,7 @@ Ugly jumper (backlog task 6), from the ABCD party's Christmas night with Ugly ju
 | `ugly-jumper-main-walk.jpg` | The TV: Greg's jumper at the front of the runway, one sleeve never knitted, "Knitted by Greg", "UGLY JUMPER · 2 of 6" (party ABCD, 2026-12-22) |
 | `ugly-jumper-main-worn.jpg` | "▶ Put it on Mei": Mei's headshot in the gold frame, the neck of Greg's jumper at the bottom of it, "Hated 4 out of 5" under the name (party ABCD, 2026-12-22) |
 | `ugly-jumper-main-everyone.jpg` | "Show everyone": all six in the jumper they were given, "by Alex · hated 2" and so on, Tom's (on Alex) most hated and ringed in gold, "UGLY JUMPER · most hated wins" (party ABCD, 2026-12-22) |
-| `ugly-jumper-main-scores.jpg` | The scoreboard afterwards: every headshot still in its jumper, Mei's with Christmas cracker's gold hat too, the seals lower to clear the hems (party ABCD, 2026-12-22) |
+| `ugly-jumper-main-scores.jpg` | The scoreboard afterwards: every headshot still in its jumper, Mei's with Christmas cracker's gold hat on the left corner too, the seals lower to clear the hems (party ABCD, 2026-12-23) |
 | `ugly-jumper-main-before-after.jpg` | Where a worn jumper sits, before (left: over the mouth of a headshot cropped at the neck) and after (right: its neck at the bottom of the portrait), on the runway, everyone and the scoreboard (party ABCD, 2026-12-22) |
 | `ugly-jumper-host-clock.jpg` | The host's task page while they knit: the clock at 1:52, "End now: send everyone's", Alex "✓ Submitted" (party ABCD, 2026-12-22) |
 | `ugly-jumper-host-done.jpg` | Time's up: "the task, 6 of 6 submitted", gold "▶ Start the runway", "Each jumper goes to the next guest on your list." (party ABCD, 2026-12-22) |
@@ -496,3 +496,33 @@ Advent calendar (backlog task 8), from the ABCD party with it as task 8 of 8, dr
 | `advent-host-final.jpg` | "★ Every door is judged. The points are below", a point a door filled in on Points (party ABCD, 2026-12-22) |
 | `advent-host-locked.jpg` | The same page on the completed party, "Start again…" tapped: "The party is completed, so the doors stay as they are." (party ABCD, 2026-12-22) |
 | `advent-host-plan.jpg` | Plan the party: "🚪 Advent doors · 6 prompts, ready" open, rewording door 4 (party ABCD, 2026-12-22) |
+
+Secret Santa (backlog task 13), from the ABCD party with it as task 8 of 8, drawn by `docs/guest-shots/secret-santa.ts` (the photos are the prizes', Advent calendar's and The twelve days'). Greg has drawn Mei; Priya's sock puppet for Greg is the best present; Alex and Greg guess their Santas right:
+
+| File | What it shows |
+|---|---|
+| `secret-santa-guest-before.jpg` | Greg's phone once the task is on: "It's task time. The names are drawn soon.", "You're about to be a Secret Santa" (party ABCD, 2026-12-23) |
+| `secret-santa-guest-drawn.jpg` | The clock has started: "It's task time. 2:41 left.", "You're Mei's Secret Santa", Mei's framed headshot, "Find the best present in this house for Mei.", gold "📷 Take the photo" (party ABCD, 2026-12-23) |
+| `secret-santa-guest-tag.jpg` | The photo is in: "Write Mei's gift tag", the message straight onto the tag, "30 of 80", gold "🎁 Wrap it" (party ABCD, 2026-12-23) |
+| `secret-santa-guest-wrapped.jpg` | Wrapped, for good: "Mei's present is under the tree", "Look innocent. Mei gets to guess who it was." (party ABCD, 2026-12-23) |
+| `secret-santa-guest-present.jpg` | Mei's phone when theirs is up: "Your present is up. Read the tag out loud.", the box and tag as on the TV, gold "Unwrap it" (party ABCD, 2026-12-23) |
+| `secret-santa-guest-guess.jpg` | Unwrapped: "Who was your Secret Santa?", everyone's headshot, Tom's tapped, gold "It was Tom" (party ABCD, 2026-12-23) |
+| `secret-santa-guest-guessed.jpg` | "Your guess is locked in. You'll find out at the end." (party ABCD, 2026-12-23) |
+| `secret-santa-main-before.jpg` | The TV before the clock: the tree with nothing under it, 3:00 (party ABCD, 2026-12-23) |
+| `secret-santa-main-hunt.jpg` | The hunt: four presents under the tree, never whose, 1:12, "4 of 6 wrapped" (party ABCD, 2026-12-23) |
+| `secret-santa-main-present.jpg` | A present up, wrapped in green stars: "To Mei. I saw this and thought of you. from your Secret Santa", "SECRET SANTA · 1 of 6" (party ABCD, 2026-12-23) |
+| `secret-santa-main-open.jpg` | Unwrapped: the lid thrown off, the photo out of the box in the gold frame, the tag still on (party ABCD, 2026-12-23) |
+| `secret-santa-main-judging.jpg` | All the presents together, whole, with who each is for and its message, never who from: "best present wins" (party ABCD, 2026-12-23) |
+| `secret-santa-main-guess.jpg` | After the judging, each guess: Mei's present, "Mei guessed Tom" (party ABCD, 2026-12-23) |
+| `secret-santa-main-wrong.jpg` | Wrong: Tom's portrait in shadow and hanging crooked, and "It was Greg" beside it (party ABCD, 2026-12-23) |
+| `secret-santa-main-right.jpg` | Right: "Greg guessed Priya", Priya's portrait glowing gold (party ABCD, 2026-12-23) |
+| `secret-santa-main-results.jpg` | The results: every Santa beside the present they gave, their points, "+1" for Alex's and Greg's right guesses, Priya in the Santa hat, "Best Secret Santa" (party ABCD, 2026-12-23) |
+| `secret-santa-main-scores.jpg` | The scoreboard afterwards: Priya in the Santa hat on the right corner and a gold paper crown on the left, Greg in a red crown (party ABCD, 2026-12-23) |
+| `secret-santa-host-before.jpg` | The host's page before: gold "Show the task", the words, paper "Your time starts now" (party ABCD, 2026-12-23) |
+| `secret-santa-host-hunt.jpg` | The hunt: the clock at 1:12, "4 of 6 wrapped. Still looking: Greg, Tom", "Stop the clock" (party ABCD, 2026-12-23) |
+| `secret-santa-host-first.jpg` | Time's up: gold "First present: Mei's", "Get everyone back to the big screen first" (party ABCD, 2026-12-23) |
+| `secret-santa-host-unwrap.jpg` | Mei's present is up: "Mei reads the tag out loud and taps to unwrap it.", and quiet "Unwrap it for Mei" (party ABCD, 2026-12-23) |
+| `secret-santa-host-judging.jpg` | The judging: "Tap the four best, in order.", 5, 4, 3 and 2 in gold, 1 for the rest, "✓ That's the order" (party ABCD, 2026-12-23) |
+| `secret-santa-host-guess.jpg` | "Mei guessed Tom", gold "Was it Tom?", "← Change the order" (party ABCD, 2026-12-23) |
+| `secret-santa-host-results.jpg` | It's over: "Everyone knows who it was. The points are below", the points and bonus points filled in (party ABCD, 2026-12-23) |
+| `secret-santa-host-locked.jpg` | The same page on the completed party, "Start again…" tapped: "The party is completed, so the presents stay as they are." (party ABCD, 2026-12-23) |

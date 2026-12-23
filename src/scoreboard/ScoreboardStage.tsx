@@ -6,6 +6,7 @@ import type { HeadshotCrop, Player, Scoreboard } from "../types";
 import { cropFill } from "./crop";
 import { Mosaic } from "./Mosaic";
 import { PaperHat } from "../games/cracker/Art";
+import { SantaHat } from "../games/secretSanta/Parts";
 import { Jumper } from "../games/uglyJumper/Jumper";
 import { shownTotals } from "./scoring";
 import "./scoreboard.css";
@@ -18,12 +19,14 @@ import "./scoreboard.css";
  * into their new order, just like the original's Play button. Unless the host turned it off, anyone with a
  * headshot who hasn't checked in yet is a 3 by 4 mosaic of it, which sharpens to their face when they do.
  */
-export function ScoreboardStage({ board, players, hats, jumpers }: {
+export function ScoreboardStage({ board, players, hats, jumpers, santa }: {
   board: Scoreboard | undefined; players: Record<string, Player> | undefined;
   /** Christmas cracker's paper hats, by contestant: each winner wears theirs on their frame for the rest of the night. */
   hats?: Record<string, number>;
   /** Ugly jumper's jumpers, knitted, by the contestant wearing each: on their headshot for the rest of the night. */
   jumpers?: Record<string, string>;
+  /** The best Secret Santa, a contestant: the Santa hat is on the other corner of their frame for the rest of the night. */
+  santa?: string;
 }) {
   const contestants = Object.entries(board?.contestants ?? {}).sort(([, a], [, b]) => a.order - b.order);
   const target = shownTotals(board);
@@ -104,6 +107,7 @@ export function ScoreboardStage({ board, players, hats, jumpers }: {
                   <img className="sb-frame" src={frame} alt="" />
                   {jumpers?.[id] !== undefined && <Jumper knitted={jumpers[id]} className="sb-jumper" />}
                   {hats?.[id] !== undefined && <PaperHat hat={hats[id]} className="sb-hat" />}
+                  {santa === id && <SantaHat className="sb-santa" />}
                 </div>
               </div>
               <div className="sb-score-container">

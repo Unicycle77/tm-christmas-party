@@ -9,7 +9,7 @@ const SCORED = ["scores", "given", "results", "dq", "overDq", "bonus"] as const;
 /**
  * Host: resets the party's scores, keeping its setup (contestants, tasks, the tiebreaker task, the Secret Tasks pool,
  * the light's trigger). Clears every task's points, the shown totals, the winner, the app games' progress (Christmas
- * cracker's hats and Ugly jumper's jumpers too), who got the light, the dealt secret tasks (back on the pile), and
+ * cracker's hats, Ugly jumper's jumpers and the Santa hat too), who got the light, the dealt secret tasks (back on the pile), and
  * everyone's photos in Photos (every photo task's) and The twelve days, with the days dealt, so the same guests can play
  * again. With `guests`, every player goes too, with their check-in, headshot and prize photos. The big screen goes back to
  * the curtain. It can't be undone.
@@ -43,6 +43,8 @@ export async function resetScores(code: string, session: Session, guests: boolea
     "games/twelveDays/sing": null,
     // Every door of the advent calendar shuts, with its photos (what's behind them is setup, outside the session, and stays).
     "games/advent": null,
+    // Secret Santa: every present, tag, guess and the hat (the draw, outside the session, goes below).
+    "games/secretSanta": null,
     // Rudolph's harder round goes back to off, and his herd is forgotten.
     "games/rudolph/turned": null,
     "games/rudolph/herd": null,
@@ -88,5 +90,7 @@ export async function resetScores(code: string, session: Session, guests: boolea
     update(ref(db(), `secretTasks/${code}`), secretPatch),
     // Ring the bells' table for the go that was on.
     remove(ref(db(), `bellsSecrets/${code}`)),
+    // Who Secret Santa drew for whom.
+    remove(ref(db(), `santaDraws/${code}`)),
   ]);
 }
