@@ -40,6 +40,16 @@ export function drawRound(game: DrawGame, limitMs: (task: ScoreboardTask | undef
     return Math.max(0, data.endsAt - (data.heldAt ?? now));
   }
 
+  /**
+   * Where a guest's phone is in the round. The round is over when it's closed, never because this phone's own clock says so:
+   * a phone's clock can be minutes out (or jump), and going by it sent that guest's drawing in while the big screen still showed
+   * time. So a phone at 0:00 draws on until the big screen closes the round, a moment later.
+   */
+  function useGuestRound(session: Session) {
+    const remaining = useRemaining(session);
+    return { live: running(session), over: started(session) && closed(session), remaining };
+  }
+
   /** Host: starts the clock for everyone ("Your time starts now"), and puts the clock on the big screen. */
   function startClock(code: string, session: Session, offset: number) {
     const now = Date.now() + offset;
@@ -104,7 +114,7 @@ export function drawRound(game: DrawGame, limitMs: (task: ScoreboardTask | undef
     }, [live, endsAt, offset, code]);
   }
 
-  return { game, path, taskOf, dataOf, started, closed, running, holdsScreen, status, sentCount, useRemaining, startClock, drewIn, roundOver, settleOldRound, addTime, endNow, hold, useCloser };
+  return { game, path, taskOf, dataOf, started, closed, running, holdsScreen, status, sentCount, useRemaining, useGuestRound, startClock, drewIn, roundOver, settleOldRound, addTime, endNow, hold, useCloser };
 }
 
 export type DrawRound = ReturnType<typeof drawRound>;

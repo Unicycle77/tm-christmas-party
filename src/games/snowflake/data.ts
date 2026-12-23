@@ -27,7 +27,7 @@ export const SCISSORS: Palette = [{ name: "Scissors", colour: "#2b1d12" }];
 
 export const snowflakeRound = drawRound("snowflake", limitOf);
 export const snowflakeTask = snowflakeRound.taskOf;
-export const { dataOf, started, closed, running, holdsScreen, sentCount, useRemaining, endNow } = snowflakeRound;
+export const { dataOf, started, closed, running, holdsScreen, sentCount, useRemaining, useGuestRound, endNow } = snowflakeRound;
 
 /** Host: "Your time starts now". Everything on Points from a round before goes: these are new snowflakes. */
 export async function startRound(code: string, session: Session, offset: number) {

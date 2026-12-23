@@ -17,7 +17,7 @@ export const limitOf = (task: ScoreboardTask | undefined) => limitsOf(task)[0]?.
 
 /** The round. `looks` (who wears what) belongs to it, so starting afresh takes the old jumpers off. */
 export const uglyJumperRound = drawRound("uglyJumper", limitOf, ["looks"]);
-export const { dataOf, started, closed, running, holdsScreen, sentCount, useRemaining, startClock, endNow } = uglyJumperRound;
+export const { dataOf, started, closed, running, holdsScreen, sentCount, useRemaining, useGuestRound, startClock, endNow } = uglyJumperRound;
 /** Sent by the guest, or in at time. */
 export const uglyJumperStatus = uglyJumperRound.status;
 export const wordsOf = (session: Session) => uglyJumperRound.taskOf(session)?.text ?? JUMPER_WORDS;
