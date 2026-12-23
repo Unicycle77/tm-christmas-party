@@ -195,9 +195,10 @@ export function JoinQr({ code, session }: { code: string; session: Session }) {
  * is down between contestants it becomes the running order (shown ones dimmed, the next one outlined). A contestant
  * on the big screen gets their own controls, a step inside, and lowering the curtain comes back to the list.
  * `quiet`: the next action is paper, while the task's words are still to go up (gold is on "Show the task").
+ * `onDone`: where a game that ends with its own gold "Done" goes (Ugly jumper).
  * `head`: the page's top, for games that lay it out themselves (Noisemaster's columns).
  */
-export function GameControls({ code, session, quiet, head }: { code: string; session: Session; quiet?: boolean; head?: ReactNode }) {
+export function GameControls({ code, session, quiet, head, onDone }: { code: string; session: Session; quiet?: boolean; head?: ReactNode; onDone?: () => void }) {
   const lock = useTaskLock();
   // Whose 🔒 was tapped on a locked party: the line under the list says why they can't resubmit.
   const [tapped, setTapped] = useState<string>();
@@ -243,7 +244,7 @@ export function GameControls({ code, session, quiet, head }: { code: string; ses
   const hold = game.canShow?.(session) === false;
 
   // Revealed all together (the snake race, the duck line-up): once the round is over, the Round is the whole page.
-  if (game.together && !hold) return <>{head}{game.Round && <game.Round code={code} session={session} />}</>;
+  if (game.together && !hold) return <>{head}{game.Round && <game.Round code={code} session={session} onDone={onDone} />}</>;
   // A round with its own list (the fruit selfie's times): the Round is the whole page until it's over.
   if (game.ownList && hold) return <>{head}{game.Round && <game.Round code={code} session={session} />}</>;
 

@@ -26,8 +26,9 @@ export const uglyJumper: Game = {
   onScreen: (session, display) => {
     if (display.step !== "runway") return undefined;
     const looks = looksOf(session);
-    const { at, worn, everyone } = beatOf(display, looks.length);
+    const { at, worn, everyone, scoresAt } = beatOf(display, looks.length);
     const look = looks[at];
+    if (scoresAt !== undefined) return "the jumpers' scores";
     if (!look || everyone) return "everyone in their jumpers";
     return worn ? `${nameOf(session, look.wearer)} in ${nameOf(session, look.by)}'s jumper` : `${nameOf(session, look.by)}'s jumper on the runway`;
   },

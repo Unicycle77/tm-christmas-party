@@ -424,14 +424,18 @@ Ugly jumper (backlog task 6), from the ABCD party's Christmas night with Ugly ju
 | `ugly-jumper-guest-wearing.jpg` | Mei's phone once Greg's jumper is on Mei: "You're wearing Greg's jumper.", "Your jumper for tonight", "How much do you hate it?", 1 ("I'd wear it again") to 5 ("Burn it") with 4 pressed in, gold "Hate it 4 out of 5" (party ABCD, 2026-12-22) |
 | `ugly-jumper-guest-hated.jpg` | After sending it: "You hate it 4 out of 5. 1 thing left to do." and the "✓ Hated" stamp (party ABCD, 2026-12-22) |
 | `ugly-jumper-main-walk.jpg` | The TV: Greg's jumper at the front of the runway, one sleeve never knitted, "Knitted by Greg", "UGLY JUMPER · 2 of 6" (party ABCD, 2026-12-22) |
-| `ugly-jumper-main-worn.jpg` | "▶ Put it on Mei": Mei's headshot in the gold frame, the neck of Greg's jumper at the bottom of it, "Hated 4 out of 5" under the name (party ABCD, 2026-12-22) |
-| `ugly-jumper-main-everyone.jpg` | "Show everyone": all six in the jumper they were given, "by Alex · hated 2" and so on, Tom's (on Alex) most hated and ringed in gold, "UGLY JUMPER · most hated wins" (party ABCD, 2026-12-22) |
+| `ugly-jumper-main-worn.jpg` | "▶ Put it on Mei": Mei's headshot in the gold frame, the neck of Greg's jumper at the bottom of it, "✓ Hated" stamped under the name once Mei has scored it, never how much. Replaces the one that said "Hated 4 out of 5" (party ABCD, 2026-12-22) |
+| `ugly-jumper-main-everyone.jpg` | "Show everyone": all six in the jumper they were given, "Alex's", "worn by Greg" and so on, no scores yet, "UGLY JUMPER · most hated wins". Replaces the one with the scores on it (party ABCD, 2026-12-22) |
+| `ugly-jumper-main-landed.jpg` | "Show the scores", all landed: a paper tile by each knitter's name, then Tom's gold 5, the jumper and "Tom's" glowing (party ABCD, 2026-12-22) |
 | `ugly-jumper-main-scores.jpg` | The scoreboard afterwards: every headshot still in its jumper, Mei's with Christmas cracker's gold hat on the left corner too, the seals lower to clear the hems (party ABCD, 2026-12-23) |
 | `ugly-jumper-main-before-after.jpg` | Where a worn jumper sits, before (left: over the mouth of a headshot cropped at the neck) and after (right: its neck at the bottom of the portrait), on the runway, everyone and the scoreboard (party ABCD, 2026-12-22) |
 | `ugly-jumper-host-clock.jpg` | The host's task page while they knit: the clock at 1:52, "End now: send everyone's", Alex "✓ Submitted" (party ABCD, 2026-12-22) |
 | `ugly-jumper-host-done.jpg` | Time's up: "the task, 6 of 6 submitted", gold "▶ Start the runway", "Each jumper goes to the next guest on your list." (party ABCD, 2026-12-22) |
-| `ugly-jumper-host-worn.jpg` | Mei just dressed: "On the big screen: Mei in Greg's jumper", gold "▶ Send out Mei's", Greg's "waiting for Mei", the ones to come dimmed, Alex's 2 already on Points (party ABCD, 2026-12-22) |
-| `ugly-jumper-host-everyone.jpg` | "Show everyone" pressed in, every hate in, and the same numbers on Points (party ABCD, 2026-12-22) |
+| `ugly-jumper-host-worn.jpg` | Mei just dressed: "On the big screen: Mei in Greg's jumper", gold "▶ Send out Mei's", Alex's "✓ hated", Greg's "waiting for Mei", the ones to come dimmed, nothing on Points until the scores are up (party ABCD, 2026-12-22) |
+| `ugly-jumper-host-everyone.jpg` | Everyone's up and has scored: gold "Show the scores", every row "✓ hated" with no numbers, Points still empty (party ABCD, 2026-12-22) |
+| `ugly-jumper-host-waiting.jpg` | The same with Mei still to score: "Waiting for Mei to score Greg's jumper." and "Show the scores without Mei" where the gold goes (party ABCD, 2026-12-22) |
+| `ugly-jumper-host-landed.jpg` | The scores are up: gold "Done: back to Run of show →" in the same place, "Show the scores again", the numbers in the list and on Points (party ABCD, 2026-12-22) |
+| `ugly-jumper-host-adhoc.jpg` | The same off the run of show: gold "Done: end Ugly jumper", and no Points (party ABCD, 2026-12-22) |
 | `ugly-jumper-host-locked.jpg` | The same page on the completed party: "· 🔒 locked" after the list's line and on Points (party ABCD, 2026-12-22) |
 
 Pin the nose on Rudolph (backlog task 9), from the ABCD party with it as task 6 of 8, drawn by `docs/guest-shots/rudolph.ts` (Priya closest, Sam and Greg on the wrong reindeer, Tom never tapped):

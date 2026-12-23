@@ -3,6 +3,7 @@ import { ReadOut } from "../conversions/ReadOut";
 import { formatTime, parseClock } from "../games/bells/data";
 import { scoresToShow, ShowScores } from "../games/snowflake/HostControls";
 import { flakeRows } from "../games/snowflake/pointsRows";
+import { scoresKnown, scoresLanded } from "../games/uglyJumper/data";
 import { useServerNow } from "../serverTime";
 import type { Scoreboard, Session } from "../types";
 import { enterPoints, type TaskEntry } from "./data";
@@ -43,13 +44,15 @@ export function Points({ code, session, board, onScreen, id, onDone }: {
     void enterPoints(code, board, onScreen, id, entry);
   };
   // Snowflake: each row has its snowflake, and only a letter until the names go up on the TV, in the TV's order.
-  const now = useServerNow(task.game === "snowflake" && session.display?.step === "snowflakes");
+  const now = useServerNow((task.game === "snowflake" && session.display?.step === "snowflakes") || (task.game === "uglyJumper" && session.display?.step === "runway"));
   const flakes = task.game === "snowflake" ? flakeRows(session, task, lock.locked, now) : undefined;
   if (flakes?.rows.size) {
     const order = [...flakes.rows.keys()];
     const at = (c: string) => (flakes.rows.has(c) ? order.indexOf(c) : order.length);
     contestants.sort(([a], [b]) => at(a) - at(b));
   }
+  // Ugly jumper has its own "Done" where its gold is, once the scores have landed.
+  const jumperDone = task.game === "uglyJumper" && scoresLanded(session, now);
   const showing = !!flakes && scoresToShow(session, now);
   const nameOf = (c: string) => flakes?.rows.get(c)?.label ?? board?.contestants?.[c]?.name ?? "";
   const stays = (c: string) => task.dq?.[c] ? `${nameOf(c)}'s DQ stays`
@@ -66,7 +69,7 @@ export function Points({ code, session, board, onScreen, id, onDone }: {
       : task.scoring === "lowest" ? "Lowest wins" : "Highest wins"}${
       loud && task.dqOver !== undefined ? ` · over ${task.dqOver} dB is a DQ` : ""} · ${
       contestants.filter(([c]) => task.results?.[c] !== undefined || task.dq?.[c]).length} of ${contestants.length} ${timed ? "played" : "measured"}`
-    : `${contestants.filter(([c]) => worked.points[c] !== undefined).length} of ${contestants.length} scored${task.game === "uglyJumper" ? " · from the wearers' phones, and yours to change" : ""}`;
+    : `${contestants.filter(([c]) => worked.points[c] !== undefined).length} of ${contestants.length} scored${task.game === "uglyJumper" ? (scoresKnown(session, now) ? " · from the wearers' phones, and yours to change" : " · from the wearers' phones, once the scores are up") : ""}`;
   const bonuses = contestants.reduce((n, [c]) => n + bonusOf(task, c), 0);
 
   // Secret Tasks scores itself: the reveal works the points out, and they land here when the host lowers the curtain.
@@ -108,7 +111,7 @@ export function Points({ code, session, board, onScreen, id, onDone }: {
       </ul>
       {before && <p className="muted small sb-before-key"><span className="sb-before" aria-hidden="true" /> before the DQ</p>}
       {measured && task.unit && <ReadOut code={code} session={session} board={board} id={id} last={last} />}
-      {showing ? <ShowScores code={code} session={session} /> : allScored(board, task) && <button className="big" onClick={onDone}>Done: back to Run of show →</button>}
+      {showing ? <ShowScores code={code} session={session} /> : !jumperDone && allScored(board, task) && <button className="big" onClick={onDone}>Done: back to Run of show →</button>}
     </section>
   );
 }

@@ -69,8 +69,8 @@ export interface Game {
   ownList?: boolean;
   /** Main screen, collecting: replaces the task card in the middle. */
   Collecting?: ComponentType<{ code: string; session: Session; viewOnly: boolean }>;
-  /** Host phone, collecting: the round's own control, above the player list (the gold "next thing" while the round is on). */
-  Round?: ComponentType<{ code: string; session: Session }>;
+  /** Host phone, collecting: the round's own control, above the player list (the gold "next thing" while the round is on). `onDone`: where its own gold "Done" goes, if it has one. */
+  Round?: ComponentType<{ code: string; session: Session; onDone?: () => void }>;
   /** Main screen, for every step but "list". `viewOnly` (an extra screen): no controls, and never writes to the session. */
   Stage: ComponentType<{ code: string; session: Session; display: Display; viewOnly: boolean }>;
   /** The player's phone, below their name. */
