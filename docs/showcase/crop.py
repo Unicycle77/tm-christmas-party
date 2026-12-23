@@ -21,7 +21,7 @@ DOORS = {
 TVS = {
     "deck": ("deck-tree-main-fell", 0, 0, 1600), "cracker": ("cracker-main-won", 30, 30, 1440), "santa": ("secret-santa-main-wrong", 150, 70, 1300),
     "snowflake": ("snowflake-main-scores", 0, 0, 1600), "days": ("twelve-days-main-line", 210, 150, 1200), "advent": ("advent-main-named", 0, 0, 1600),
-    "gingerbread": ("gingerbread-main-icing", 90, 30, 1420), "jumper": ("ugly-jumper-main-everyone", 0, 0, 1600), "rudolph": ("rudolph-main-lit", 200, 50, 1280),
+    "gingerbread": ("gingerbread-main-icing", 90, 30, 1420), "jumper": ("ugly-jumper-main-landed", 0, 0, 1600), "rudolph": ("rudolph-main-lit", 200, 50, 1280),
     "bells": ("bells-main-done", 70, 40, 1480), "prize": ("haul-main-winner", 0, 0, 1600), "secret": ("main-secret-tasks", 230, 70, 1140),
     "photos": ("photos-main-everyone", 0, 0, 1600), "headshot": ("headshot-main-everyone", 0, 0, 1600),
     "end": ("ugly-jumper-main-scores", 100, 0, 1390),

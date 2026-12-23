@@ -342,11 +342,15 @@ const SHOTS = {
   "ugly-jumper-main-walk": ["tv-uj-walk"],
   "ugly-jumper-main-worn": ["tv-uj-worn"],
   "ugly-jumper-main-everyone": ["tv-uj-everyone"],
+  "ugly-jumper-main-landed": ["tv-uj-landed"],
   "ugly-jumper-main-scores": ["tv-uj-scores", "", async (p) => { await p.waitForTimeout(2500); }],
   "ugly-jumper-host-clock": ["host-uj-clock"],
   "ugly-jumper-host-done": ["host-uj-done"],
   "ugly-jumper-host-worn": ["host-uj-worn"],
   "ugly-jumper-host-everyone": ["host-uj-everyone"],
+  "ugly-jumper-host-waiting": ["host-uj-waiting"],
+  "ugly-jumper-host-landed": ["host-uj-landed"],
+  "ugly-jumper-host-adhoc": ["host-uj-adhoc"],
   "ugly-jumper-host-locked": ["host-uj-locked"],
   // Pin the nose on Rudolph, from the ABCD party (docs/guest-shots/rudolph.ts). Sam's phone: before the clock (and the harder
   // round), get ready, the nine reindeer, the dark (and upside down), his nose just tapped, sent. The TV: eyes on your

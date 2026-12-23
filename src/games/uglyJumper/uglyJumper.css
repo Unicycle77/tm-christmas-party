@@ -18,6 +18,9 @@
 /* the host */
 .uj-round { display: grid; gap: 0.7rem; }
 .uj-round > .muted { margin: 0; }
+/* where the gold will be, as tall, while a wearer hasn't scored */
+.uj-waiting { display: grid; place-content: center; justify-items: center; gap: 0.3rem; min-height: 4rem; text-align: center; }
+.uj-waiting p { margin: 0; }
 
 /* the TV: the net is pale yarn there, against the dark */
 .uj-stage { display: grid; place-items: center; overflow: hidden; padding-bottom: 10vh; }
@@ -36,9 +39,10 @@
   background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.15rem 0.8rem;
   font-family: var(--typewriter); font-size: clamp(0.9rem, 2.4vmin, 1.8rem); letter-spacing: 0.05em; box-shadow: 0 3px 8px #000a; white-space: nowrap;
 }
-.uj-stage figcaption .by, .uj-stage figcaption .hate { font-size: clamp(0.8rem, 1.9vmin, 1.4rem); }
-.uj-stage figcaption .by b { color: var(--burgundy); }
-.uj-stage figcaption .hate { color: var(--burgundy); animation: uj-in 0.5s ease-out backwards; }
+.uj-stage figcaption .by { font-size: clamp(0.8rem, 1.9vmin, 1.4rem); }
+/* scored: the wearer's phone's own stamp, on paper, never the number */
+.uj-sealed { background: var(--paper); border: 2px solid var(--gold-dark); box-shadow: 0 3px 8px #000a; padding: 0.5rem 1.2rem; animation: uj-in 0.5s ease-out backwards; }
+.uj-sealed .stamp { display: inline-block; margin: 0; font-size: clamp(0.9rem, 2.4vmin, 1.8rem); }
 /* down the runway: from small at the back to the front, swaying at the hips it doesn't have */
 .uj-walk { width: min(66vh, 80vw); transform-origin: 50% 100%; animation: uj-walk 4s cubic-bezier(0.3, 0, 0.4, 1) backwards; }
 .uj-walk .uj-svg { filter: drop-shadow(0 1.6vh 1.4vh #0009); animation: uj-sway 1s ease-in-out 4 alternate; }
@@ -62,8 +66,19 @@
 .uj-everyone { display: grid; gap: 2.4vh 3vw; justify-content: center; }
 .uj-everyone .uj-model { gap: 1vh; animation: uj-in 0.6s ease-out backwards; animation-delay: calc(var(--i) * 0.15s); }
 .uj-everyone .uj-worn { animation: none; }
-.uj-model.most .uj-dressed { filter: drop-shadow(0 0 1vh var(--gold-bright)) drop-shadow(0 0 2.6vh var(--gold)); }
-.uj-stage .uj-model.most .name { box-shadow: 0 0 0 4px var(--gold-bright), 0 0 32px var(--gold); }
+.uj-everyone figcaption span { max-width: calc(88vw / var(--cols) - 4vw); overflow: hidden; text-overflow: ellipsis; }
+/* the scores: a paper tile on the corner of the knitter's name; the most hated is gold, and last (Snowflake's .sf-points) */
+.uj-tag { position: relative; display: grid; }
+.uj-points {
+  position: absolute; left: calc(100% - 0.35em); top: 50%; z-index: 2; display: grid; place-items: center; width: 1.7em; aspect-ratio: 1; margin-top: -0.85em; rotate: 5deg;
+  font: bold clamp(1.2rem, 3.4vmin, 2.6rem) / 1 var(--typewriter); color: var(--ink); background: var(--paper); border: 2px solid var(--gold-dark); border-radius: 6px;
+  box-shadow: 0 4px 10px #000a; animation: sf-points-in 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+.most .uj-points { left: calc(100% - 0.12em); top: auto; bottom: -0.1em; margin: 0; font-size: clamp(1.8rem, 5.4vmin, 4rem); background: var(--gold-gradient); border: 3px solid var(--gold-edge); border-radius: 8px; rotate: -6deg; }
+/* the winner is whoever knitted it: the jumper and their name glow, not the face it's on */
+.uj-everyone .uj-worn { transition: filter 0.9s ease-out; }
+.uj-model.most .uj-worn { filter: drop-shadow(0 0 1vh var(--gold-bright)) drop-shadow(0 0 2.4vh var(--gold)); }
+.uj-stage .uj-model.most .name { box-shadow: 0 0 0 4px var(--gold-bright), 0 0 32px var(--gold); transition: box-shadow 0.9s ease-out; }
 
 /* the scoreboard: on their frame for the rest of the night, swaying with it, under any paper hat and behind the seal */
 .scoreboard-stage .sb-jumper { z-index: 1; filter: drop-shadow(3px 5px 3px rgba(0, 0, 0, 0.45)); }
@@ -72,5 +87,5 @@
 .scoreboard-stage .sb-dressed .sb-frame-container { margin-bottom: 83px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .uj-walk, .uj-walk .uj-svg, .uj-walk figcaption, .uj-stage figcaption .hate, .uj-svg.uj-worn, .uj-everyone .uj-model { animation: none; }
+  .uj-walk, .uj-walk .uj-svg, .uj-walk figcaption, .uj-sealed, .uj-svg.uj-worn, .uj-everyone .uj-model, .uj-points { animation: none; transition: none; }
 }
