@@ -7,7 +7,7 @@ export type TaskGame = GameId | "light";
 /**
  * What the main screen is showing. Only host / first-player may write this.
  * "list" = the lobby. "curtain" = the curtain between contestants (with the portrait, if any). The other steps belong to the active game; a step without a uid shows everyone
- * ("grid" = everyone's photo; "envelopes" = Secret Tasks; "snowflakes" = Snowflake's unfold, one guest at a time, then all hanging; "bells" = Ring the bells; "biscuits" = Gingerbread's trays out of the oven;
+ * ("grid" = everyone's photo; "envelopes" = Secret Tasks; "snowflakes" = Snowflake's unfold, one at a time, then all hanging, then their scores; "bells" = Ring the bells; "biscuits" = Gingerbread's trays out of the oven;
  * "days" = The twelve days' song and its board; "noses" = Pin the nose on Rudolph).
  * "scoreboard" belongs to no game: the party's scoreboard, which can go up whatever game is on. Nor does "tasktext":
  * a task's text on the paper task card (`task` says which).
@@ -36,9 +36,9 @@ export interface Display {
   task?: string;
   /** The task text step: which part of a multi-part task is up (0 is the first, and what's up when absent). */
   part?: number;
-  /** "snowflakes": when the latest unfold (or "Hang them all") started; "biscuits": when the first tray came out; "noses": when the first nose was pinned. Database time. */
+  /** "snowflakes": when the latest step (an unfold, "Hang them all", "Show the scores") started; "biscuits": when the first tray came out; "noses": when the first nose was pinned. Database time. */
   revealAt?: number;
-  /** "snowflakes": how many have unfolded, one more than there are snowflakes once they all hang; "biscuits": how many trays after the first are out; "runway": the beat, two for each jumper (walking, then worn), then everyone. */
+  /** "snowflakes": how many have unfolded, one more than there are snowflakes once they all hang, two more once their scores go up; "biscuits": how many trays after the first are out; "runway": the beat, two for each jumper (walking, then worn), then everyone. */
   out?: number;
   /** "biscuits": the icing is measured on screen, every biscuit together, most iced first; "noses": Rudolph's own nose is lit, with everyone's inches. */
   numbers?: boolean;

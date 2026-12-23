@@ -122,11 +122,11 @@ export const openAt = (k: number) => `rotate(${k * 60}deg) scaleX(${k % 2 ? -1 :
 
 /**
  * A snowflake: the wedge six times round its point. `open` false: all six lie on the first (the folded wedge); true: they fan
- * out. `apart`: the pieces drift away from each other along the middle of each piece (a snowflake that fell apart). The SVG is
+ * out. `only`: just these of the six (one piece of a snowflake that fell apart). `apart`: the pieces drift away from each other along the middle of each piece (a snowflake that fell apart). The SVG is
  * the snowflake's square, the point in the middle.
  */
-export function SnowflakeArt({ cuts, paper, open = true, apart = false, style, className }: {
-  cuts: Stroke[]; paper: Paper; open?: boolean; apart?: boolean; style?: CSSProperties; className?: string;
+export function SnowflakeArt({ cuts, paper, open = true, apart = false, only, style, className }: {
+  cuts: Stroke[]; paper: Paper; open?: boolean; apart?: boolean; only?: number[]; style?: CSSProperties; className?: string;
 }) {
   const id = cleanId(useId());
   const groups = useMemo(() => groupsOf(paper.holds), [paper]);
@@ -145,7 +145,7 @@ export function SnowflakeArt({ cuts, paper, open = true, apart = false, style, c
           <WedgePaper id={id} cuts={cuts} paper={paper} />
         </g>
       </defs>
-      {[0, 1, 2, 3, 4, 5].map((k) => (
+      {(only ?? [0, 1, 2, 3, 4, 5]).map((k) => (
         <g key={k} className="sf-copy" style={{ transform: `${apart && open ? drift(k) : ""}${open ? openAt(k) : openAt(0)}` }}>
           <use href={`#${id}-w`} />
         </g>

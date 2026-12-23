@@ -13,8 +13,6 @@ import type { Stroke } from "../../drawing/strokes";
  */
 
 export const WEDGE = 1000;
-/** Wedge units to the inch: 4 inches from the point to the rim. */
-export const UNITS_PER_INCH = WEDGE / 4;
 /** The point of the wedge, the centre of the snowflake. */
 export const APEX = { x: 500, y: 1000 } as const;
 /** Half the wedge's angle: the folds are 30° either side of straight up. */
@@ -45,16 +43,11 @@ export interface Paper {
   fallen: Uint8Array;
   /** Bitmap size, `N` × `N`. */
   size: number;
-  /** The whole snowflake's paper, six wedges of the kept piece, in square inches to 0.1. */
-  sqIn: number;
   /** Which folds the kept piece holds on to. */
   holds: { left: boolean; right: boolean };
   /** How many pieces it unfolds into: 1 when it holds both folds, 3 with one, 6 with neither; 0 with nothing left. */
   pieces: number;
 }
-
-/** A blank wedge's paper, for a guest who cut nothing: the whole sheet. */
-export const WHOLE_SQ_IN = Math.round(Math.PI * 4 * 4 * 10) / 10;
 
 const inWedge = (x: number, y: number) => {
   const dx = x - APEX.x, dy = APEX.y - y;
@@ -125,9 +118,8 @@ export function paperOf(cuts: Stroke[]): Paper {
     if (fromFold(x, y, 1) <= NEAR * UNIT) right++;
   }
   const holds = { left: left >= HOLD, right: right >= HOLD };
-  const px = UNIT / UNITS_PER_INCH;
   const pieces = count < CRUMB ? 0 : holds.left && holds.right ? 1 : holds.left || holds.right ? 3 : 6;
-  return { kept, fallen, size: N, sqIn: Math.round(count * px * px * 6 * 10) / 10, holds, pieces };
+  return { kept, fallen, size: N, holds, pieces };
 }
 
 /**

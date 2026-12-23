@@ -274,16 +274,21 @@ const SHOTS = {
     await (await chooser).setFiles([new URL("./prizes/sock-puppet.jpg", import.meta.url).pathname]);
   }],
   "lock-guest-join": ["join-locked"],
-  // Snowflake (task 6): Sam's phone mid-cut, a bit falling away, then sent; the host's page while the clock runs, during
-  // the unfold, and the morning after with the party locked; the TV unfolding Priya's, Greg's fallen apart, and all hanging
+  // Snowflake (task 6): Sam's phone mid-cut, a bit falling away, then sent; the host's page while the clock runs, after Greg's
+  // falls apart, while judging, with everyone judged, with the names up, and the morning after with the party locked; the TV
+  // unfolding Priya's, Greg's fallen apart, all hanging by letter, and the scores up.
   "snowflake-guest-cutting": ["sf-cutting", "&motion=1", async (p) => { await cutOnPad(p, [[230, 330], [330, 230], [400, 330], [230, 330]]); await p.waitForTimeout(250); }],
   "snowflake-guest-sent": ["sf-sent"],
   "snowflake-host-clock": ["host-sf-clock"],
   "snowflake-host-unfold": ["host-sf-unfold"],
+  "snowflake-host-judge": ["host-sf-judge"],
+  "snowflake-host-judged": ["host-sf-judged"],
+  "snowflake-host-scores": ["host-sf-scores"],
   "snowflake-host-locked": ["host-sf-locked"],
   "snowflake-main-unfold": ["tv-sf-unfold"],
   "snowflake-main-apart": ["tv-sf-apart"],
   "snowflake-main-hanging": ["tv-sf-hang"],
+  "snowflake-main-scores": ["tv-sf-scores"],
   // Gingerbread, from the ABCD party (docs/guest-shots/gingerbread.ts). Sam's phone: before the clock, halfway through icing
   // (Send my biscuit), asking to send, and sent. The TV: the clock, the first and second trays out of the oven, every biscuit
   // measured (Tom's icing on the plate ringed, Priya's 5, Greg's bonus). The host's task page: before, while they ice, time's

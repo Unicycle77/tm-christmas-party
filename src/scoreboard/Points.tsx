@@ -1,10 +1,13 @@
-import { Fragment, useState } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { ReadOut } from "../conversions/ReadOut";
 import { formatTime, parseClock } from "../games/bells/data";
+import { scoresToShow, ShowScores } from "../games/snowflake/HostControls";
+import { flakeRows } from "../games/snowflake/pointsRows";
+import { useServerNow } from "../serverTime";
 import type { Scoreboard, Session } from "../types";
 import { enterPoints, type TaskEntry } from "./data";
 import { LockedLine, LockState, useTaskLock } from "./partyLock";
-import { bonusOf, isMeasured, LO, ordinal, overLine, targetOf, workOut } from "./measured";
+import { bonusOf, handPoints, isMeasured, LO, ordinal, overLine, targetOf, workOut } from "./measured";
 import { currentTotals } from "./scoring";
 import { allScored, LIGHT, list, plural } from "./tasks";
 
@@ -49,7 +52,16 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
     if (typed) setLast(typed);
     void enterPoints(code, board, onScreen, id, entry);
   };
-  const nameOf = (c: string) => board?.contestants?.[c]?.name ?? "";
+  // Snowflake: each row has its snowflake, and only a letter until the names go up on the TV, in the TV's order.
+  const now = useServerNow(task.game === "snowflake" && session.display?.step === "snowflakes");
+  const flakes = task.game === "snowflake" ? flakeRows(session, task, lock.locked, now) : undefined;
+  if (flakes?.rows.size) {
+    const order = [...flakes.rows.keys()];
+    const at = (c: string) => (flakes.rows.has(c) ? order.indexOf(c) : order.length);
+    contestants.sort(([a], [b]) => at(a) - at(b));
+  }
+  const showing = !!flakes && scoresToShow(session, now);
+  const nameOf = (c: string) => flakes?.rows.get(c)?.label ?? board?.contestants?.[c]?.name ?? "";
   const stays = (c: string) => task.dq?.[c] ? `${nameOf(c)}'s DQ stays`
     : worked.points[c] !== undefined ? `${nameOf(c)} stays on ${worked.points[c]}` : `${nameOf(c)} stays without points`;
   const onEnterFor = (c: string): EntryFor => (entry) => lock.locked ? setTapped(c) : enter(entry(c));
@@ -61,7 +73,6 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
     : measured
     ? `${timed ? "Fastest wins · times from the bells" : target === "second" ? "Second longest wins · lengths from the rolls"
       : target === "median" ? "The median wins · sizes from the pages"
-      : task.game === "snowflake" ? "Least paper wins · measured from the cuts"
       : task.game === "rudolph" ? "Closest nose wins · inches from the taps"
       : task.game === "cracker" ? "Most crackers wins · counted from the pulls"
       : task.scoring === "lowest" ? "Lowest wins" : "Highest wins"}${
@@ -102,7 +113,7 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
               result={task.results?.[c]} dq={!!task.dq?.[c]} given={task.given?.[c]} bonus={bonusOf(task, c)}
               points={worked.points[c]} auto={worked.auto[c]} place={worked.place[c]} before={worked.before[c]} onEnter={onEnterFor(c)}
               locked={lock.locked} onLocked={() => setTapped(c)} />
-          : <PointsRow name={con.name} total={totals[c] ?? 0} points={worked.points[c]} given={(task.given ?? task.scores)?.[c]}
+          : <PointsRow name={nameOf(c)} total={flakes?.lettered ? undefined : totals[c] ?? 0} flake={flakes?.rows.get(c)} points={worked.points[c]} given={handPoints(task)[c]}
               dq={!!task.dq?.[c]} bonus={bonusOf(task, c)} before={worked.before[c]} onEnter={onEnterFor(c)} />}
           {lock.locked && tapped === c && <li className="sb-locked"><LockedLine what={stays(c)} /></li>}
         </Fragment>)}
@@ -110,7 +121,7 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
       {before && <p className="muted small sb-before-key"><span className="sb-before" aria-hidden="true" /> before the DQ</p>}
       {light && <p className="muted small">Change the order on <button className="link" onClick={onLight}>{LIGHT}</button>.</p>}
       {measured && task.unit && !light && <ReadOut code={code} session={session} board={board} id={id} last={last} />}
-      {allScored(board, task) && <button className="big" onClick={onDone}>Done: back to Run of show →</button>}
+      {showing ? <ShowScores code={code} session={session} /> : allScored(board, task) && <button className="big" onClick={onDone}>Done: back to Run of show →</button>}
     </section>
   );
 }
@@ -139,10 +150,11 @@ function BonusChip({ name, bonus, onEnter }: { name: string; bonus: number; onEn
  * One contestant on a by-hand task: DQ by the name, then 1 to 5, and +1 (or +2) for bonus points on top. Tapping the
  * pressed chip takes the points away. A DQ keeps the points they were given, struck through; a dashed chip
  * is what they had before someone else's DQ moved them up. Points typed in before there was a bonus (0, 6, 2.5)
- * show as one more pressed chip, until tapped away.
+ * show as one more pressed chip, until tapped away. Snowflake's rows have the snowflake itself on the left (`flake`), and no
+ * running total while they go by letter: it would give the guest away.
  */
-function PointsRow({ name, total, points, given, dq, bonus, before, onEnter }: {
-  name: string; total: number; points?: number; given?: number; dq: boolean; bonus: number; before?: number; onEnter: EntryFor;
+function PointsRow({ flake, name, total, points, given, dq, bonus, before, onEnter }: {
+  flake?: { art: ReactNode; note?: string }; name: string; total?: number; points?: number; given?: number; dq: boolean; bonus: number; before?: number; onEnter: EntryFor;
 }) {
   // What a tap means: the points they end up with, so take off what the DQs moved them up by.
   const moved = !dq && points !== undefined && given !== undefined ? points - given : 0;
@@ -151,8 +163,9 @@ function PointsRow({ name, total, points, given, dq, bonus, before, onEnter }: {
   const odd = dq ? (given !== undefined && !CHIPS.includes(given) ? given : undefined) : shown !== undefined && !CHIPS.includes(shown) ? shown : undefined;
   const cls = (n: number) => dq && given === n ? "was" : before === n ? "before" : undefined;
   return (
-    <li>
-      <span className="sb-name">{name}<span className="muted small sb-now">now {total}</span></span>
+    <li className={flake && "sb-flake"}>
+      {flake?.art}
+      <span className="sb-name">{name}<span className="muted small sb-now">{flake?.note ?? (total !== undefined && `now ${total}`)}</span></span>
       <div className="choices marks sb-dq">
         <button aria-pressed={dq} aria-label={`Disqualify ${name}`} onClick={() => onEnter((c) => ({ dq: one(c, dq ? null : true) }))}>DQ</button>
       </div>

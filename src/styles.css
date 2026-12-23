@@ -1685,7 +1685,7 @@ button.name-tag:focus-visible { outline: 2px solid var(--gold-bright); }
 @keyframes sf-drop { to { transform: translateY(60%) rotate(18deg); opacity: 0; } }
 .sf-tools .muted { color: #7a6a55; margin: 0; }
 
-/* The TV: one snowflake unfolding big in the middle, then all of them hanging and falling slowly. */
+/* The TV: one snowflake unfolding big in the middle, then all of them hanging from threads. */
 .sf-stage { display: grid; place-items: center; overflow: hidden; padding-bottom: 8vh; }
 .sf-flake { display: block; width: 100%; height: 100%; overflow: visible; }
 /* the glow and shadow on the whole snowflake, not each wedge, so the folds don't show a seam */
@@ -1694,30 +1694,50 @@ button.name-tag:focus-visible { outline: 2px solid var(--gold-bright); }
 .sf-copy { transition: transform var(--fan, 1.8s) cubic-bezier(0.45, 0, 0.2, 1); }
 .sf-one { display: grid; justify-items: center; gap: 2vh; margin: 0; width: 66vh; }
 .sf-one .sf-flake { width: 66vh; height: 66vh; }
-.sf-stage figcaption { display: grid; justify-items: center; gap: 0.6vh; }
+.sf-stage figcaption { position: relative; z-index: 1; display: grid; justify-items: center; gap: 0.6vh; }
 .sf-stage figcaption span {
   background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.2rem 1rem; font-family: var(--typewriter);
   font-size: clamp(1rem, 2.6vmin, 2rem); letter-spacing: 0.05em; box-shadow: 0 3px 8px #000a; animation: hang 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
 }
 .sf-stage figcaption .length { font-size: clamp(0.8rem, 2vmin, 1.5rem); }
-.sf-line { display: grid; grid-template-columns: repeat(var(--cols), var(--sf)); gap: 3vh 4vw; justify-content: center; align-items: start; }
-.sf-cell { margin: 0; display: grid; justify-items: center; gap: 1vh; animation: sf-fall 3.2s cubic-bezier(0.25, 0.6, 0.35, 1) backwards; animation-delay: calc(var(--i) * 0.45s); }
-.sf-hang { position: relative; width: var(--sf); height: var(--sf); animation: sf-sway 6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.3s); }
-.sf-cell.won figcaption .name { box-shadow: 0 0 0 4px var(--gold-bright), 0 0 32px var(--gold); }
-@keyframes sf-fall { from { transform: translateY(-110vh) rotate(-40deg); } }
-@keyframes sf-sway { from { transform: translateY(-1.2vh) rotate(calc(var(--sway) * 6deg - 4deg)); } to { transform: translateY(1.2vh) rotate(calc(var(--sway) * 6deg + 4deg)); } }
-/* the gold 5 tile stamped on the winner (tm-party-games' Median duck and snake) */
-.sf-hang .five {
-  position: absolute; z-index: 3; display: grid; place-items: center; font-family: var(--typewriter); font-weight: bold; line-height: 1; pointer-events: none;
-  top: 50%; left: 50%; width: clamp(2.4rem, 7vmin, 6rem); aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-6deg);
-  background: var(--gold-gradient); border: 3px solid var(--gold-edge); border-radius: 8px; color: var(--ink); font-size: clamp(1.6rem, 5vmin, 4.2rem);
-  box-shadow: 0 6px 14px #000a; animation: sf-stamp-in 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; animation-delay: 3.6s;
+/* All of them, on threads that run up off the top: high and low by turns so no thread crosses a snowflake, each turning a
+   little round its thread. Three or fewer hang in one line (.sf-line), bigger. */
+.sf-rail { --col: calc(82vw / max(var(--n), 3)); --d: min(36vh, calc(var(--col) * 1.42)); position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--n), var(--col)); justify-content: center; }
+.sf-line .sf-rail { --d: min(56vh, calc(var(--col) * 0.85)); }
+.sf-hung { position: relative; margin: 0; padding-top: 6vh; display: grid; align-content: start; justify-items: center; justify-content: center; gap: 1.2vh; animation: sf-lower 3.2s cubic-bezier(0.2, 0.7, 0.25, 1) backwards; animation-delay: calc(var(--i) * 0.35s); }
+.sf-hung.low { padding-top: 46vh; }
+.sf-line .sf-hung { padding-top: 14vh; }
+.sf-spot { position: relative; width: var(--d); height: var(--d); }
+.sf-piece { position: absolute; inset: 0; perspective: 90vh; perspective-origin: var(--x) 50%; }
+.sf-thread { position: absolute; left: var(--x); bottom: calc(100% - var(--y)); width: 2px; height: 170vh; margin-left: -1px; background: linear-gradient(90deg, #fff8e6, #cdbd98); box-shadow: 1px 0 2px #0008; }
+.sf-turn { position: absolute; inset: 0; transform-origin: var(--x) 50%; animation: sf-turn var(--turn) ease-in-out var(--from) infinite alternate; }
+.sf-knot { position: absolute; left: var(--x); top: var(--y); width: 7px; height: 7px; margin: -3px 0 0 -3.5px; border-radius: 50%; background: #d9c9a4; box-shadow: 0 1px 2px #0009; }
+@keyframes sf-turn { from { transform: rotateY(-32deg); } to { transform: rotateY(32deg); } }
+@keyframes sf-lower { from { transform: translateY(-110vh); } }
+.sf-hung figcaption .length { white-space: nowrap; }
+/* The scores: each label turns over from its letter to the name, then the points land on its corner; the coolest is gold, and last. */
+.sf-flip { position: relative; display: grid; place-items: center; perspective: 40vh; }
+.sf-hung .sf-flip .name { grid-area: 1 / 1; max-width: calc(var(--col) * 1.7); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; animation: none; }
+.sf-hung .named .front { opacity: 0; transform: rotateX(90deg); transition: transform 0.25s ease-in, opacity 0s 0.25s; }
+.sf-hung .sf-flip .back { animation: sf-flip-in 0.3s ease-out 0.25s backwards; }
+.sf-points {
+  position: absolute; left: calc(100% - 0.35em); top: 50%; z-index: 2; display: grid; place-items: center; width: 1.7em; aspect-ratio: 1; margin-top: -0.85em; rotate: 5deg;
+  font: bold clamp(1.2rem, 3.4vmin, 2.6rem) / 1 var(--typewriter); color: var(--ink); background: var(--paper); border: 2px solid var(--gold-dark); border-radius: 6px;
+  box-shadow: 0 4px 10px #000a; animation: sf-points-in 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) 0.55s backwards;
 }
-@keyframes sf-stamp-in { from { transform: translate(-50%, -50%) scale(2.2) rotate(0deg); opacity: 0; } }
+.sf-points i { position: absolute; left: 78%; bottom: 72%; padding: 0.15em 0.3em; font-size: 0.5em; font-style: normal; background: var(--paper); border: 2px solid var(--gold-dark); border-radius: 4px; }
+.top.named .sf-points { left: calc(100% - 0.12em); font-size: clamp(1.8rem, 5.4vmin, 4rem); background: var(--gold-gradient); border: 3px solid var(--gold-edge); border-radius: 8px; rotate: -6deg; }
+.sf-hung .top.named .back { box-shadow: 0 0 0 4px var(--gold-bright), 0 0 32px var(--gold); }
+@keyframes sf-flip-in { from { transform: rotateX(-90deg); opacity: 0; } }
+@keyframes sf-points-in { from { transform: scale(2.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .sf-copy, .sf-drop, .sf-cell, .sf-hang, .sf-hang .five, .sf-stage figcaption span { animation: none; transition: none; }
+  .sf-copy, .sf-drop, .sf-hung, .sf-turn, .sf-hung .named .front, .sf-hung .sf-flip .back, .sf-points, .sf-stage figcaption span { animation: none; transition: none; }
   .sf-drop { display: none; }
 }
+/* The host's points rows: the snowflake itself on the left, two lines tall, its 1 to 5 under its letter */
+.sb-rows li.sb-flake { grid-template-columns: 6rem minmax(0, 1fr) 3rem 3rem; gap: 0.5rem 0.6rem; margin-bottom: 0.6rem; }
+.sb-flake .sf-flake { grid-row: 1 / 3; width: 6rem; height: 6rem; filter: none; }
+.sb-flake .sb-chips { grid-row: 2; grid-column: 2 / -1; }
 
 /* ---- Pin the nose on Rudolph: the whole phone is the task (nine reindeer, then black); every nose on one poster on the TV ---- */
 .rn-poster { display: block; width: 100%; height: auto; overflow: visible; }
