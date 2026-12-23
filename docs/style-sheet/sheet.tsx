@@ -28,12 +28,12 @@ import { Dressed, Jumper } from "../../src/games/uglyJumper/Jumper";
 import { WOOLS, knit } from "../../src/games/uglyJumper/knit";
 import { Pens } from "../../src/drawing/Pens";
 import { KNITTED } from "../guest-shots/ugly-jumper";
-import { RudolphPoster } from "../../src/games/rudolph/Rudolph";
+import { RedNose, RudolphPoster } from "../../src/games/rudolph/Rudolph";
 import { Tree } from "../../src/games/advent/Tree";
 import { ThingPicture } from "../../src/games/deckTree/Art";
 import { KINDS } from "../../src/games/deckTree/things";
 import { Tree as LeaningTree } from "../../src/games/deckTree/Tree";
-import { GiftTag, Portrait, SantaHat } from "../../src/games/secretSanta/Parts";
+import { FramedHeadshot, GiftTag, Portrait, SantaHat } from "../../src/games/secretSanta/Parts";
 import { PAPERS, Present } from "../../src/games/secretSanta/Present";
 
 const noop = () => {};
@@ -452,8 +452,9 @@ function Sheet() {
               <RudolphPoster dark nose={{ x: 640, y: 980 }} />
               <RudolphPoster seed={3} lit nose={{ x: 262, y: 1112 }} />
               <div className="rn-tag right won"><span className="name">Priya</span><span className="length">0.3 in off</span><span className="five">5</span></div>
+              <FramedHeadshot contestant={SANTA.scoreboard!.contestants!.greg} state="right"><RedNose nose={{ of: "", x: 0.2, y: 0.41, r: 0.022, ratio: 800 / 480 }} contestant={SANTA.scoreboard!.contestants!.greg} className="rn-worn" /></FramedHeadshot>
             </div>
-            <Cap>The poster (<code>RudolphPoster</code>): nine reindeer, eight with black noses and Rudolph with none, for three seconds; the dark, with only the guest's own nose, after the tap; and on the stage, a guest's smaller red nose pinned on, Rudolph's own lit, with a gold string to a paper tag (<code>.rn-tag</code>), the closest with the gold 5</Cap>
+            <Cap>The poster (<code>RudolphPoster</code>): nine reindeer, eight with black noses and Rudolph with none, for three seconds; the dark, with only the guest's own nose, after the tap; and on the stage, a guest's smaller red nose pinned on, Rudolph's own lit, with a gold string to a paper tag (<code>.rn-tag</code>), the closest with the gold 5. Then the winner's headshot, glowing, with his lit nose on theirs (<code>RedNose</code>), which stays on the scoreboard all night</Cap>
           </Sec>
           <Sec title="Advent calendar" note="phone · stage">
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, alignItems: "center" }}>
@@ -478,7 +479,7 @@ function Sheet() {
                 <Portrait session={SANTA} uid="greg"><SantaHat className="ss-hat" /></Portrait>
               </div>
             </div>
-            <Cap>Six wrapping papers (<code>Present</code>), in the order the presents are opened; the paper gift tag (<code>GiftTag</code>), its cut corners and hole on the left, 80 characters at most. A guest's framed headshot (<code>Portrait</code>): <code>wrong</code>, in shadow and hung crooked; <code>right</code>, glowing (it wobbles once); and the best Secret Santa's hat (<code>SantaHat</code>) on the right corner, since a paper crown has the left</Cap>
+            <Cap>Six wrapping papers (<code>Present</code>), in the order the presents are opened; the paper gift tag (<code>GiftTag</code>), its cut corners and hole on the left, 80 characters at most. A guest's framed headshot (<code>Portrait</code>): <code>wrong</code>, in shadow and hung crooked; <code>right</code>, glowing (it wobbles once); and the best Secret Santa's hat (<code>SantaHat</code>) resting across the right corner, since a paper crown has the left</Cap>
           </Sec>
           <Sec title="Deck the tree" note="phone · stage">
             <div className="deck-sheet">

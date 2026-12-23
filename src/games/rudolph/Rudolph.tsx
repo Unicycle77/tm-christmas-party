@@ -1,3 +1,5 @@
+import type { ScoreboardContestant, WornNose } from "../../types";
+import { noseInWindow } from "./noses";
 import { H, NOSE_R, PIN_R, W, noseSvg, posterSvg, type Spot } from "./poster";
 
 const html = (svg: string) => ({ __html: svg });
@@ -15,3 +17,9 @@ export function RudolphPoster({ seed = 0, lit = false, dark, nose }: { seed?: nu
 /** A red nose, inside any SVG in the poster's units. */
 export const PinnedNose = ({ spot, r = PIN_R, lit = false }: { spot: Spot; r?: number; lit?: boolean }) =>
   <g dangerouslySetInnerHTML={html(noseSvg(spot, r, lit))} />;
+
+/** Rudolph's own lit nose over a contestant's, filling the window of their frame (inside its gold edge). Nothing if there's none. */
+export function RedNose({ nose, contestant, className }: { nose: WornNose | undefined; contestant: ScoreboardContestant | undefined; className: string }) {
+  const at = noseInWindow(nose, contestant);
+  return at ? <svg className={className} viewBox="0 0 140 184" aria-hidden="true"><PinnedNose spot={at} r={at.r} lit /></svg> : null;
+}

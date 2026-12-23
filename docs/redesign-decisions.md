@@ -646,6 +646,8 @@ Backlog task 9, built on 2026-12-22 on the drawing round (one tap is a one-point
 | Measuring | Inches on the poster (10 × 12½ in), to a tenth, so big and small phones compare. A tap off the poster counts, on the wall. | Real inches on the glass: a browser doesn't know them, and a small phone would have the edge. |
 | Scoring | Closest wins (5, 4, 3, 2, 1), ties share. Never tapping is a DQ. The host can change either on Points. | Only the second closest scores (the backlog's twist): the reveal is a race to his nose, and the room would cheer the wrong guest. |
 | The reveal | "▶ Pin the noses": the same poster, everyone's noses flying in, the furthest off first, each on a string to a name tag. Then "🔴 Light his nose": the real one lights, with everyone's inches and the gold 5. | Names on the noses: they land on top of each other. |
+| The winner's nose | After "Light his nose", "🔴 Give Priya the red nose": the poster gives way to their headshot, his lit nose drops onto theirs and a gold label says "Priya, the red-nosed". They have the moment to themselves (Jeffrey). It stays on their scoreboard headshot all night. Everyone tied gets one. A new round, or Reset scores, takes it off. | Only turning up on the scoreboard, where the headshots are small. |
+| Finding their nose | The big screen finds it in the headshot (Jeffrey: face detection can come back, without the camera or the light), as soon as the round is over. No face found: the host taps it on, and can always move it. | The winner tapping their own nose on their phone; a fixed spot, since heads sit differently in every photo; the host placing every one. |
 | The phone after | "Nose pinned." and their nose in the dark. It never says how close. | |
 | The zip | The poster with Rudolph's nose lit and the guest's pinned, as a PNG. | |
 
@@ -716,7 +718,7 @@ Backlog task 13, built on 2026-12-23 after a pair-design session: Claude propose
 | When it's told | All the guesses are saved until after the judging, then shown one at a time by the host: a right one glows and wobbles, a wrong one goes into shadow, hangs crooked, and the real Santa hangs beside it (Jeffrey). | Telling after each present; the Santa owning up. |
 | Judging | All the presents together, no givers. The host taps the four best in order: 5, 4, 3, 2, and 1 for any other. Sent nothing: 0. A right guess is a bonus point. | Scoring each out of five as it's opened: the first has nothing to compare it to. |
 | The results | One screen: every Santa, their present and their points, and only there who the best Secret Santa is (Jeffrey). | Announcing the winner before the results. |
-| The hat | The best Secret Santa wears a Santa hat on the scoreboard for the rest of the night, on the right corner. Christmas cracker's paper crown moved to the left corner to make room (Jeffrey). | The crown in the middle. |
+| The hat | The best Secret Santa wears a Santa hat on the scoreboard for the rest of the night, on the right corner. Christmas cracker's paper crown moved to the left corner to make room (Jeffrey). Each lies across its corner, the brim or band resting on the frame's top and side (Jeffrey). | The crown in the middle. |
 | No present | The recipient unwraps an empty box ("There's nothing in it.") and still guesses who forgot them. | |
 | More than ten | The judging screen drops the messages, so the photos keep their size. Claude's addition. | |
 | Host's controls | "Stop the clock", "← Change the order" and "Start again…" are Claude's additions, open to change. | |

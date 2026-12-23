@@ -134,7 +134,7 @@ function build() {
     uglyJumperShot(shot, tasks, session, ids);
   }
   // Pin the nose on Rudolph (docs/guest-shots/rudolph.ts): the same, on task 6.
-  if (/^(rn-|host-rn-|tv-rn-)/.test(shot)) { picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); rudolphShot(shot, tasks, session); }
+  if (/^(rn-|host-rn-|tv-rn-)/.test(shot)) { picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); for (const [id, src] of Object.entries({ ...PORTRAITS, tom: TOM })) Object.assign(contestants[id]!, { photo: src, crop: { x: 0.22, y: 0.09, w: 0.56, h: 0.589 } }); rudolphShot(shot, tasks, session); }
   // The advent calendar (docs/guest-shots/advent.ts): the same, on task 8, everyone with their own face.
   if (/^(av-|host-av-|tv-av-)/.test(shot)) {
     picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries([...ids, who].map((id) => [id, true])); q.set("later", "1");

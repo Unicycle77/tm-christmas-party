@@ -477,6 +477,18 @@
               ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
               ".validate": "newData.isNumber()"
             },
+            "noses": {
+              ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+              "$id": {
+                ".validate": "newData.child('of').isString()",
+                "of": { ".validate": "newData.isString() && newData.val().length <= 60" },
+                "$k": { ".validate": "($k === 'x' || $k === 'y' || $k === 'r' || $k === 'ratio') && newData.isNumber() && newData.val() >= 0 && newData.val() <= 20" }
+              }
+            },
+            "worn": {
+              ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+              "$id": { ".validate": "newData.val() === true" }
+            },
             "$other": { ".validate": false }
           },
           "deckTree": {

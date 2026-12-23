@@ -371,6 +371,11 @@ const SHOTS = {
   "rudolph-main-clock": ["tv-rn-clock"],
   "rudolph-main-noses": ["tv-rn-noses"],
   "rudolph-main-lit": ["tv-rn-lit"],
+  // Priya's headshot with his nose on, then the scoreboard after; the host's page for it, and tapping it on when the TV found no face
+  "rudolph-main-winner": ["tv-rn-winner"],
+  "rudolph-main-scores": ["tv-rn-scores"],
+  "rudolph-host-winner": ["host-rn-winner"],
+  "rudolph-host-place": ["host-rn-place"],
   "rudolph-host-start": ["host-rn-start"],
   "rudolph-host-harder": ["host-rn-turned"],
   "rudolph-host-dark": ["host-rn-dark"],

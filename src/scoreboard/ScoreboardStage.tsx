@@ -2,11 +2,12 @@ import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from
 import blank from "../assets/scoreboard/blank.jpg";
 import frame from "../assets/frame.png";
 import seal from "../assets/scoreboard/seal.png";
-import type { HeadshotCrop, Player, Scoreboard } from "../types";
+import type { HeadshotCrop, Player, Scoreboard, WornNose } from "../types";
 import { cropFill } from "./crop";
 import { Mosaic } from "./Mosaic";
 import { PaperHat } from "../games/cracker/Art";
 import { SantaHat } from "../games/secretSanta/Parts";
+import { RedNose } from "../games/rudolph/Rudolph";
 import { Jumper } from "../games/uglyJumper/Jumper";
 import { shownTotals } from "./scoring";
 import "./scoreboard.css";
@@ -19,7 +20,7 @@ import "./scoreboard.css";
  * into their new order, just like the original's Play button. Unless the host turned it off, anyone with a
  * headshot who hasn't checked in yet is a 3 by 4 mosaic of it, which sharpens to their face when they do.
  */
-export function ScoreboardStage({ board, players, hats, jumpers, santa }: {
+export function ScoreboardStage({ board, players, hats, jumpers, santa, noses }: {
   board: Scoreboard | undefined; players: Record<string, Player> | undefined;
   /** Christmas cracker's paper hats, by contestant: each winner wears theirs on their frame for the rest of the night. */
   hats?: Record<string, number>;
@@ -27,6 +28,8 @@ export function ScoreboardStage({ board, players, hats, jumpers, santa }: {
   jumpers?: Record<string, string>;
   /** The best Secret Santa, a contestant: the Santa hat is on the other corner of their frame for the rest of the night. */
   santa?: string;
+  /** Rudolph's red nose, by the contestant who won it: on their own nose for the rest of the night. */
+  noses?: Record<string, WornNose>;
 }) {
   const contestants = Object.entries(board?.contestants ?? {}).sort(([, a], [, b]) => a.order - b.order);
   const target = shownTotals(board);
@@ -104,6 +107,7 @@ export function ScoreboardStage({ board, players, hats, jumpers, santa }: {
               <div className={`sb-frame-scaler${leader ? (leaders > 2 ? " sb-large" : " sb-larger") : ""}`}>
                 <div className="sb-frame-container" style={{ animationDelay: `${-(ids.indexOf(id) + 1) * 1.25}s` }}>
                   <Face photo={byId[id]!.photo} crop={byId[id]!.crop} fill={fill[id]!} hidden={pixelated(byId[id]!)} />
+                  <RedNose nose={noses?.[id]} contestant={byId[id]} className="sb-nose" />
                   <img className="sb-frame" src={frame} alt="" />
                   {jumpers?.[id] !== undefined && <Jumper knitted={jumpers[id]} className="sb-jumper" />}
                   {hats?.[id] !== undefined && <PaperHat hat={hats[id]} className="sb-hat" />}

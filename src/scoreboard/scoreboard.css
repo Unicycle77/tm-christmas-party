@@ -127,3 +127,6 @@
   letter-spacing: normal;
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
 }
+
+/* Rudolph's red nose on the winner's own: the frame's window, under the frame, so its glow stops at the gold */
+.scoreboard-stage .sb-nose { position: absolute; top: 33px; left: 33px; width: 140px; height: 184px; }

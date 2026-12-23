@@ -65,6 +65,7 @@
 
 /* Rudolph's poster three ways, and a stage tag */
 .rn-sheet { display: grid; grid-template-columns: repeat(3, 120px) auto; gap: 14px; align-items: center; }
+.rn-sheet .ss-hung { --uj: 110px; margin: 10px; }
 .rn-sheet .rn-tag { position: relative; justify-self: start; transform: none; }
 .rn-sheet .rn-tag .name { font-size: 1rem; } .rn-sheet .rn-tag .length { font-size: 0.85rem; }
 .rn-sheet .rn-tag .five { width: 2rem; margin-top: -1rem; font-size: 1.3rem; left: calc(100% + 8px); }
