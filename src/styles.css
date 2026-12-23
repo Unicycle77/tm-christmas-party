@@ -20,7 +20,7 @@
   --ink: #2b1d12;
   --fg: #f6ecd6;
   --muted: #c9b48f;
-  --bulb-red: #e8412e;
+  --icing-red: #e8412e;
   --stamp-red: #a8201a;
   --wood: #9a6634;
   --wood-dark: #5e3a18;
@@ -493,7 +493,7 @@ button .muted { color: #7a6a55; }
 .steps { display: grid; gap: 0.6rem; }
 .steps.two { grid-template-columns: 1fr 1fr; }
 .steps button { padding: 0.9rem 0.5rem; font-size: 1.15rem; }
-/* choosing one of several settings (the game, the light's mode, its secret): a compact row of paper chips, the chosen one gold.
+/* choosing one of several settings (the game, the Box round's players): a compact row of paper chips, the chosen one gold.
    Smaller than .steps, which are for what the stage shows right now. Wraps onto two columns when there are many. */
 .choices { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .choices button { flex: 1 1 6rem; padding: 0.5rem 0.5rem; font-size: 0.95rem; line-height: 1.2; }
@@ -633,87 +633,7 @@ body.idle-cursor .stage { cursor: none; }
 .pair-preview figcaption { font-family: var(--typewriter); color: var(--burgundy); }
 .slot .tech-detail { color: #6b5a44; font-family: monospace; font-size: 0.7rem; overflow-wrap: anywhere; margin: 0; }
 
-/* ---- The light (/light): a red bulb on a wooden box that lights up for a second ---- */
-/* just the bulb, full screen; the bar with its status and buttons appears while the mouse moves */
-.stage.light-stage .bulb { height: 80vh; }
-/* switching the light on: the bulb fades in onto the bare curtain */
-.light-show { display: contents; }
-.light-show > .bulb, .light-show > .light-bulbs { animation: light-in 1.6s ease-out; }
-@keyframes light-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .light-show > * { animation: none; } }
-.gate.light-check { min-height: 0; }
-/* modes with a bulb per trigger: up to three across (columns set inline), as big as fits */
-.light-bulbs { display: grid; gap: 2vh 6vw; justify-content: center; align-content: center; }
-.stage.light-stage .light-bulbs .bulb { height: 40vh; }
-.stage.light-stage .light-bulbs.few .bulb { height: 66vh; }
-.light-bar { max-width: min(94vw, 900px); }
-.light-bar-status { flex-basis: 100%; margin: 0; text-align: center; color: var(--fg); font-family: var(--typewriter); }
-.light-bar-status.small { font-family: system-ui, sans-serif; color: var(--muted); }
-/* sized by its height; the width follows from the drawing's shape */
-.bulb { position: relative; aspect-ratio: 240 / 300; justify-self: center; }
-.bulb svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
-/* the glow: a halo in the bulb's colour (red, or --bulb) that fades up while the light is on */
-.bulb::before {
-  content: ""; position: absolute; left: 50%; top: 30%; width: 130%; aspect-ratio: 1; transform: translate(-50%, -50%);
-  border-radius: 50%; background: radial-gradient(circle, var(--bulb, var(--bulb-red)), transparent 62%);
-  opacity: 0; transition: opacity 0.12s;
-}
-.bulb.on::before { opacity: 0.9; }
-.bulb-glass { fill: color-mix(in srgb, var(--bulb, var(--bulb-red)) 22%, transparent); stroke: var(--bulb, var(--bulb-red)); stroke-opacity: 0.6; stroke-width: 3; transition: fill 0.12s; }
-.bulb-wire, .bulb-filament { fill: none; stroke: #7a6a55; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.bulb-base { fill: var(--gold-dark); stroke: var(--gold-edge); stroke-width: 2; }
-.bulb.on .bulb-glass { fill: var(--bulb, var(--bulb-red)); stroke: #fff; stroke-opacity: 0.8; }
-.bulb.on .bulb-filament { stroke: #fff; }
-.bulb-box { fill: var(--wood); stroke: var(--wood-dark); stroke-width: 2; }
-.bulb-box-lid { fill: var(--wood-dark); }
-.bulb-box-grain { fill: none; stroke: var(--wood-dark); stroke-opacity: 0.5; stroke-width: 1.5; }
-.bulb-box-hole { fill: #1a0f08; }
-/* the camera's picture is only read, never shown */
-.light-camera { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .bulb::before, .bulb-glass { transition: none; } }
-
-/* the host phone's light controls */
-.light-remote p { margin: 0; }
-/* a mode with several bulbs: each action beside a dot of its bulb's colour, two to a row */
-.light-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-.light-key { display: flex; align-items: center; gap: 0.5rem; text-align: left; padding: 0.6rem 0.7rem; line-height: 1.2; }
-.light-key.wide { grid-column: 1 / -1; }
-/* everyone's one guess at the light's secret: a row per contestant, Right and Wrong until they've guessed, then the place and points or "wrong" */
-.light-got { display: grid; gap: 0.5rem; margin-top: 1rem; }
-.light-got h3 { margin: 0; }
-.light-got ul { list-style: none; padding: 0; margin: 0; }
-.light-got li { border-bottom: 1px solid #d9b24c44; }
-.light-got li.open { background: #0003; }
-.light-got-row { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 1fr auto 4rem; align-items: baseline; padding: 0.4rem 0.2rem; font-size: 1.05rem; color: var(--fg); }
-.light-got-row:focus-visible { outline: 2px solid var(--gold-bright); }
-.light-got-pts { color: var(--gold-bright); text-align: right; }
-/* not guessed yet: Right and Wrong in place of the place and points */
-.light-got-row.light-got-ask { cursor: default; grid-template-columns: 1fr auto; align-items: center; }
-.light-got-buttons { display: flex; gap: 0.4rem; }
-.light-got-buttons button { padding: 0.35rem 0.7rem; font-size: 0.95rem; }
-.light-got-fix { display: grid; gap: 0.4rem; padding: 0 0.2rem 0.6rem; }
-.light-got-fix .link { justify-self: start; }
-.light-key .swatch { flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--bulb); border: 2px solid var(--gold-dark); }
-
-/* the light: setting up a real Hue lamp, on the /light page */
-.hue-setup { width: min(92vw, 520px); text-align: left; }
-.hue-setup label { color: var(--ink); }
-.hue-setup .row { align-items: center; }
-.hue-setup button.link { color: #7a6a55; }
-/* the curtain's error pink is too light on paper */
-.hue-error { color: var(--burgundy); font-weight: bold; margin: 0; }
-/* the light: camera settings, with the only place the camera's picture is shown */
-.camera-setup { max-height: 92vh; overflow-y: auto; }
-/* grid items would otherwise grow to the video's full width */
-.camera-setup > * { min-width: 0; }
-.camera-preview { position: relative; background: #1a0f08; border: 3px solid var(--gold); border-radius: 2px; display: grid; place-items: center; overflow: hidden; }
-.camera-preview video { width: 100%; height: 100%; max-height: none; object-fit: contain; border: 0; }
-/* the heads being read: solid green where a face is read, dashed where only the head is found */
-.camera-head { position: absolute; border: 2px dashed var(--gold-bright); border-radius: 4px; pointer-events: none; }
-.camera-head.read { border: 3px solid #34c759; }
-.camera-count { position: absolute; bottom: 0.4rem; left: 50%; transform: translateX(-50%); background: var(--paper); color: var(--ink); border: 2px solid var(--gold-dark); padding: 0.1rem 0.8rem; font-family: var(--typewriter); white-space: nowrap; }
-
-/* host phone: header with the music and light one tap away */
+/* host phone: header with the side jobs one tap away */
 .host-head { display: flex; align-items: center; gap: 0.5rem; }
 .host-head { justify-content: flex-end; }
 /* it stays at the top while the page scrolls, on a band of the deep burgundy that reaches the phone's edges so rows slide under it */
@@ -725,8 +645,6 @@ body.idle-cursor .stage { cursor: none; }
 .party-line { margin: -0.4rem 0 0; }
 .head-icon { padding: 0.35rem 0.6rem; font-size: 1.2rem; line-height: 1; filter: grayscale(0.7); opacity: 0.75; }
 .head-icon.lit { filter: none; opacity: 1; box-shadow: 0 3px 0 var(--gold-dark), 0 0 12px var(--gold-bright); }
-/* 💡 for the second the light flashes (the big screen shows nothing): filled and glowing in the bulb's colour */
-.head-icon.flash { filter: none; opacity: 1; background: color-mix(in srgb, var(--bulb, var(--bulb-red)) 35%, var(--paper)); box-shadow: 0 3px 0 var(--gold-dark), 0 0 18px 6px var(--bulb, var(--bulb-red)); }
 .head-icon.open { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
 .phone.host .link.back { justify-self: start; }
 /* host phone: what the big screen shows right now, in one line */
@@ -991,9 +909,6 @@ button.link.locked { opacity: 0.55; }
 .sb-override { grid-column: 1 / -1; }
 .sb-result { min-width: 0; padding: 0.5rem 0.4rem; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 .sb-measured li.dq .sb-result { opacity: 0.45; text-decoration: line-through; }
-/* the light: where it came in the order, in place of the number box (it's marked on 💡) */
-.sb-got { min-width: 0; padding: 0.5rem 0; font-size: 1.05rem; }
-.sb-measured li.dq .sb-got { opacity: 0.45; text-decoration: line-through; }
 .sb-unit { font-family: var(--typewriter); white-space: nowrap; }
 .sb-pts { display: grid; justify-items: center; padding: 0.15rem 0; line-height: 1.1; background: none; border: 0; border-radius: 6px; box-shadow: none; color: var(--fg); }
 .sb-pts b { font-size: 1.5rem; font-weight: normal; white-space: nowrap; }
@@ -1208,7 +1123,7 @@ button.handbell:focus-visible { outline: 2px solid var(--gold-bright); outline-o
 /* the piping bag: one colour, so a label where the swatches would be */
 .gb-tools .gb-bag { display: flex; align-items: center; gap: 0.5rem; font-family: var(--typewriter); color: #6b5a44; letter-spacing: 0.04em; }
 .gb-tools .gb-bag::before { content: ""; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #fffdf7; box-shadow: 0 0 0 3px var(--gold-dark); }
-.gb-smear { fill: none; stroke: var(--bulb-red); stroke-width: 14; }
+.gb-smear { fill: none; stroke: var(--icing-red); stroke-width: 14; }
 .gb-round { display: grid; gap: 0.7rem; }
 .gb-round > .muted { margin: 0; }
 

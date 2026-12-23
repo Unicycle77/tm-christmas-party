@@ -37,31 +37,13 @@ const SHOTS = {
   "prize-host-before": ["host-prize-before"],
   "guest-secret-open": ["home-waiting", "", async (p) => { await p.getByRole("button", { name: /Secret envelope/ }).click(); await p.getByRole("button", { name: /Open your secret task/ }).click(); await p.waitForTimeout(1500); }],
   "secret-tasks-host-who-has-what": ["host-secret", "", async (p) => { await p.getByRole("button", { name: /Sam/ }).first().click(); }],
-  // the task pages (docs/showcase): Photos, Headshot and the light
+  // the task pages (docs/showcase): Photos and Headshot
   "photos-main-photo": ["tv-photos"],
   "photos-main-everyone": ["tv-photos-grid", "", async (p) => { await p.waitForTimeout(11000); await readyPics(p); }],
   "photos-host-up": ["host-photos"],
   "headshot-main-photo": ["tv-headshot"],
   "headshot-main-everyone": ["tv-headshot-grid", "", async (p) => { await p.waitForTimeout(11000); await readyPics(p); }],
   "headshot-host-up": ["host-headshot"],
-  "light-main-lit": ["tv-light", "", async (p) => { await p.waitForTimeout(3000); }],
-  "light-host-got-it": ["host-light"],
-  "light-main-all": ["tv-light-all", "", async (p) => { await p.waitForTimeout(3000); }],
-  "light-host-wrong": ["host-light-wrong", "", async (p) => { await p.getByRole("button", { name: "Mei guessed wrong" }).click(); await p.waitForTimeout(500); }],
-  "light-host-wrong-fix": ["host-light-wrong", "", async (p) => { await p.getByRole("button", { name: /^Alex/ }).click(); }],
-  "light-host-score": ["host-score-light"],
-  "light-host-change": ["host-light-change", "", async (p) => { await p.getByRole("button", { name: "Change" }).first().click(); }],
-  // the light run by the big screen, set up from the phone: not started, the camera check, the lamp check, ready, and the 💡 pulsing for a flash
-  "light-host-start": ["host-light-start"],
-  "light-host-camera": ["host-light-camera"],
-  "light-host-lamp": ["host-light-lamp", "", async (p) => { await p.getByRole("button", { name: "Next: the Hue lamp" }).click(); }],
-  "light-host-ready": ["host-light-ready"],
-  "light-host-flash": ["host-light-flash", "", async (p) => { await p.waitForSelector(".head-icon.flash"); }, ".host-head"],
-  // the lamp dropped mid-game: the alert dot and the line saying what to do; then its link, on the lamp step with no test while the light is on
-  // a /light page left holding the light: the phone offers to move it to the big screen
-  "light-host-left-over": ["host-light-left-over"],
-  "light-host-trouble": ["host-light-trouble"],
-  "light-host-trouble-fix": ["host-light-trouble-fix", "", async (p) => { await p.getByRole("button", { name: "Next: the Hue lamp" }).click(); }],
   // Ring the bells: Sam's phone mid-go, Greg's phone watching, the big screen mid-go and done, and the host's setup, go, finish and locked page
   "bells-guest-up": ["bells-up"],
   "bells-guest-watch": ["bells-watch", "&who=greg"],
@@ -86,8 +68,6 @@ const SHOTS = {
   "host-replay": ["host-replay"],
   // the gate after a refresh: the music folder's line, then a line for each transition folder
   "main-gate-transitions": ["tv-gate"],
-  // the same with the light started from the host phone: "✓ The light: running here, out of sight · …"
-  "main-gate-light": ["tv-gate-light"],
   // Dice tower's ✎ page with its Transition open: music and a picture picked, the video empty
   "task-edit-transition": ["host-edit-transition", "", async (p) => { await p.locator(".summary-line", { hasText: "Transition" }).getByRole("button", { name: "Change" }).click(); }],
   // the same part while "Try it" is playing what's picked: pressed in, "⏹ Stop"

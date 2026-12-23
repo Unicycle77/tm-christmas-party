@@ -6,7 +6,7 @@ import { twelveDaysDefaults } from "../games/twelveDays/data";
 import { DEFAULT_WORDS } from "../games/secretTasks/data";
 import { shrinkImage } from "../media";
 import { setDisplay } from "../session";
-import type { HeadshotCrop, Session, Scoreboard, ScoreboardTask, TaskGame, TaskUnit } from "../types";
+import type { HeadshotCrop, Session, Scoreboard, ScoreboardTask, GameId, TaskUnit } from "../types";
 import { handPoints, isMeasured, withBonus, workOut } from "./measured";
 import { rudolphDefaults } from "../games/rudolph/data";
 import { deckDefaults } from "../games/deckTree/words";
@@ -85,7 +85,7 @@ export async function setHeadshotCrop(code: string, id: string, crop: HeadshotCr
 }
 
 /** Adds a live task (a name, and the host's note) or an app game to the end of the task list. */
-export async function addTask(code: string, board: Scoreboard | undefined, task: { name: string; description?: string } | { game: TaskGame }) {
+export async function addTask(code: string, board: Scoreboard | undefined, task: { name: string; description?: string } | { game: GameId }) {
   const key = push(at(code, "tasks")).key!;
   const entry: ScoreboardTask = "game" in task
     ? { order: nextOrder(board?.tasks), game: task.game, ...(task.game === "secretTasks" && DEFAULT_WORDS), ...(task.game === "snowflake" && snowflakeDefaults()), ...(task.game === "gingerbread" && gingerbreadDefaults()), ...(task.game === "twelveDays" && twelveDaysDefaults()), ...(task.game === "uglyJumper" && uglyJumperDefaults()), ...(task.game === "rudolph" && rudolphDefaults()), ...(task.game === "advent" && adventDefaults()), ...(task.game === "secretSanta" && santaDefaults()), ...(task.game === "deckTree" && deckDefaults()) }
@@ -94,26 +94,9 @@ export async function addTask(code: string, board: Scoreboard | undefined, task:
   return key;
 }
 
-/** The task for an app game on the list (the light is on it at most once). */
-export const taskFor = (board: Scoreboard | undefined, game: TaskGame) =>
+/** The task for an app game on the list. */
+export const taskFor = (board: Scoreboard | undefined, game: GameId) =>
   Object.entries(board?.tasks ?? {}).find(([, t]) => t.game === game)?.[0];
-
-/** Each contestant's place in the light's order (1 got it first), from the light's `got`; anyone taken off the scoreboard drops out. */
-export const lightPlaces = (got: Record<string, number> | undefined, board: Scoreboard | undefined) =>
-  Object.fromEntries(Object.entries(got ?? {}).filter(([c]) => board?.contestants?.[c]).sort(([, a], [, b]) => a - b).map(([c], i) => [c, i + 1]));
-
-/**
- * Adds the light to the task list, bringing across what was kept while it wasn't on it: who got the light's secret, in order.
- */
-export async function addKeptGame(code: string, session: Session, game: "light") {
-  const board = session.scoreboard;
-  const id = await addTask(code, board, { game });
-  const entry: TaskEntry = {};
-  entry.results = lightPlaces(session.light?.got, board);
-  if (!Object.values(entry).some((v) => Object.keys(v).length)) return;
-  const added: ScoreboardTask = { order: nextOrder(board?.tasks), game };
-  await enterPoints(code, { ...board, tasks: { ...board?.tasks, [id]: added } }, session.display?.step === "scoreboard", id, entry);
-}
 
 /** What a task's ✎ saves as its words: its type and the text the host reads out, then the parts after the first. Empty removes them. */
 export interface TaskWords { type: string; text: string; limit?: number; parts?: { type: string; text: string; limit?: number }[] }
@@ -198,7 +181,7 @@ export function enterPoints(code: string, board: Scoreboard | undefined, onScree
  * its place. A game that enters its own numbers leaves alone anyone who already has one (the host may have changed it), so
  * last round's would stand, DQs and all.
  */
-export async function clearLastRound(code: string, session: Session, game: TaskGame, parts: readonly ("given" | "results" | "dq" | "bonus")[]) {
+export async function clearLastRound(code: string, session: Session, game: GameId, parts: readonly ("given" | "results" | "dq" | "bonus")[]) {
   const board = session.scoreboard;
   const id = taskFor(board, game);
   const task = id ? board?.tasks?.[id] : undefined;

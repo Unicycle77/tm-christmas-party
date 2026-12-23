@@ -5,7 +5,6 @@ import { Jukebox } from "./Jukebox";
 import { StingDriver } from "./StingDriver";
 import { HOSTED_KEY, RecentList, loadRecent, saveRecent, withRecent, withoutRecent } from "./recent";
 import { Screen, screenState } from "./Screen";
-import { StageLight } from "./light/StageLight";
 import { StageGate } from "./StageGate";
 import { PinStep } from "./HostPin";
 import { DoorBells } from "./games/advent/DoorBells";
@@ -177,8 +176,6 @@ export function MainScreen() {
       {raised && <DoorBells session={session} />}
       {raised && <ClockSongStarter code={code} session={session} />}
       {raised && <StingDriver code={code} session={session} />}
-      {/* The light, when the host starts it here: out of sight, whatever is on screen. */}
-      <StageLight code={code} session={session} />
       <Jukebox code={code} jukebox={session.jukebox} duck={session.display?.step === "bells" || ringing(session)} showUi={raised && !onStage} />
     </>
   );

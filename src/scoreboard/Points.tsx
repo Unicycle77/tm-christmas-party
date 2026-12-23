@@ -9,7 +9,7 @@ import { enterPoints, type TaskEntry } from "./data";
 import { LockedLine, LockState, useTaskLock } from "./partyLock";
 import { bonusOf, handPoints, isMeasured, LO, ordinal, overLine, targetOf, workOut } from "./measured";
 import { currentTotals } from "./scoring";
-import { allScored, LIGHT, list, plural } from "./tasks";
+import { allScored, list, plural } from "./tasks";
 
 /**
  * Giving points for one task, always open at the bottom of its page. By hand: a row of chips per contestant.
@@ -18,10 +18,8 @@ import { allScored, LIGHT, list, plural } from "./tasks";
  * choice to show the scores are waiting. On a locked party the chips fade back to the points given, and a tap says
  * so under that row instead of changing anything (see partyLock).
  */
-export function Points({ code, session, board, onScreen, id, onDone, onLight }: {
+export function Points({ code, session, board, onScreen, id, onDone }: {
   code: string; session: Session; board: Scoreboard | undefined; onScreen: boolean; id: string; onDone: () => void;
-  /** Opens 💡 the light, where its order is marked. */
-  onLight: () => void;
 }) {
   const contestants = Object.entries(board?.contestants ?? {}).sort(([, a], [, b]) => a.order - b.order);
   const task = board!.tasks![id]!;
@@ -29,16 +27,8 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
   const worked = workOut(task);
   const measured = isMeasured(task);
   const loud = task.unit?.kind === "loudness";
-  // The light's order comes from 💡, where it's marked: here it's only shown.
-  const light = task.game === "light";
   // Ring the bells: each contestant's time, as m:ss.t.
   const timed = task.game === "bells";
-  // One guess each: anyone who didn't guess right has 0, whether they guessed wrong or never guessed.
-  const wrong = (c: string) => !!session.light?.wrong?.[c] && task.results?.[c] === undefined;
-  const lightCounts = (all: string[]) => {
-    const got = all.filter((c) => task.results?.[c] !== undefined).length, missed = all.filter(wrong).length;
-    return [`${got} got it`, missed && `${missed} wrong`, all.length - got - missed && `${all.length - got - missed} didn't guess`].filter(Boolean).join(" · ");
-  };
   // The snake and the duck: one rank wins, measured from the drawings (see ranked.ts).
   const target = targetOf(task);
   const unit = task.unit?.name ?? (target === "second" || task.game === "rudolph" ? "in" : target === "median" ? "sq in" : undefined);
@@ -68,9 +58,7 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
   // The DQs that change anyone else's points: those with points or a number of their own.
   const outs = contestants.map(([c]) => c).filter((c) => task.dq?.[c] && (measured ? task.results?.[c] : (task.given ?? task.scores)?.[c]) !== undefined);
   const before = Object.keys(worked.before).length > 0;
-  const status = light
-    ? `Fastest wins · order from the light · ${lightCounts(contestants.map(([c]) => c))}`
-    : measured
+  const status = measured
     ? `${timed ? "Fastest wins · times from the bells" : target === "second" ? "Second longest wins · lengths from the rolls"
       : target === "median" ? "The median wins · sizes from the pages"
       : task.game === "rudolph" ? "Closest nose wins · inches from the taps"
@@ -107,7 +95,7 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
       )}
       <ul className={measured ? "sb-rows sb-measured" : "sb-rows"}>
         {contestants.map(([c, con]) => <Fragment key={c}>{measured
-          ? <MeasuredRow name={con.name} total={totals[c] ?? 0} timed={timed} light={light} wrong={wrong(c)} unit={unit}
+          ? <MeasuredRow name={con.name} total={totals[c] ?? 0} timed={timed} unit={unit}
               lo={loud && task.scoring === "lowest"} over={task.overDq?.[c] ? task.dqOver : undefined}
               line={loud ? (reading) => overLine(task, c, reading) : undefined}
               result={task.results?.[c]} dq={!!task.dq?.[c]} given={task.given?.[c]} bonus={bonusOf(task, c)}
@@ -119,8 +107,7 @@ export function Points({ code, session, board, onScreen, id, onDone, onLight }: 
         </Fragment>)}
       </ul>
       {before && <p className="muted small sb-before-key"><span className="sb-before" aria-hidden="true" /> before the DQ</p>}
-      {light && <p className="muted small">Change the order on <button className="link" onClick={onLight}>{LIGHT}</button>.</p>}
-      {measured && task.unit && !light && <ReadOut code={code} session={session} board={board} id={id} last={last} />}
+      {measured && task.unit && <ReadOut code={code} session={session} board={board} id={id} last={last} />}
       {showing ? <ShowScores code={code} session={session} /> : allScored(board, task) && <button className="big" onClick={onDone}>Done: back to Run of show →</button>}
     </section>
   );
@@ -188,8 +175,8 @@ function PointsRow({ flake, name, total, points, given, dq, bonus, before, onEnt
  * a point set by hand sticks. On a dB task, `line` is what its DQ line makes of a reading (see overLine), `over` the
  * line they went over, and `lo` offers LO, under the box while it's being typed in.
  */
-function MeasuredRow({ name, total, timed, light, wrong, unit, lo, over, line, result, dq, given, bonus, points, auto, place, before, onEnter, locked, onLocked }: {
-  name: string; total: number; timed: boolean; light: boolean; wrong?: boolean; unit?: string; lo?: boolean; over?: number; line?: (reading: number | undefined) => Omit<TaskEntry, "results">;
+function MeasuredRow({ name, total, timed, unit, lo, over, line, result, dq, given, bonus, points, auto, place, before, onEnter, locked, onLocked }: {
+  name: string; total: number; timed: boolean; unit?: string; lo?: boolean; over?: number; line?: (reading: number | undefined) => Omit<TaskEntry, "results">;
   result?: number; dq: boolean; given?: number; bonus: number; points?: number; auto?: number; place?: number; before?: number; onEnter: EntryFor;
   /** A locked party: the box can't be typed in, and tapping it says why. */
   locked: boolean; onLocked: () => void;
@@ -209,32 +196,25 @@ function MeasuredRow({ name, total, timed, light, wrong, unit, lo, over, line, r
   const overridden = given !== undefined && !dq;
   const autoLine = auto !== undefined && place !== undefined ? `${auto} for ${ordinal(place)}` : undefined;
   return (
-    <li className={dq && !light ? "dq" : undefined}>
+    <li className={dq ? "dq" : undefined}>
       <div className="sb-measure">
         <span className="sb-name">{name}<span className="muted small sb-now">now {total}</span></span>
-        {/* The light has no DQ: one guess each, right or wrong, and nothing else to break. */}
-        {light ? <span /> : (
-          <div className="choices marks sb-dq">
-            <button aria-pressed={dq} aria-label={`Disqualify ${name}`} onClick={() => { setOpen(false); onEnter((c) => ({ dq: one(c, dq ? null : true), overDq: one(c, null) })); }}>DQ</button>
-          </div>
-        )}
-        {light ? <span className={`sb-got${result === undefined ? " muted" : ""}`}>{result !== undefined ? `got it ${ordinal(result)}` : wrong ? "guessed wrong" : "didn't guess"}</span> : (
-          <input className="sb-result" type="text" inputMode="decimal" value={typing ?? (result === undefined ? "" : format(result))}
-            placeholder={timed ? "not played" : "—"} aria-label={`${name}'s ${timed ? "time" : unit ?? "result"}`}
-            readOnly={locked} onChange={(e) => type(e.target.value)} onFocus={() => locked ? onLocked() : setFocused(true)}
-            onBlur={() => { setTyping(undefined); setFocused(false); }} />
-        )}
+        <div className="choices marks sb-dq">
+          <button aria-pressed={dq} aria-label={`Disqualify ${name}`} onClick={() => { setOpen(false); onEnter((c) => ({ dq: one(c, dq ? null : true), overDq: one(c, null) })); }}>DQ</button>
+        </div>
+        <input className="sb-result" type="text" inputMode="decimal" value={typing ?? (result === undefined ? "" : format(result))}
+          placeholder={timed ? "not played" : "—"} aria-label={`${name}'s ${timed ? "time" : unit ?? "result"}`}
+          readOnly={locked} onChange={(e) => type(e.target.value)} onFocus={() => locked ? onLocked() : setFocused(true)}
+          onBlur={() => { setTyping(undefined); setFocused(false); }} />
         <span className="sb-unit muted">{unit ?? ""}</span>
-        {/* The light's points come only from the order on 💡: nothing to set by hand, and no bonus. */}
-        {light ? <span className={`sb-pts${points === undefined ? " muted" : ""}`}><b>{points ?? 0}</b><span className="small">{place !== undefined ? ordinal(place) : ""}</span></span>
-          : points !== undefined
+        {points !== undefined
           ? <button className={`sb-pts${open ? " open" : ""}`} aria-expanded={open} aria-label={`${name}'s points: ${points}. Change them`}
               disabled={dq} onClick={() => setOpen(!open)}>
               <b>{points}{overridden && <span className="sb-hand">✎</span>}{before !== undefined && <span className="sb-before">{before}</span>}</b>
               <span className="small">{dq ? (over !== undefined ? `over ${over}` : "DQ") : place !== undefined ? ordinal(place) : ""}</span>
             </button>
           : <span />}
-        {!light && <BonusChip name={name} bonus={bonus} onEnter={onEnter} />}
+        <BonusChip name={name} bonus={bonus} onEnter={onEnter} />
       </div>
       {lo && focused && (
         <div className="sb-override sb-lo">

@@ -12,7 +12,6 @@ import { PinField } from "../../src/HostPin";
 import { GuestCard, NameTag, Quote, Status, TodoList } from "../../src/guest";
 import { SongStrip } from "../../src/SongStrip";
 import { FlipClock } from "../../src/clock/FlipClock";
-import { GotIt } from "../../src/light/LightRemote";
 import type { Session } from "../../src/types";
 import frame from "../../src/assets/frame.png";
 import { cropFill } from "../../src/scoreboard/crop";
@@ -68,12 +67,12 @@ const tokens: [string, string, string][] = [
   ["--gold-gradient", "var(--gold-gradient)", "gold fill"], ["--paper", "#efe6d2", "surfaces"],
   ["--ink", "#2b1d12", "text on paper"], ["--fg", "#f6ecd6", "text on curtain"],
   ["--muted", "#c9b48f", "secondary on curtain"], ["--stamp-red", "#a8201a", "the stamp only"],
-  ["--bulb-red", "#e8412e", "the light's bulb"], ["--wood", "#9a6634", "the bulb's box"],
+  ["--icing-red", "#e8412e", "icing on the plate"], ["--wood", "#9a6634", "wood"],
   ["--neon-green", "#2fe07a", "the curtain's neon"], ["--neon-red", "#ff4030", "neon"], ["--neon-gold", "#ffb52e", "neon"], ["--neon-blue", "#4cc3ff", "neon"], ["--neon-white", "#cfe6ff", "neon"],
   ["pen (PDF only)", "#1f389e", "the scores PDF's marks"],
 ];
 const icons: [string, string][] = [
-  ["🎮", "Host"], ["🏆", "Run of show"], ["🎵", "Jukebox"], ["✉", "Secret Tasks"], ["💡", "The light"], ["📏", "Useless conversions"], ["⏱", "The clock"], ["⏸ ▶", "Stop / start the clock"], ["🎲", "Dice preset"], ["🔊", "dB meter preset"], ["🎁", "Prizes"],
+  ["🎮", "Host"], ["🏆", "Run of show"], ["🎵", "Jukebox"], ["✉", "Secret Tasks"], ["📏", "Useless conversions"], ["⏱", "The clock"], ["⏸ ▶", "Stop / start the clock"], ["🎲", "Dice preset"], ["🔊", "dB meter preset"], ["🎁", "Prizes"],
   ["☰", "Hidden menu"], ["📺", "Screen"], ["📷", "Scan a QR"], ["◫", "Everyone at once"], ["▶ ⏸ ↺", "Play, pause, restart"],
   ["←", "Back"], ["→", "Next thing"], ["✕ ×", "Close, remove"], ["✎", "Fix in place"], ["+", "Add"], ["≡", "Drag to reorder"],
   ["★ ☆", "Chosen photo"], ["✓", "Done"], ["🔒 🔓", "Locked, may resubmit"], ["🔇", "Sound blocked"], ["👁", "Show the pin"],
@@ -175,7 +174,7 @@ function Sheet() {
                     <span className="muted small">The sign and the rules print on</span>
                     <div className="choices marks" role="radiogroup"><button role="radio" aria-checked={false}>One page</button><button role="radio" aria-checked>Two pages</button></div>
                   </div>
-                  <div className="toggles"><Toggle label="Light on" on={false} onChange={noop} /></div>
+                  <div className="toggles"><Toggle label="Include the pin" on={false} onChange={noop} /></div>
                 </div>
               </Item>
               <div className="toggles" style={{ alignContent: "start" }}><label style={{ display: "grid", gap: 4 }}><span className="muted">Party name</span><input defaultValue="Christmas party" /></label><Cap>Inputs: paper, in a <code>&lt;label&gt;</code></Cap></div>
@@ -188,12 +187,11 @@ function Sheet() {
             <Item cap={<><code>.time-limit</code>: a part's time limit in ✎, min and sec; empty, the time its words give is the greyed placeholder</>}><div className="time-limit"><span>Time limit (optional)</span><label><input inputMode="numeric" placeholder="2" /> min</label><label><input inputMode="numeric" placeholder="0" /> sec</label><p className="muted small">Empty, so ⏱ reads it from the words: 2 min, “You have 2 minutes.”</p></div></Item>
             <Item cap={<>A find box (<code>.clearable</code>): × empties it, the list under it filters as you type; here "a thing ▾" (<code>.choices.units .thing</code>) open</>}><div className="converter"><div className="choices units"><button>m</button><button>ft</button><button className="thing" aria-expanded>a thing ▴</button></div><div className="find-thing"><div className="clearable"><input defaultValue="eif" aria-label="Find a thing" /><button type="button" aria-label="Clear find a thing">×</button></div><ul className="tracklist"><li><button><span className="title">Eiffel Tower</span><span className="dur">330 m</span></button></li></ul></div></div></Item>
           </Sec>
-          <Sec title="Host header" note="idle · lit (running) · open · alert (needs you) · flash (💡 for the second the light is on, in its colour) · stays at the top on its band">
+          <Sec title="Host header" note="idle · lit (running) · open · alert (needs you) · stays at the top on its band">
             <div className="mini-phone phone host" style={{ padding: 0, margin: 0 }}>
               <header className="host-head" style={{ position: "static", margin: 0 }}>
                 <button className="head-icon open lit" aria-label="Music">🎵▶</button>
                 <button className="head-icon alert" aria-label="Secret Tasks">✉</button>
-                <button className="head-icon flash" aria-label="Light (flashing)">💡</button>
                 <button className="head-icon" aria-label="Useless conversions">📏</button>
                 <button className="head-icon lit" aria-label="The clock (running)">⏱</button>
               </header>
@@ -214,7 +212,7 @@ function Sheet() {
               <ul className="run-list">
                 <li className="done"><button><span className="n">3</span><span className="name">Hum a theme tune</span><span className="state">scored</span></button></li>
                 <li className="next"><button><span className="n">4</span><span className="name">Build the tallest tower</span><span className="state">next</span></button></li>
-                <li><button><span className="n">7</span><span className="name">💡 The light</span><span className="state">3 of 8 got it</span></button></li>
+                <li><button><span className="n">7</span><span className="name">Ring the bells</span><span className="state">3 of 8 scored</span></button></li>
               </ul>
             </div>
             <Cap>Run of show's task list (<code>.run-list</code>): read-only, one short state on the right; scored quiet, next <code>--gold-bright</code>; tap opens the task</Cap>
@@ -272,11 +270,6 @@ function Sheet() {
               <section className="up-next the-finale"><p className="up-next-label">The finale</p><h3>All 8 tasks scored</h3><p className="up-next-note">One last update on the scoreboard, then the haul.</p><button className="big">🏆 Declare the winner</button></section>
             </div>
             <Cap>The finale (<code>.up-next.the-finale</code>): the Up next card once every task has points</Cap>
-            <div className="mini-phone" style={{ width: "100%", marginTop: 12 }}>
-              <GotIt code="ABCD" session={{ hostUid: "", light: { got: { sam: 1, priya: 2 }, wrong: { alex: true } }, scoreboard: { contestants: Object.fromEntries(
-                ["Sam", "Priya", "Mei", "Alex", "Greg"].map((name, order) => [name.toLowerCase(), { name, order }])) } }} />
-            </div>
-            <Cap>The light's Guesses list (<code>.light-got</code>): a row per contestant, Right and Wrong until they've guessed, then the place and points or "✗ wrong · 0 pts", locked in</Cap>
           </Sec>
         </div>
 
@@ -433,7 +426,7 @@ function Sheet() {
               </div>
             </div>
             <Cap>The plate (<code>Biscuit</code> with <code>plate</code>, <code>.gb-plate</code>): one gingerbread person, a fixed outline on a white plate, iced with one fat piping bag of white icing (<code>.gb-bag</code> where the swatches would be) and ↶ Undo. Measured against the outline: the share iced, and any icing past its edge is on the plate</Cap>
-            <Cap>On the stage: a baking tray of three (<code>.gb-tray</code>, parchment in a steel rim) slides up out of the oven's glow; then every biscuit together, most iced first (<code>.gb-line</code>), the most iced glowing gold with its 5, icing on the plate ringed in <code>--bulb-red</code> (<code>.gb-smear</code>) and labelled DQ</Cap>
+            <Cap>On the stage: a baking tray of three (<code>.gb-tray</code>, parchment in a steel rim) slides up out of the oven's glow; then every biscuit together, most iced first (<code>.gb-line</code>), the most iced glowing gold with its 5, icing on the plate ringed in <code>--icing-red</code> (<code>.gb-smear</code>) and labelled DQ</Cap>
           </Sec>
           <Sec title="Ugly jumper" note="phone · stage · scoreboard">
             <div className="pair" style={{ alignItems: "center" }}>

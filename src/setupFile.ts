@@ -2,7 +2,7 @@ import { get, ref } from "firebase/database";
 import { db } from "./firebase";
 import { ownDoors } from "./games/advent/data";
 import { asParts, sorted } from "./scoreboard/tasks";
-import type { PartyRules, ScoreboardTask, Session, TaskGame, TaskPart, TaskUnit } from "./types";
+import type { PartyRules, ScoreboardTask, Session, GameId, TaskPart, TaskUnit } from "./types";
 
 /** What a party's setup file says it is, so the importer can tell it from any other JSON. */
 export const SETUP_FORMAT = "taskmaster-party-setup";
@@ -13,7 +13,7 @@ export const SETUP_VERSION = 1;
 export interface SetupTask {
   id: string;
   name?: string;
-  game?: TaskGame;
+  game?: GameId;
   type?: string;
   text?: string;
   /** Part 1's time limit in ms, which the ⏱ clock offers. */
@@ -45,8 +45,6 @@ export interface Setup {
   secretTasks?: string[];
   /** The advent calendar's doors the host wrote themselves, by number ("5"). The rest are the app's own. */
   adventDoors?: Record<string, string>;
-  /** The light's trigger and mode. Never whether it's switched on: a new party's light starts off. */
-  light?: { trigger?: string; mode?: "smiles" | "all" };
   /** The Taskmaster rules, only where they differ from the standard words (`{}` is the standard rules; "" is none). */
   rules?: PartyRules;
 }
@@ -75,7 +73,6 @@ export function buildSetup(session: Session, secretTasks: string[], adventDoors:
   const board = session.scoreboard;
   const tb = board?.tiebreaker;
   const tiebreaker = tb && taskOf({ order: 0, name: tb.name, description: tb.description, song: tb.song, type: tb.type, text: tb.text, limit: tb.limit, parts: tb.parts });
-  const { trigger, mode } = session.light ?? {};
   return {
     format: SETUP_FORMAT,
     version: SETUP_VERSION,
@@ -84,7 +81,6 @@ export function buildSetup(session: Session, secretTasks: string[], adventDoors:
     ...(tiebreaker && Object.keys(tiebreaker).length > 0 && { tiebreaker }),
     ...(secretTasks.length > 0 && { secretTasks }),
     ...(Object.keys(adventDoors).length > 0 && { adventDoors }),
-    ...((trigger || mode) && { light: { ...(trigger && { trigger }), ...(mode && { mode }) } }),
     rules: { ...session.rules },
   };
 }

@@ -17,7 +17,6 @@ import { removeHostPin, resetController, setDisplay, setGame, showContestant } f
 import type { SubmissionStatus } from "./submission";
 import type { Player, Session } from "./types";
 import { stingFiles } from "./sting";
-import { lightOf } from "./light/data";
 import { StingStage } from "./StingStage";
 import { StageBar } from "./StageBar";
 import { rulesOf } from "./rules";
@@ -84,11 +83,6 @@ function StageMenu({ code, session, footer }: { code: string; session: Session; 
             )}
             <p className="muted small">
               📺 To show this on another screen too, open <strong>{site}/screen</strong> there and enter the same code.
-            </p>
-            <p className="muted small">
-              {session.lightUid
-                ? "💡 The light is running" + (lightOf(session).onStage ? " here, out of sight." : ".")
-                : <>💡 The light starts from the host phone's 💡, using this computer's webcam. For a webcam on another computer, open <a href={`${PUBLIC_URL}/light?code=${code}`} target="_blank" rel="noreferrer">{site}/light</a> there.</>}
             </p>
             {game && <button className="link" onClick={() => void setGame(code, null)}>← Between tasks</button>}
             <button className="menu-download" disabled={zip.disabled} onClick={() => { close(); void zip.run(); }}>{zip.label}</button>

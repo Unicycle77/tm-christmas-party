@@ -585,13 +585,25 @@ export const patchDisplay = (code: string, patch: Partial<Display>) =>
     ...Object.fromEntries(Object.entries(patch).map(([k, v]) => [`display/${k}`, v ?? null])), conversion: null, "clock/shown": null,
   });
 
+/**
+ * A party from before the light was taken out can still have it on its task list. It opens as a live task called "The light",
+ * so the points given for it stay and the host can remove it like any other.
+ */
+export function withoutLight(session: Session): Session {
+  const tasks = session.scoreboard?.tasks ?? {};
+  const old = Object.entries(tasks).filter(([, t]) => (t.game as string | undefined) === "light");
+  if (!old.length) return session;
+  const live = Object.fromEntries(old.map(([id, { game: _, ...t }]) => [id, { ...t, name: t.name || "The light" }]));
+  return { ...session, scoreboard: { ...session.scoreboard, tasks: { ...tasks, ...live } } };
+}
+
 /** `undefined` while loading, `null` if the session doesn't exist. */
 export function useSession(code: string | undefined): Session | null | undefined {
   const [session, setSession] = useState<Session | null | undefined>();
   useEffect(() => {
     setSession(undefined);
     if (!code) return;
-    return onValue(ref(db(), `sessions/${code}`), (s) => setSession(s.exists() ? (s.val() as Session) : null));
+    return onValue(ref(db(), `sessions/${code}`), (s) => setSession(s.exists() ? withoutLight(s.val() as Session) : null));
   }, [code]);
   return session;
 }

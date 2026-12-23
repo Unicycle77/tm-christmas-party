@@ -3,8 +3,6 @@ import type { Kind } from "./games/deckTree/things";
 /** Every game a session can play. The players are shared; each game keeps its own submissions. */
 export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "snowflake", "bells", "gingerbread", "cracker", "twelveDays", "uglyJumper", "rudolph", "advent", "secretSanta", "deckTree"] as const;
 export type GameId = (typeof GAME_IDS)[number];
-/** What can be on the task list as an app game: a game, or the light (which runs all evening, so it's never started). */
-export type TaskGame = GameId | "light";
 
 /**
  * What the main screen is showing. Only host / first-player may write this.
@@ -248,71 +246,6 @@ export interface SantaData {
 export interface BellsSecret { board: string[] }
 
 /**
- * The light, which runs all evening alongside the games: a computer at /light watches the room and
- * turns the light (and a real Hue lamp) on 2 seconds after anyone does the secret trigger (e.g. stops
- * smiling). Players have to work out why.
- */
-export interface LightState {
-  /** Whether the light is on: the camera watches and turns it on. Off when absent (the host switches it on later). */
-  armed?: boolean;
-  /** The secret trigger's id (see light/triggers.ts); "stop-smiling" when absent. */
-  trigger?: string;
-  /**
-   * A mode with a bulb per trigger (see MODES in light/triggers.ts): "smiles" (green when a smile starts,
-   * red when it stops) or "all" (every trigger, each in its own colour). Absent: "One secret", just
-   * `trigger`, with the red bulb.
-   */
-  mode?: "smiles" | "all";
-  /** When the light last went on; the light page lights up (for a second) when it changes. */
-  litAt?: number;
-  /** A mode with several bulbs: when each trigger's bulb last went on, by trigger id. */
-  lit?: Record<string, number>;
-  /** What the light computer's camera sees (people in view; per trigger, how many are "in", e.g. smiling), for the host phone. */
-  camera?: { starting?: boolean; off?: boolean; people?: number; each?: Record<string, number>; error?: string };
-  /**
-   * Who has worked out the secret, by scoreboard contestant: a number that puts them in the order they got
-   * it (the smallest got it first). Only the order counts, so taking someone off leaves a gap, not a renumbering.
-   */
-  got?: Record<string, number>;
-  /** Who has used their one guess on a wrong answer, by scoreboard contestant: 0 points, locked in. */
-  wrong?: Record<string, true>;
-  /**
-   * The host started the light on the main screen (from the phone): the main screen's browser runs the
-   * camera and the Hue lamp out of sight, instead of a computer at /light. Cleared when it stops.
-   */
-  onStage?: boolean;
-  /** The host phone has the setup checklist open: the main screen sends where it finds heads, and runs the camera even while it's off. */
-  setup?: boolean;
-  /** What the main screen running the light has (its cameras and Hue lamps), for the host phone's setup checklist. */
-  stage?: StageLightInfo;
-  /** The host phone asking the main screen to change its camera or Hue lamp (they're kept in that browser); it clears this once done. */
-  ask?: StageLightAsk;
-}
-
-/** A head the main screen's camera finds, as a share (0 to 1) of the picture, and whether its face is read. */
-export interface StageHead { x: number; y: number; w: number; h: number; read: boolean }
-
-export interface StageLightInfo {
-  /** The cameras that browser can use, and the one it's using. */
-  cameras?: { id: string; label: string }[];
-  cameraId?: string;
-  /** Whether the detection runs on the processor (picked, or because the graphics card didn't start). */
-  cpu?: boolean;
-  /** Where the camera finds heads, only while the phone's checklist is open. Never the picture. */
-  heads?: StageHead[];
-  /** The Hue Bridge it's paired with, its lamps, which of them flash, and how the last ask went. The bridge's key stays in that browser. */
-  hue?: { bridge?: string; lamps?: { id: string; name: string; color: boolean }[]; chosen?: Record<string, boolean>; found?: string[]; busy?: string; error?: string };
-}
-
-export interface StageLightAsk {
-  /** A new number for each ask, so the same ask twice runs twice. */
-  id: number;
-  kind: "camera" | "processor" | "find" | "connect" | "lamp" | "test";
-  /** The camera's id, "cpu" or "gpu", the bridge's address, or a lamp's id. */
-  value?: string;
-}
-
-/**
  * A guest on a new phone (or browser) asking to take over their player, entries and all. Only the
  * host can allow it, so nobody can take someone else's spot. Allowed requests stay, so the old phone
  * can say where its player went.
@@ -520,8 +453,8 @@ export interface ScoreboardTask {
   order: number;
   /** A live task's name. */
   name?: string;
-  /** An app game in the list, which can be started from its row (except the light, which runs all evening). */
-  game?: TaskGame;
+  /** An app game in the list, which can be started from its row. */
+  game?: GameId;
   /** The host's note about the task. Only ever shown on the host remote. */
   description?: string;
   /** The jukebox song the host picked for the task, by title (not by place, so new songs don't shift it). */
@@ -727,11 +660,8 @@ export interface Session {
   rules?: PartyRules;
   jukebox?: Jukebox;
   scoreboard?: Scoreboard;
-  /** The computer running the light (claimed via /light). It, the host phone and the main screen can drive the light. */
-  lightUid?: string;
   /** Guests asking to move to a new phone, by the new phone's uid (see MoveRequest). */
   moves?: Record<string, MoveRequest>;
   /** Phones asking for the host remote, by the asking phone's uid (see HandoverRequest). */
   handovers?: Record<string, HandoverRequest>;
-  light?: LightState;
 }
