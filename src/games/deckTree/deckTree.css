@@ -1,0 +1,52 @@
+/* Deck the tree: the big screen, the guest's phone and the host's list. The tree and what hangs on it are drawn (Tree, Art). */
+.stage.deck-stage { display: grid; grid-template-columns: 90vh minmax(0, 66vh); align-items: center; justify-content: center; gap: 4vw; padding-bottom: 9vh; box-sizing: border-box; overflow: hidden; }
+.deck-tree { display: block; width: 100%; height: auto; overflow: visible; }
+.deck-stage .deck-tree { width: 90vh; height: 88vh; filter: drop-shadow(0 1.5vh 2vh #000a); }
+.deck-hook { fill: none; stroke: var(--gold-bright); stroke-width: 5; stroke-linecap: round; }
+
+/* beside the tree: whose turn, and the thing big enough to judge from the sofa */
+.deck-turn { display: grid; justify-items: center; gap: 3.5vh; text-align: center; transition: opacity 0.25s; }
+.deck-turn.gone { opacity: 0; }
+.deck-turn h1, .deck-verdict h1 { margin: 0; font-size: calc(9vh * var(--fit, 1)); line-height: 1.15; white-space: nowrap; }
+.deck-turn > svg { height: 32vh; filter: drop-shadow(0 1vh 1.5vh #000a); }
+.deck-turn p { margin: 0; font-family: var(--typewriter); font-size: 4.6vh; color: #f6efdf; }
+.deck-hurry { font-family: var(--typewriter); font-size: 13vh; line-height: 1; color: var(--gold-bright); }
+
+/* it fell: on the side the tree left empty, one line at a time */
+.deck-verdict { position: absolute; left: 5vw; top: 8vh; width: 45vw; display: grid; justify-items: start; gap: 4vh; }
+.deck-verdict.right { left: 52vw; }
+.deck-verdict > * { animation: deck-say 0.25s ease-out backwards; }
+@keyframes deck-say { from { opacity: 0; transform: translateY(2vh); } }
+.deck-proof { display: flex; align-items: center; gap: 2vw; }
+.deck-proof svg { flex: none; height: 24vh; filter: drop-shadow(0 1vh 1.5vh #000a); }
+.deck-proof p { margin: 0; font-family: var(--typewriter); font-size: 5vh; line-height: 1.3; color: #f6efdf; text-wrap: balance; }
+.deck-verdict h2 { display: flex; align-items: center; gap: 1.5vw; margin: 0; font-size: 6vh; color: var(--gold-bright); }
+.deck-verdict h2 b { flex: none; display: grid; place-items: center; width: 9vh; height: 9vh; border-radius: 50%; background: var(--paper); color: var(--burgundy); border: 0.5vh solid var(--burgundy); box-sizing: border-box; font-size: 4vh; }
+.deck-winner .ss-hung { --uj: 38vh; }
+
+/* a guest's phone */
+.deck-hand { position: relative; margin: 0 -0.6rem; touch-action: manipulation; }
+.deck-hand .deck-hook { stroke-width: 7; }
+.deck-tap { fill: transparent; cursor: pointer; outline: none; }
+.deck-tap:focus-visible { stroke: var(--gold-bright); stroke-width: 6; }
+/* before the first tap: in the corner the tree leaves free */
+.deck-given { position: absolute; top: 0; right: 0.4rem; width: 27%; }
+.deck-say { text-wrap: balance; margin: 0.4rem 0 0.8rem; text-align: center; }
+.choices.deck-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 1rem 0; }
+.deck-pick button { display: grid; place-items: center; padding: 0.6rem 0.2rem; }
+.deck-pick svg { display: block; width: 100%; }
+.choices.deck-pick button[aria-pressed="true"] { outline: 3px solid var(--gold); outline-offset: 1px; }
+
+/* the host's phone */
+.host-deck { display: grid; gap: 0.8rem; }
+.host-deck > .link { justify-self: start; }
+.host-deck .slot > button { width: 100%; }
+.host-deck .slot > .muted.small { margin: 0.7rem 0 0; color: #6b5a44; }
+.host-deck .slot > h3 { margin: 0; color: var(--burgundy); font-family: var(--typewriter); font-size: 1.15rem; }
+.host-deck .slot > .box-wait { margin: 0.5rem 0 0.8rem; }
+.host-deck .slot > .box-wait:last-child { margin-bottom: 0; }
+.deck-head { margin: 0.4rem 0 0; color: var(--gold); font-family: var(--typewriter); }
+.deck-order li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.2rem; font-family: var(--typewriter); }
+.run-list.deck-order button { display: block; width: auto; padding: 0; }
+.deck-order li.muted button { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .deck-verdict > * { animation: none; } .deck-turn { transition: none; } }

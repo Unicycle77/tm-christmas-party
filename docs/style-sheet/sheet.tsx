@@ -31,6 +31,9 @@ import { Pens } from "../../src/drawing/Pens";
 import { KNITTED } from "../guest-shots/ugly-jumper";
 import { RudolphPoster } from "../../src/games/rudolph/Rudolph";
 import { Tree } from "../../src/games/advent/Tree";
+import { ThingPicture } from "../../src/games/deckTree/Art";
+import { KINDS } from "../../src/games/deckTree/things";
+import { Tree as LeaningTree } from "../../src/games/deckTree/Tree";
 import { GiftTag, Portrait, SantaHat } from "../../src/games/secretSanta/Parts";
 import { PAPERS, Present } from "../../src/games/secretSanta/Present";
 
@@ -477,6 +480,13 @@ function Sheet() {
               </div>
             </div>
             <Cap>Six wrapping papers (<code>Present</code>), in the order the presents are opened; the paper gift tag (<code>GiftTag</code>), its cut corners and hole on the left, 80 characters at most. A guest's framed headshot (<code>Portrait</code>): <code>wrong</code>, in shadow and hung crooked; <code>right</code>, glowing (it wobbles once); and the best Secret Santa's hat (<code>SantaHat</code>) on the right corner, since a paper crown has the left</Cap>
+          </Sec>
+          <Sec title="Deck the tree" note="phone · stage">
+            <div className="deck-sheet">
+              <LeaningTree lean={8} hung={[{ hook: "t2l1", kind: "soldier" }, { hook: "t1r0", kind: "star" }, { hook: "t2r0", kind: "lantern" }]} trying={{ hook: "t3r1", kind: "bell" }} />
+              <div className="deck-sheet-things">{KINDS.map((k) => <ThingPicture key={k} kind={k} />)}</div>
+            </div>
+            <Cap>The tree (<code>Tree</code>) leans from its pot, with a gold hook wherever nothing hangs; the thing being tried on a hook glows until it's let go. The ten decorations (<code>ThingPicture</code>), which never show what they're made of: only the words on one phone say</Cap>
           </Sec>
           <Sec title="The twelve days" note="phone · stage">
             <div className="td-sheet">

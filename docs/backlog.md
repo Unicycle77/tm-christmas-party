@@ -126,14 +126,14 @@ If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-ju
 - **Why it's Christmas:** sleigh bells.
 - **Effort:** L. Motion sensors are new (iPhones ask permission for them), and beat timing over the network needs the same clock work as Christmas cracker.
 
-### 12. Deck the tree
-**Pitch:** Hang a bauble. Don't be the one who tips the tree over.
+### 12. Deck the tree ✓ built (2026-12-23)
+**Pitch:** Hang something on the tree. Don't be the one who tips it over.
 
-- **On the phone:** a turn-based game: each guest in turn gets a bauble of a random weight and taps where to hang it on a wobbly tree.
-- **The reveal:** the TV tree tilts with every bauble. Whoever tips it over is out.
-- **Scoring:** last guest standing.
+- **On the phone:** a turn-based game. The player before you picks what you hang from three pictures; only you are told what it's made of. Tap a hook, watch the room react, let go.
+- **The reveal:** the TV tree leans with everything that's hung. Whoever tips it is out, and the TV says what it was and who picked it.
+- **Scoring:** last one standing (5), then 4, 3, 2 and 1 by how long you lasted. Tip somebody with your pick for a bonus point, once a game. Once you're out, you pick for those still in.
 - **Why it's Christmas:** decorating the tree.
-- **Effort:** L. It needs a simple physics model on the TV and a turn order across phones.
+- **Effort:** L. The lean is worked out from weight and distance, the same on every screen, and the turns pass across phones by themselves; see [the decisions](redesign-decisions.md#deck-the-tree).
 
 ### 13. Secret Santa ✓ built (2026-12-23)
 **Pitch:** Find the best present in this house for the person on your phone. They guess it was you.

@@ -1,5 +1,7 @@
+import type { Kind } from "./games/deckTree/things";
+
 /** Every game a session can play. The players are shared; each game keeps its own submissions. */
-export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "snowflake", "bells", "gingerbread", "cracker", "twelveDays", "uglyJumper", "rudolph", "advent", "secretSanta"] as const;
+export const GAME_IDS = ["photos", "secretTasks", "headshots", "prize", "snowflake", "bells", "gingerbread", "cracker", "twelveDays", "uglyJumper", "rudolph", "advent", "secretSanta", "deckTree"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 /** What can be on the task list as an app game: a game, or the light (which runs all evening, so it's never started). */
 export type TaskGame = GameId | "light";
@@ -24,7 +26,9 @@ export type Step = "list" | "curtain" | "scoreboard" | "haul" | "tasktext" | "ru
   /** Advent calendar: the tree of doors, and each door's photos as they're judged. */
   | "advent"
   /** Secret Santa: the hunt, the presents, the guesses and the results. */
-  | "santa";
+  | "santa"
+  /** Deck the tree: the tree, a turn at a time, then the winner. */
+  | "tree";
 
 export interface Display {
   uid?: string;
@@ -369,6 +373,56 @@ export interface CrackerRound {
   result?: { winner?: string; why: "stronger" | "early" | "alone" | "both-early" };
 }
 
+/** Deck the tree, at deckDeals/{code}/{turn}, outside the session: one of the three things to pick from, and what it's made of. Only the host, the main screen and (its words) whoever is hanging it can read it. */
+export interface DeckThing { kind: Kind; words: string; weight: number }
+
+/**
+ * Deck the tree: a whole game, a turn at a time (see games/deckTree/play.ts, which works out every step). The host remote and the
+ * main screen write it, whichever gets there first; the guest whose turn it is writes only `pick`, or `hook` and `go`.
+ */
+export interface DeckRound {
+  startedAt: number;
+  /** Everyone playing, in playing order (player uids). */
+  order: string[];
+  /** Who's out, first out first. */
+  out?: string[];
+  /** Taken out by the host, or left the party: out, and not picking either. */
+  gone?: Record<string, true>;
+  /** Who has had their one bonus point, for picking what tipped a tree. */
+  bonus?: Record<string, true>;
+  /** The tree they're on, from 1, and the turn, from 1 and never starting over. */
+  tree: number;
+  turn: number;
+  /** How many times somebody who's out has picked, for taking turns at it. */
+  picks: number;
+  /** Someone is picking; the hanger has it; it's been let go (`tips`: and the tree's going over, till the host stands it up); or the game's over. */
+  phase: "pick" | "hang" | "swing" | "over";
+  hanger: string;
+  /** Who picks this turn's thing. None: it's dealt. */
+  picker?: string;
+  /** The three pictures to pick from, and which was picked. */
+  offer: Kind[];
+  pick?: number;
+  kind?: Kind;
+  /** The hook it's being tried on, and then let go on. */
+  hook?: string;
+  go?: true;
+  /** "Hurry up": ten seconds from here. */
+  hurryAt?: number;
+  /** What's on this tree, by hook. */
+  hung?: Record<string, Kind>;
+  /** How the weights add up, right (+) against left (-), and the lean that gives, in degrees. */
+  load: number;
+  lean: number;
+  /** The swing: when it was let go, the lean before it, and whether (and which way) it goes over. */
+  swingAt?: number;
+  from?: number;
+  side?: 1 | -1;
+  tips?: boolean;
+  /** Who tipped it, what with, and who picked that. Written as it's let go: no screen says so until the tree has landed. */
+  fell?: { by: string; words: string; picker?: string; bonus?: true };
+}
+
 /**
  * Christmas cracker's night. Counts and hats are by scoreboard contestant, so they stay with a guest who moves phones.
  * `won` is the task's result (most crackers wins).
@@ -641,6 +695,8 @@ export interface Session {
     twelveDays?: TwelveDaysData;
     advent?: AdventData;
     secretSanta?: SantaData;
+    /** Deck the tree: the game on now (what everything is made of is secret, at deckDeals/{code}). */
+    deckTree?: { round?: DeckRound };
     /** Ugly jumper: one jumper each, its stitches as page "p1", and who wears whose, by the wearer, once the runway starts. */
     uglyJumper?: DrawingData & { looks?: Record<string, JumperLook> };
     /** Pin the nose on Rudolph: each guest's one tap as page "p1" (a one-point stroke on the poster); `turned` is the harder round, phones upside down in the dark; `herd` is the round's seed for which of the nine reindeer is Rudolph and how they sit (see src/games/rudolph/poster.ts). */

@@ -4,6 +4,7 @@ import type { SubmissionStatus } from "../submission";
 import type { Display, GameId, Session, Step } from "../types";
 import { advent } from "./advent";
 import { bells } from "./bells";
+import { deckTree } from "./deckTree";
 import { gingerbread } from "./gingerbread";
 import { headshotsGame } from "./headshots";
 import { photos } from "./photos";
@@ -92,7 +93,7 @@ export interface Game {
 }
 
 /** In the order the game picker shows them. */
-export const GAMES: Record<GameId, Game> = { photos, secretTasks, headshots: headshotsGame, prize, snowflake, bells, gingerbread, cracker, twelveDays, uglyJumper, rudolph, advent, secretSanta };
+export const GAMES: Record<GameId, Game> = { photos, secretTasks, headshots: headshotsGame, prize, snowflake, bells, gingerbread, cracker, twelveDays, uglyJumper, rudolph, advent, secretSanta, deckTree };
 
 /** The games on the game picker (the rest only start from the scoreboard's task list). */
 export const PICKER_GAMES = Object.values(GAMES).filter((g) => !g.scoreboardOnly);

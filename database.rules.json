@@ -479,6 +479,123 @@
             },
             "$other": { ".validate": false }
           },
+          "deckTree": {
+            "round": {
+              ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+              ".validate": "newData.hasChildren(['startedAt', 'order', 'tree', 'turn', 'picks', 'phase', 'hanger', 'offer', 'load', 'lean'])",
+              "startedAt": {
+                ".validate": "newData.isNumber()"
+              },
+              "order": {
+                "$i": {
+                  ".validate": "newData.isString() && newData.val().length <= 128"
+                }
+              },
+              "out": {
+                "$i": {
+                  ".validate": "newData.isString() && newData.val().length <= 128"
+                }
+              },
+              "gone": {
+                "$uid": {
+                  ".validate": "newData.val() === true"
+                }
+              },
+              "bonus": {
+                "$uid": {
+                  ".validate": "newData.val() === true"
+                }
+              },
+              "tree": {
+                ".validate": "newData.isNumber()"
+              },
+              "turn": {
+                ".validate": "newData.isNumber()"
+              },
+              "picks": {
+                ".validate": "newData.isNumber()"
+              },
+              "phase": {
+                ".validate": "newData.val() === 'pick' || newData.val() === 'hang' || newData.val() === 'swing' || newData.val() === 'over'"
+              },
+              "hanger": {
+                ".validate": "newData.isString() && newData.val().length <= 128"
+              },
+              "picker": {
+                ".validate": "newData.isString() && newData.val().length <= 128"
+              },
+              "offer": {
+                "$i": {
+                  ".validate": "newData.isString() && newData.val().matches(/^(bell|star|lantern|soldier|satsuma|robin|cane|ball|snowman|stocking)$/)"
+                }
+              },
+              "pick": {
+                ".write": "auth != null && !data.exists() && newData.exists() && root.child('sessions').child($code).child('games').child('deckTree').child('round').child('picker').val() === auth.uid && root.child('sessions').child($code).child('games').child('deckTree').child('round').child('phase').val() === 'pick' && !root.child('sessions').child($code).child('scoreboard').child('locked').isNumber()",
+                ".validate": "newData.val() === 0 || newData.val() === 1 || newData.val() === 2"
+              },
+              "kind": {
+                ".validate": "newData.isString() && newData.val().matches(/^(bell|star|lantern|soldier|satsuma|robin|cane|ball|snowman|stocking)$/)"
+              },
+              "hook": {
+                ".write": "auth != null && newData.exists() && root.child('sessions').child($code).child('games').child('deckTree').child('round').child('hanger').val() === auth.uid && root.child('sessions').child($code).child('games').child('deckTree').child('round').child('phase').val() === 'hang' && !root.child('sessions').child($code).child('games').child('deckTree').child('round').child('go').exists() && !root.child('sessions').child($code).child('games').child('deckTree').child('round').child('hung').child(newData.val()).exists() && !root.child('sessions').child($code).child('scoreboard').child('locked').isNumber()",
+                ".validate": "newData.isString() && newData.val().matches(/^t[0-3][lr][0-2]$/)"
+              },
+              "go": {
+                ".write": "auth != null && !data.exists() && newData.exists() && root.child('sessions').child($code).child('games').child('deckTree').child('round').child('hanger').val() === auth.uid && root.child('sessions').child($code).child('games').child('deckTree').child('round').child('phase').val() === 'hang' && root.child('sessions').child($code).child('games').child('deckTree').child('round').child('hook').exists() && !root.child('sessions').child($code).child('scoreboard').child('locked').isNumber()",
+                ".validate": "newData.val() === true"
+              },
+              "hurryAt": {
+                ".validate": "newData.isNumber()"
+              },
+              "hung": {
+                "$hook": {
+                  ".validate": "$hook.matches(/^t[0-3][lr][0-2]$/) && newData.isString() && newData.val().matches(/^(bell|star|lantern|soldier|satsuma|robin|cane|ball|snowman|stocking)$/)"
+                }
+              },
+              "load": {
+                ".validate": "newData.isNumber()"
+              },
+              "lean": {
+                ".validate": "newData.isNumber()"
+              },
+              "swingAt": {
+                ".validate": "newData.isNumber()"
+              },
+              "from": {
+                ".validate": "newData.isNumber()"
+              },
+              "side": {
+                ".validate": "newData.val() === 1 || newData.val() === -1"
+              },
+              "tips": {
+                ".validate": "newData.isBoolean()"
+              },
+              "fell": {
+                ".validate": "newData.hasChildren(['by', 'words'])",
+                "by": {
+                  ".validate": "newData.isString() && newData.val().length <= 128"
+                },
+                "words": {
+                  ".validate": "newData.isString() && newData.val().length <= 80"
+                },
+                "picker": {
+                  ".validate": "newData.isString() && newData.val().length <= 128"
+                },
+                "bonus": {
+                  ".validate": "newData.val() === true"
+                },
+                "$other": {
+                  ".validate": false
+                }
+              },
+              "$other": {
+                ".validate": false
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
           "cracker": {
             "round": {
               ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
@@ -572,7 +689,7 @@
         },
         "game": {
           ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
-          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize' || newData.val() === 'snowflake' || newData.val() === 'bells' || newData.val() === 'gingerbread' || newData.val() === 'cracker' || newData.val() === 'twelveDays' || newData.val() === 'uglyJumper' || newData.val() === 'rudolph' || newData.val() === 'advent' || newData.val() === 'secretSanta'"
+          ".validate": "newData.val() === 'photos' || newData.val() === 'secretTasks' || newData.val() === 'headshots' || newData.val() === 'prize' || newData.val() === 'snowflake' || newData.val() === 'bells' || newData.val() === 'gingerbread' || newData.val() === 'cracker' || newData.val() === 'twelveDays' || newData.val() === 'uglyJumper' || newData.val() === 'rudolph' || newData.val() === 'advent' || newData.val() === 'secretSanta' || newData.val() === 'deckTree'"
         },
         "jukebox": {
           "tracks": {
@@ -948,6 +1065,30 @@
         "$door": {
           ".read": "auth != null && root.child('sessions').child($code).child('games').child('advent').child('turns').child(auth.uid).child($door).isNumber() && (root.child('sessions').child($code).child('games').child('advent').child('heldAt').isNumber() ? root.child('sessions').child($code).child('games').child('advent').child('heldAt').val() : now) >= root.child('sessions').child($code).child('games').child('advent').child('startedAt').val() + root.child('sessions').child($code).child('games').child('advent').child('turns').child(auth.uid).child($door).val() * 180000",
           ".validate": "$door.matches(/^door[1-6]$/) && newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+        }
+      }
+    },
+    "deckDeals": {
+      "$code": {
+        ".read": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+        ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+        "$turn": {
+          "$i": {
+            ".validate": "newData.hasChildren(['kind', 'words', 'weight'])",
+            "words": {
+              ".read": "auth != null && root.child('sessions').child($code).child('games').child('deckTree').child('round').child('hanger').val() === auth.uid && root.child('sessions').child($code).child('games').child('deckTree').child('round').child('phase').val() !== 'pick' && 't' + root.child('sessions').child($code).child('games').child('deckTree').child('round').child('turn').val() === $turn && '' + root.child('sessions').child($code).child('games').child('deckTree').child('round').child('pick').val() === $i",
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "kind": {
+              ".validate": "newData.isString() && newData.val().matches(/^(bell|star|lantern|soldier|satsuma|robin|cane|ball|snowman|stocking)$/)"
+            },
+            "weight": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 10"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
         }
       }
     },

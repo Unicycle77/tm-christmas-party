@@ -22,13 +22,14 @@ import { uglyJumperShot } from "./ugly-jumper";
 import { rudolphShot } from "./rudolph";
 import { SANTA_DRAW, secretSantaShot } from "./secret-santa";
 import { adventShot } from "./advent";
+import { DECK_DEAL, deckTreeShot } from "./deck-tree";
 
 const CODE = "ABCD";
 const q = new URLSearchParams(location.search);
 const shot = q.get("shot") ?? "home-waiting";
 // The twelve days' song is read off the clock: stop it, so a shot holds the line it was set at.
 // Rudolph's look and dark, and the advent calendar's rounds, are too (unless `live=1`, to play a round through).
-if (!q.get("live") && /^(td-|host-td-|tv-td-|rn-|host-rn-|tv-rn-|av-|host-av-|tv-av-|ss-|host-ss-|tv-ss-)/.test(shot)) { const t = Date.now(); Date.now = () => t; }
+if (!q.get("live") && /^(td-|host-td-|tv-td-|rn-|host-rn-|tv-rn-|av-|host-av-|tv-av-|ss-|host-ss-|tv-ss-|dt-|host-dt-|tv-dt-)/.test(shot)) { const t = Date.now(); Date.now = () => t; }
 const who = shot.startsWith("host-") ? "host" : q.get("who") ?? "sam";
 // The check-in shots and the TV's welcome are one moment of one party: everyone but Sam is already in, and he's the last to check in.
 const SECRETS: Record<string, string> = { alex: "Get three people to high-five you without explaining why.", greg: "Say the word moist in every sentence for ten minutes.", mei: "Get a guest to hold your drink while you tie your shoe.", priya: "Convince someone you have met before.", sam: "Hum a tune only you know.", tom: "Leave mid-sentence and come back with a snack." };
@@ -151,6 +152,12 @@ function build() {
     picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); q.set("later", "1");
     for (const [id, src] of Object.entries({ ...PORTRAITS, tom: TOM })) Object.assign(contestants[id]!, { photo: src, crop: { x: 0.22, y: 0.09, w: 0.56, h: 0.589 } });
     secretSantaShot(shot, tasks, session);
+  }
+  // Deck the tree, as task 7.
+  if (/^(dt-|host-dt-|tv-dt-)/.test(shot)) {
+    picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); q.set("later", "1");
+    for (const [id, src] of Object.entries({ ...PORTRAITS, tom: TOM })) Object.assign(contestants[id]!, { photo: src, crop: { x: 0.22, y: 0.09, w: 0.56, h: 0.589 } });
+    deckTreeShot(shot, tasks, session);
   }
   switch (shot) {
     case "home-todo": picked(); delete tasks.t3; break;
@@ -512,6 +519,8 @@ if (shot.startsWith("host-td-")) localStorage.setItem("ba.hostTab", JSON.stringi
 if (shot.startsWith("host-rn-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" }));
 // The advent calendar's too, on task 8, but for its prompts on Plan the party.
 if (shot.startsWith("host-ss-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t8" }));
+// Deck the tree's on task 7.
+if (shot.startsWith("host-dt-")) localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t7" }));
 if (shot.startsWith("host-av-")) localStorage.setItem("ba.hostTab", JSON.stringify(shot === "host-av-plan" ? { view: "plan" } : { view: "task", task: "t8" }));
 // The ⏱ clock's shots open on ⏱ (the task page for one), with the task they came from behind it.
 if (/^host-(cd|sw)-/.test(shot)) {
@@ -523,7 +532,7 @@ if (shot === "alone-convert") localStorage.setItem("ba.convertSystem", "imperial
 if (shot.startsWith("start-host")) localStorage.setItem("ba.recentRemote", JSON.stringify([{ code: CODE, at: Date.now() - 2 * 86400000, name: "Christmas party" }]));
 // The iPad at home after the host's iPhone took the remote, in the car, with the pin.
 if (shot === "start-host-taken") localStorage.setItem("ba.remoteTakenOver", JSON.stringify({ code: CODE, name: "Christmas party" }));
-seed({ ...(shot === "host-plan-pin" ? { pins: { [CODE]: "4821" } } : {}), sessions: { [CODE]: session }, secretTasks: { [CODE]: secret }, bellsSecrets: { [CODE]: { board: BELLS_BOARD } }, ...(/ss-/.test(shot) && !shot.endsWith("before") ? { santaDraws: { [CODE]: SANTA_DRAW } } : {}) });
+seed({ ...(shot === "host-plan-pin" ? { pins: { [CODE]: "4821" } } : {}), sessions: { [CODE]: session }, secretTasks: { [CODE]: secret }, bellsSecrets: { [CODE]: { board: BELLS_BOARD } }, deckDeals: { [CODE]: DECK_DEAL }, ...(/ss-/.test(shot) && !shot.endsWith("before") ? { santaDraws: { [CODE]: SANTA_DRAW } } : {}) });
 if (shot === "checkin-list" || shot === "checkin-confirm" || shot === "join-locked") history.replaceState(null, "", `?code=${CODE}&shot=${shot}`);
 
 const root = createRoot(document.getElementById("root")!);
