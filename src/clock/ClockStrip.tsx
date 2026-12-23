@@ -37,7 +37,7 @@ export function ClockStrip({ code, session }: { code: string; session: Session }
   );
 }
 
-/** ⏱ in the header: glows while the clock counts, the same as 💡 does while the light is on. */
+/** ⏱ in the header: glows while the clock counts, the same as 🎵 does while a song plays. */
 export function ClockIcon({ session, icon }: { session: Session; icon: (v: "clock", label: string, glyph: string, lit: boolean) => React.ReactNode }) {
   const view = useClock(session);
   const lit = view.phase === "running";

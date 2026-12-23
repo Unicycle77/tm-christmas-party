@@ -52,7 +52,7 @@ Search for an existing game id (`grep -rn "photos\|secretTasks" src` here, or `"
 - **Players.** In `src/session.ts`, a player's data must move with them when they merge or rename (`carry`), and be removed by `removePlayer`. A submission game joins `SUBMISSION_GAMES`.
 - **Reset scores.** In `src/reset.ts`, clear rounds and who has played. Keep the task's setup.
 - **Setup file.** `src/setupFile.ts` exports the task's own settings and `src/setupImport.ts` reads them back, with limits and a warning line for anything it can't use.
-- **Adding the task.** `addTask` in `src/scoreboard/data.ts` sets the defaults. If the game keeps results from before it was added, use `addKeptGame`, as the light does.
+- **Adding the task.** `addTask` in `src/scoreboard/data.ts` sets the defaults.
 - **Task pages.** `TaskEditPage.tsx` holds the task's ✎ settings and `TaskPage.tsx` holds its start and run controls.
 - **Scoring.** If the scoring is measured, add the game to `src/scoreboard/measured.ts` with highest or lowest wins.
 - **Clock and TV.** If the game owns the clock or holds the TV, look at `src/clock/data.ts` and `Screen.tsx`.

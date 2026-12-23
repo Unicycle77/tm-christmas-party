@@ -4,11 +4,9 @@ import { JukeboxRemote } from "./JukeboxRemote";
 import { ClockRemote } from "./clock/ClockRemote";
 import { ClockIcon, OpenClock } from "./clock/ClockStrip";
 import { ConverterRemote } from "./conversions/ConverterRemote";
-import { flashColour, isArmed, lightOf, lightTrouble, releaseLight, runsOnStage, useFlash } from "./light/data";
 import { secretTasksPlanned, useDealer, useRecordLeftovers, useSecretTasks } from "./games/secretTasks/data";
 import { useHateCounter } from "./games/uglyJumper/data";
 import { TaskPile } from "./games/secretTasks/TaskPile";
-import { LightRemote } from "./light/LightRemote";
 import { QrScannerModal } from "./QrScannerModal";
 import { PlanParty } from "./scoreboard/Planning";
 import { TaskEditPage } from "./scoreboard/TaskEditPage";
@@ -37,10 +35,10 @@ function loadTakenOver(): TakenOver | undefined {
   catch { return undefined; }
 }
 /** Run of show (home), a task's page, Plan the party, a task's ✎ page, and the side jobs in the header. */
-type View = "show" | "task" | "plan" | "edit" | "crop" | "music" | "light" | "tasks" | "convert" | "clock";
+type View = "show" | "task" | "plan" | "edit" | "crop" | "music" | "tasks" | "convert" | "clock";
 /** Where the host is: a view, and for a task's page which task (a task's id, "adhoc" or "tiebreaker"). */
 interface Place { view: View; task?: string; contestant?: string }
-const SIDE: View[] = ["music", "light", "tasks", "convert", "clock"];
+const SIDE: View[] = ["music", "tasks", "convert", "clock"];
 const VIEWS: View[] = ["show", "task", "plan", "edit", "crop", ...SIDE];
 const HOME: Place = { view: "show" };
 
@@ -61,7 +59,6 @@ export function HostPage() {
   const uid = useUid();
   const [code, setCode] = useState(() => store.get(KEY));
   const session = useSession(code || undefined);
-  const lightFlash = useFlash(session?.light ?? {});
   // This phone remembers where the host was, so a refresh mid-game lands there; and, on a side page, where "Back" goes.
   const [place, setPlaceState] = useState<Place>(() => loadPlace(VIEW_KEY) ?? HOME);
   const [back, setBackState] = useState<Place>(() => loadPlace(BACK_KEY) ?? HOME);
@@ -103,16 +100,11 @@ export function HostPage() {
   }
   if (!session || session.controllerUid !== uid) return <main className="center"><p>Connecting…</p></main>;
 
-  // The 💡 icon pulses in the bulb's colour for each flash, since the big screen shows nothing.
-  const lightPulse = flashColour(lightOf(session), lightFlash);
   const playing = session.jukebox?.state?.playing === true;
-  const light = lightOf(session);
-  const lightOn = isArmed(light);
   // An older phone's "the game": the game in progress's task page.
   const task = place.task === "game" ? activeTaskId(session) ?? "adhoc" : place.task;
-  const icon = (v: View, label: string, glyph: string, lit: boolean, alert = false, pulse?: string) => (
-    <button className={`head-icon${lit ? " lit" : ""}${alert ? " alert" : ""}${pulse ? " flash" : ""}${place.view === v ? " open" : ""}`} aria-label={label} aria-pressed={place.view === v}
-      style={pulse ? { "--bulb": pulse } as React.CSSProperties : undefined}
+  const icon = (v: View, label: string, glyph: string, lit: boolean, alert = false) => (
+    <button className={`head-icon${lit ? " lit" : ""}${alert ? " alert" : ""}${place.view === v ? " open" : ""}`} aria-label={label} aria-pressed={place.view === v}
       onClick={() => go(place.view === v && v !== "show" ? back : { view: v })}>{glyph}</button>
   );
   const settings = <PartySettings code={code} session={session} onDisconnect={() => { void releaseController(code); disconnect(); }} />;
@@ -124,7 +116,6 @@ export function HostPage() {
       <header className="host-head">
         {icon("music", playing ? "Music (playing)" : "Music", playing ? "🎵▶" : "🎵", playing)}
         <TasksIcon code={code} session={session} icon={icon} />
-        {icon("light", lightOn ? "The light (on)" : "The light (off)", "💡", lightOn, lightTrouble(session), lightPulse)}
         {icon("convert", session.conversion ? "Useless conversions (on the big screen)" : "Useless conversions", "📏", !!session.conversion)}
         <ClockIcon session={session} icon={icon} />
       </header>
@@ -133,7 +124,7 @@ export function HostPage() {
       <MoveRequests code={code} session={session} />
       {place.view === "task" && task === "adhoc" ? <AdHocPage code={code} session={session} onBack={() => go(HOME)} />
         : place.view === "task" && task === "tiebreaker" ? <TiebreakerPage code={code} session={session} onBack={() => go(HOME)} />
-        : place.view === "task" && task ? <TaskPage code={code} session={session} id={task} onBack={() => go(HOME)} onLight={() => go({ view: "light" })} />
+        : place.view === "task" && task ? <TaskPage code={code} session={session} id={task} onBack={() => go(HOME)} />
         : place.view === "plan" ? <PlanParty code={code} session={session} onBack={() => go(HOME)} onEdit={(id) => go({ view: "edit", task: id })}
             onCrop={(id) => go({ view: "crop", contestant: id })} />
         : place.view === "crop" && place.contestant ? <CropPage code={code} session={session} id={place.contestant} onBack={() => go({ view: "plan" })} />
@@ -145,8 +136,7 @@ export function HostPage() {
             {place.view === "music" ? <JukeboxRemote code={code} session={session} />
               : place.view === "tasks" ? <TaskPile code={code} session={session} />
               : place.view === "convert" ? <ConverterRemote code={code} session={session} />
-              : place.view === "clock" ? <ClockRemote code={code} session={session} from={back.view === "task" ? back.task : undefined} />
-              : <LightRemote code={code} session={session} />}
+              : <ClockRemote code={code} session={session} from={back.view === "task" ? back.task : undefined} />}
           </>
         ) : (
           <RunOfShow code={code} session={session} onOpen={open} onTiebreak={() => open("tiebreaker")}
@@ -246,15 +236,6 @@ function PartySettings({ code, session, onDisconnect }: { code: string; session:
         <button className="link" onClick={() => setOpen(false)}>Close</button>
       </div>
       <DownloadZip code={code} session={session} />
-      {session.lightUid && (runsOnStage(session) ? (
-        <button className="link" onClick={() => { if (confirm("Stop the light? The big screen turns its camera off, and the light can start again from 💡.")) void releaseLight(code); }}>
-          Stop the light on the big screen
-        </button>
-      ) : (
-        <button className="link" onClick={() => { if (confirm("Reset the light? The computer running it stops, and another one can take over.")) void releaseLight(code); }}>
-          Reset the light computer
-        </button>
-      ))}
       <ResetScores code={code} session={session} />
       <button className="link" onClick={onDisconnect}>Disconnect this phone</button>
     </section>

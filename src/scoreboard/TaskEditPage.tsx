@@ -245,14 +245,14 @@ export function TaskEditPage({ code, session, id, onBack }: { code: string; sess
           summary={song ? <>♪ Song<span className="muted small"> · {songAt < 0 ? <s>{song}</s> : song}{songAt >= 0 && ` · ${fmt(asNums(session.jukebox?.durations)[songAt])}`}</span></> : undefined}>
           <SongField session={session} song={song} onChange={setSong} />
         </Extra>
-        {!tiebreaker && task.game !== "light" && (
+        {!tiebreaker && (
           <Extra label="Transition" open={open === "transition"} onOpen={() => setOpen("transition")} onClose={() => setOpen(undefined)}
             onClear={clear(() => setTransition({ music: "", picture: "", video: "" }))}
             summary={transition.music || transition.picture || transition.video ? <>Transition<span className="muted small"> · {transitionSummary(session, transition)}</span></> : undefined}>
             <TransitionField code={code} id={id} session={session} draft={transition} onChange={setTransition} />
           </Extra>
         )}
-        {!tiebreaker && task.game !== "light" && (
+        {!tiebreaker && (
           <Extra label="📏 Unit" open={open === "unit"} onOpen={() => setOpen("unit")} onClose={() => setOpen(undefined)}
             onClear={clear(() => { setUnit(draftOf(undefined)); setDqOver(""); })}
             summary={saved ? <>📏 Measured in<span className="muted small"> · {loud ? `🔊 dB meter${dqOver.trim() ? ` · DQ if louder than ${dqOver.trim()} dB` : ""}` : `${saved.name} · one is ${saved.amount} ${saved.unit}`}</span></> : undefined}>

@@ -7,9 +7,8 @@ import type { SecretTasks, Session } from "./types";
 const SCORED = ["scores", "given", "results", "dq", "overDq", "bonus"] as const;
 
 /**
- * Host: resets the party's scores, keeping its setup (contestants, tasks, the tiebreaker task, the Secret Tasks pool,
- * the light's trigger). Clears every task's points, the shown totals, the winner, the app games' progress (Christmas
- * cracker's hats, Ugly jumper's jumpers and the Santa hat too), who got the light, the dealt secret tasks (back on the pile), and
+ * Host: resets the party's scores, keeping its setup (contestants, tasks, the tiebreaker task, the Secret Tasks pool). Clears every task's points, the shown totals, the winner, the app games' progress (Christmas
+ * cracker's hats, Ugly jumper's jumpers and the Santa hat too), the dealt secret tasks (back on the pile), and
  * everyone's photos in Photos (every photo task's) and The twelve days, with the days dealt, so the same guests can play
  * again. With `guests`, every player goes too, with their check-in, headshot and prize photos. The big screen goes back to
  * the curtain. It can't be undone.
@@ -31,8 +30,6 @@ export async function resetScores(code: string, session: Session, guests: boolea
     conversion: null,
     clock: null,
     phoneText: null,
-    "light/got": null,
-    "light/wrong": null,
     "games/secretTasks/reveal": null,
     "games/bells/round": null,
     // Christmas cracker: the pull on now (the counts and every paper hat go below, one by one).
