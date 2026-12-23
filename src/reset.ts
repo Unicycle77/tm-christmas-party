@@ -47,6 +47,9 @@ export async function resetScores(code: string, session: Session, guests: boolea
     // Rudolph's harder round goes back to off, and his herd is forgotten.
     "games/rudolph/turned": null,
     "games/rudolph/herd": null,
+    // The winner's red nose comes off.
+    "games/rudolph/noses": null,
+    "games/rudolph/worn": null,
   };
   for (const t of keys(board?.tasks)) for (const k of SCORED) patch[`scoreboard/tasks/${t}/${k}`] = null;
   for (const id of keys(games?.headshots?.shown)) patch[`games/headshots/shown/${id}`] = null;

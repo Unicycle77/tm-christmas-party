@@ -3,9 +3,11 @@ import { FlipClock } from "../../clock/FlipClock";
 import { list } from "../../scoreboard/tasks";
 import { TaskCard } from "../../TaskCard";
 import type { Display, Session } from "../../types";
+import { nameIn, nosesWorn } from "./noses";
 import { PIN_EVERY_MS, PIN_MS, RUDOLPH_WORDS, closed, rudolphTask, seedOf, turnedOf, useMoment } from "./data";
 import { H, NOSE_R, W, noseIn, onWall } from "./poster";
-import { PinnedNose, RudolphPoster } from "./Rudolph";
+import { PinnedNose, RedNose, RudolphPoster } from "./Rudolph";
+import { FramedHeadshot } from "../secretSanta/Parts";
 import { rudolphStandings, type NoseStanding } from "./standings";
 
 /**
@@ -46,9 +48,11 @@ function tagged(noses: NoseStanding[]) {
  * The reveal: the herd on its poster, Rudolph's nose missing, and every guest's nose flying in, the furthest off first, each on
  * a string to its paper name tag. "Light his nose" then lights the real one: the tags say how many inches off, and the
  * closest gets the gold 5. Anyone who never tapped is named underneath.
+ * "Give Priya the red nose" then swaps the poster for the winner.
  */
 export function Stage({ session, display }: { code: string; session: Session; display: Display; viewOnly: boolean }) {
   const { noses, missed } = rudolphStandings(session);
+  if (display.out) return <Winners session={session} />;
   const lit = !!display.numbers;
   const tags = tagged(noses);
   // Already lit (a screen opened late): they're all on at once.
@@ -74,6 +78,25 @@ export function Stage({ session, display }: { code: string; session: Session; di
         ))}
       </div>
       {missed.length > 0 && <p className="rn-missed">{list(missed.map((r) => r.name))} never tapped.</p>}
+      <div className="stage-label"><span>rudolph</span> · closest nose wins</div>
+    </main>
+  );
+}
+
+/** The winner's headshot, big and glowing, and Rudolph's nose dropping onto theirs. Everyone who tied, side by side. */
+function Winners({ session }: { session: Session }) {
+  const worn = Object.entries(nosesWorn(session));
+  return (
+    <main className="stage rn-winners" style={{ "--n": Math.max(1, worn.length) } as CSSProperties}>
+      {worn.map(([id, nose]) => {
+        const contestant = session.scoreboard?.contestants?.[id];
+        return (
+          <figure key={id}>
+            <FramedHeadshot contestant={contestant} state="right"><RedNose nose={nose} contestant={contestant} className="rn-worn" /></FramedHeadshot>
+            <figcaption>{nameIn(session, id)}, the red-nosed</figcaption>
+          </figure>
+        );
+      })}
       <div className="stage-label"><span>rudolph</span> · closest nose wins</div>
     </main>
   );

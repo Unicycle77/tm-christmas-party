@@ -70,10 +70,10 @@ export const pinNose = (code: string, uid: string, { x, y }: Spot) =>
   update(ref(db(), path(code)), { [`pages/${uid}/p1`]: encodePage([{ c: 0, p: [Math.round(x), Math.round(y)] }]), [`submitted/${uid}`]: true });
 
 /** Host: "Your time starts now". The numbers and DQs from a round before go, so this round's take their place, and Rudolph
- * turns up somewhere new. The herd goes first, so no phone shows the last round's. */
+ * turns up somewhere new. The last winner's red nose comes off. The herd goes first, so no phone shows the last round's. */
 export async function startRound(code: string, session: Session, offset: number) {
   await clearLastRound(code, session, "rudolph", ["results", "dq"]);
-  await update(ref(db(), path(code)), { herd: Math.floor(Math.random() * 1e9) });
+  await update(ref(db(), path(code)), { herd: Math.floor(Math.random() * 1e9), worn: null });
   await rudolphRound.startClock(code, session, offset);
 }
 

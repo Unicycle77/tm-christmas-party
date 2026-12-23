@@ -380,7 +380,7 @@ Christmas cracker (2026-12-21, task 7 of the ABCD Christmas party: Mei beat Priy
 | `cracker-main-pull.jpg` | Main screen: the surprise moment, a huge "PULL!" (party ABCD, 2026-12-21) |
 | `cracker-main-won.jpg` | Main screen, settled: "Greg got the bigger half!", the halves apart with the body on Greg's, the red paper hat on his end, the joke slip "Who hides in the bakery at Christmas? A mince spy." and "Inside: a fortune-telling fish"; Alex's label faded (party ABCD, 2026-12-21) |
 | `cracker-main-early.jpg` | Main screen: the same cracker won because Alex moved first, "Too soon, Alex." under the headline (party ABCD, 2026-12-21) |
-| `cracker-main-scores.jpg` | The scoreboard afterwards: Greg's red hat and Mei's gold one on the left corner of their frames, swaying with them (party ABCD, 2026-12-23) |
+| `cracker-main-scores.jpg` | The scoreboard afterwards: Greg's red hat and Mei's gold one across the left corner of their frames, the band resting on its top and side, swaying with them (party ABCD, 2026-12-23) |
 | `cracker-guest-hold.jpg` | Alex's phone: "You're pulling a cracker with Greg. Hold your end.", his end on the card ("Task 7 of 8 · Christmas cracker", "Your end of the cracker"), "Don't move it till the TV says Pull! Then drag it to the left, fast and far. Too soon and you lose it." (party ABCD, 2026-12-21) |
 | `cracker-guest-pull.jpg` | Alex's phone at Pull!: the gold "PULL!" over his end, "← Drag your end this way" (party ABCD, 2026-12-21) |
 | `cracker-guest-won.jpg` | Greg's phone once he's won: "You got the bigger half! Your hat's on the scoreboard.", the red hat on his end (party ABCD, 2026-12-21) |
@@ -454,13 +454,17 @@ Pin the nose on Rudolph (backlog task 9), from the ABCD party with it as task 6 
 | `rudolph-main-clock.jpg` | The TV in the dark: the show's clock at 0:07, 2 of 6 submitted (party ABCD, 2026-12-22) |
 | `rudolph-main-noses.jpg` | "Pin the noses", all on: the nine reindeer, five guests' red noses on strings to their name tags, "Tom never tapped." (party ABCD, 2026-12-22) |
 | `rudolph-main-lit.jpg` | "Light his nose": the real one glowing, "0.3 in off" to "3.9 in off", Priya's tag ringed gold with the 5 (party ABCD, 2026-12-22) |
+| `rudolph-main-winner.jpg` | "Give Priya the red nose": Priya's headshot, big and glowing, Rudolph's lit nose on theirs, "Priya, the red-nosed" on gold (party ABCD, 2026-12-23) |
+| `rudolph-main-scores.jpg` | The scoreboard afterwards: Priya in front, the red nose still on (party ABCD, 2026-12-23) |
+| `rudolph-host-winner.jpg` | The host's page with the winner up: "🔴 Give Priya the red nose" pressed in, "Move Priya's nose" under it (party ABCD, 2026-12-23) |
+| `rudolph-host-place.jpg` | The TV found no face: "Couldn't find Priya's nose. Tap it.", the headshot to tap, the gold button waiting (party ABCD, 2026-12-23) |
 | `rudolph-host-start.jpg` | The host's task page before the clock: the task's words, the clock at 0:10, "Harder: phones upside down in the dark" off, gold "Your time starts now" (party ABCD, 2026-12-22) |
 | `rudolph-host-harder.jpg` | The same with the harder round switched on (party ABCD, 2026-12-22) |
 | `rudolph-host-dark.jpg` | In the dark: the clock at 0:07, "Dark. 2 of 6 tapped.", "End now" (party ABCD, 2026-12-22) |
 | `rudolph-host-done.jpg` | Time's up: gold "▶ Pin the noses" (party ABCD, 2026-12-22) |
 | `rudolph-host-noses.jpg` | The noses on: gold "🔴 Light his nose", "Closest first · 5, 4, 3, 2, 1 on Points", each guest's inches, place and points, Tom "Never tapped" and DQ (party ABCD, 2026-12-22) |
-| `rudolph-host-lit.jpg` | His nose lit: the button pressed in, the same list, Points filled in (party ABCD, 2026-12-22) |
-| `rudolph-host-locked.jpg` | The same page on the completed party: "· 🔒 locked" after the list's line and on Points (party ABCD, 2026-12-22) |
+| `rudolph-host-lit.jpg` | His nose lit: gold "🔴 Give Priya the red nose", "Move Priya's nose", the same list, Points filled in (party ABCD, 2026-12-23) |
+| `rudolph-host-locked.jpg` | The page with the winner up on the completed party: "· 🔒 locked" after the list's line and on Points (party ABCD, 2026-12-22) |
 
 Advent calendar (backlog task 8), from the ABCD party with it as task 8 of 8, drawn by `docs/guest-shots/advent.ts` (the photos by `docs/guest-shots/advent/draw.py`; Alex and Greg win two doors each, Mei and Priya one, Sam sent nothing for door 5). The two sitting-out screens have a seventh guest, Nina, because it takes seven:
 

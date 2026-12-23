@@ -40,7 +40,7 @@ export interface Display {
   part?: number;
   /** "snowflakes": when the latest step (an unfold, "Hang them all", "Show the scores") started; "biscuits": when the first tray came out; "noses": when the first nose was pinned; "runway": when "Show the scores" was tapped. Database time. */
   revealAt?: number;
-  /** "snowflakes": how many have unfolded, one more than there are snowflakes once they all hang, two more once their scores go up; "biscuits": how many trays after the first are out; "runway": the beat, two for each jumper (walking, then worn), then everyone, then their scores. */
+  /** "snowflakes": how many have unfolded, one more than there are snowflakes once they all hang, two more once their scores go up; "biscuits": how many trays after the first are out; "noses": 1 once the poster gives way to the winner, his nose on their headshot; "runway": the beat, two for each jumper (walking, then worn), then everyone, then their scores. */
   out?: number;
   /** "biscuits": the icing is measured on screen, every biscuit together, most iced first; "noses": Rudolph's own nose is lit, with everyone's inches. */
   numbers?: boolean;
@@ -427,6 +427,13 @@ export interface Jukebox {
 /** A share of the headshot in the scoreboard window's shape: its left and top edges, width and height, each from 0 to 1 of the photo's. */
 export interface HeadshotCrop { x: number; y: number; w: number; h: number }
 
+/**
+ * Where Rudolph's red nose goes on a contestant's headshot: `x` and `y` as shares of the whole photo, so it stays on their nose
+ * whatever the crop, `r` its radius as a share of the photo's width, and `ratio` the photo's width over its height. `of` says which
+ * photo (the end of its address). With only `of`, the big screen looked and found no face, and the host taps it on.
+ */
+export interface WornNose { of: string; x?: number; y?: number; r?: number; ratio?: number }
+
 /** A contestant on the party's scoreboard. The host adds them before the party, and guests check in by picking theirs. */
 export interface ScoreboardContestant {
   name: string;
@@ -632,8 +639,8 @@ export interface Session {
     deckTree?: { round?: DeckRound };
     /** Ugly jumper: one jumper each, its stitches as page "p1", and who wears whose, by the wearer, once the runway starts. */
     uglyJumper?: DrawingData & { looks?: Record<string, JumperLook> };
-    /** Pin the nose on Rudolph: each guest's one tap as page "p1" (a one-point stroke on the poster); `turned` is the harder round, phones upside down in the dark; `herd` is the round's seed for which of the nine reindeer is Rudolph and how they sit (see src/games/rudolph/poster.ts). */
-    rudolph?: DrawingData & { turned?: true; herd?: number };
+    /** Pin the nose on Rudolph: each guest's one tap as page "p1" (a one-point stroke on the poster); `turned` is the harder round, phones upside down in the dark; `herd` is the round's seed for which of the nine reindeer is Rudolph and how they sit (see src/games/rudolph/poster.ts); `noses` is where the winner's own nose is in their headshot, by contestant, and `worn` who has been given the red one, for the rest of the night. */
+    rudolph?: DrawingData & { turned?: true; herd?: number; noses?: Record<string, WornNose>; worn?: Record<string, true> };
   };
   display?: Display;
   /** Set once the host has started a first game: from then on, "no game" means between games, not the welcome. */

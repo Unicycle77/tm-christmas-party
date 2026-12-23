@@ -8,6 +8,7 @@ import { HaulStage } from "./games/prize/Stage";
 import { TaskTextStage, textUp } from "./scoreboard/TaskText";
 import { activeGame } from "./games";
 import { useDealer } from "./games/secretTasks/data";
+import { nosesWorn, useNoseFinder } from "./games/rudolph/noses";
 import { jumpersWorn } from "./games/uglyJumper/data";
 import { preloadImages } from "./preload";
 import { PUBLIC_URL, hostUrlFor, joinUrlFor } from "./firebase";
@@ -101,6 +102,8 @@ function ScreenStage({ code, session, viewOnly, footer }: { code: string; sessio
 
   // Every player who checks in is dealt a secret task, whichever game is on. Extra screens never write.
   useDealer(code, session, !viewOnly);
+  // Rudolph's winner gets his red nose on their headshot: this finds where.
+  useNoseFinder(code, session, !viewOnly);
 
   // Warm the browser cache with every photo submitted to the active game so reveals appear instantly.
   const photoUrls = game?.photoUrls(session).join("\n") ?? "";
@@ -119,7 +122,7 @@ function ScreenStage({ code, session, viewOnly, footer }: { code: string; sessio
   // So does the ⏱ clock, when the host shows it.
   if (session.clock?.shown) return <ClockStage session={session} />;
   // The scoreboard belongs to no game, so it can go up whatever is on.
-  if (display.step === "scoreboard") return <><ScoreboardStage board={session.scoreboard} players={session.players} hats={session.games?.cracker?.hats} jumpers={jumpersWorn(session)} santa={session.games?.secretSanta?.hat} /></>;
+  if (display.step === "scoreboard") return <><ScoreboardStage board={session.scoreboard} players={session.players} hats={session.games?.cracker?.hats} jumpers={jumpersWorn(session)} santa={session.games?.secretSanta?.hat} noses={nosesWorn(session)} /></>;
   // So is the winner's prize haul, at the end of the party.
   if (display.step === "haul") return <><HaulStage code={code} session={session} /></>;
   // And a task's text, when the host puts it up.
