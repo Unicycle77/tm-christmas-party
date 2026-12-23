@@ -9,9 +9,6 @@ import { Screen } from "../../src/Screen";
 import type { Session } from "../../src/types";
 import { seed } from "./fake-database";
 import { DEFAULT_WORDS } from "../../src/games/secretTasks/data";
-import { Bulb } from "../../src/light/Bulb";
-import { MODES } from "../../src/light/triggers";
-import { lightNow } from "../../src/light/data";
 import { registerStingPicture } from "../../src/stingPictures";
 import { StageGate } from "../../src/StageGate";
 import { seedSnowflake } from "./snowflakes";
@@ -114,8 +111,6 @@ function build() {
     order: 7, name: "Sock puppet show", type: "Team",
     text: "Make a puppet from one sock and put on a show.\n\nYou have 5 minutes. Best show wins.",
   };
-  // The light takes the place of a live task, so the party still has eight.
-  if (shot.includes("light")) tasks.t8 = { order: 8, game: "light", results: { sam: 1, priya: 2 }, ...(shot === "host-score-light" ? { scores: { sam: 5, priya: 4 } } : {}) };
   const session: Record<string, unknown> = {
     hostUid: "host", name: "Christmas party",
     players: Object.fromEntries(ids.filter((id) => checkedIn.has(id)).map((id, i) => [id, { name: people[id], joinedAt: i, contestant: id }])),
@@ -297,13 +292,8 @@ function build() {
       break;
     // Up next is a live task that opens with a sting: tasks 1 to 5 scored, the main screen's Transitions list published.
     // The gate after a refresh mid-party, the music folder (Party) already allowed: songs and each transition folder counted.
-    case "tv-gate": case "tv-gate-light": {
+    case "tv-gate": {
       picked(); set("begun", true); set("controllerUid", "host");
-      // The light started from the phone earlier, so the gate says it's running here.
-      if (shot === "tv-gate-light") {
-        set("lightUid", "owner");
-        set("light", { onStage: true, camera: { off: true }, stage: { cameras: [{ id: "c920", label: "Logitech C920" }], cameraId: "c920", hue: { bridge: "192.168.1.50", lamps: [{ id: "1", name: "Living room", color: true }], chosen: { 1: true } } } });
-      }
       const dir = { kind: "directory", name: "Party", values: async function* () {}, queryPermission: async () => "granted" };
       if (!("showDirectoryPicker" in window)) (window as unknown as Record<string, unknown>).showDirectoryPicker = () => Promise.resolve(dir);
       const get = IDBObjectStore.prototype.get;
@@ -400,35 +390,6 @@ function build() {
       set("display", shot === "tv-headshot-grid" ? { step: "grid" } : { step: "photo", contestant: "sam" });
       g.headshots = { shown: { alex: true, greg: true, mei: true, priya: true, sam: true } };
       break;
-    // The light: the bulb lit on the light computer, and the host's 💡 page with Sam and Priya already got it.
-    case "tv-light": case "tv-light-all": case "host-light": case "host-light-change": case "host-light-wrong": case "host-score-light":
-      picked(); set("begun", true);
-      set("lightUid", "light-pc");
-      set("light", { armed: true, trigger: "stop-smiling", litAt: 1, got: { sam: 1, priya: 2 }, camera: { people: 6, each: { "stop-smiling": 2 } },
-        // Alex guessed wrong earlier; the shot taps Mei's wrong guess in.
-        ...(shot === "host-light-wrong" ? { wrong: { alex: true } } : shot === "host-score-light" ? { wrong: { alex: true, mei: true } } : {}) });
-      break;
-    // The light run by the big screen, set up from the host's 💡 page: not started, the camera and lamp checklist, then ready.
-    case "host-light-start": case "host-light-camera": case "host-light-lamp": case "host-light-ready": case "host-light-flash": case "host-light-trouble": case "host-light-trouble-fix": case "host-light-left-over":
-      picked(); set("begun", true);
-      if (shot === "host-light-start") break;
-      // A /light page ran the light earlier and was closed without Stop: its slot is left, with no camera status.
-      if (shot === "host-light-left-over") { set("lightUid", "old-pc"); set("light", { trigger: "stop-smiling" }); break; }
-      const trouble = shot.startsWith("host-light-trouble");
-      set("lightUid", "owner");
-      set("light", {
-        onStage: true, trigger: "stop-smiling", ...((shot === "host-light-flash" || trouble) && { armed: true }),
-        ...((shot === "host-light-camera" || shot === "host-light-lamp" || shot === "host-light-trouble-fix") && { setup: true }),
-        // Mid-game, the lamp dropped: Sam and Priya already got it, as on the light's other shots.
-        ...(trouble && { got: { sam: 1, priya: 2 } }),
-        camera: shot === "host-light-ready" ? { off: true } : shot === "host-light-flash" || trouble ? { people: 6, each: { "stop-smiling": 1 } } : { people: 1, each: { "stop-smiling": 0 } },
-        stage: {
-          cameras: [{ id: "c920", label: "Logitech C920" }, { id: "facetime", label: "FaceTime HD Camera" }], cameraId: "c920",
-          ...(shot === "host-light-camera" && { heads: [{ x: 0.44, y: 0.22, w: 0.11, h: 0.24, read: true }] }),
-          hue: { bridge: "192.168.1.50", lamps: [{ id: "1", name: "Living room", color: true }, { id: "2", name: "Hallway", color: false }, { id: "3", name: "Kitchen strip", color: true }], chosen: { 1: true }, ...(trouble && { error: "Couldn't reach the bridge." }) },
-        },
-      });
-      break;
     // Snowflake as task 6: see snowflakes.ts.
     case "sf-cutting": case "sf-sent": case "tv-sf-unfold": case "tv-sf-apart": case "tv-sf-hang": case "tv-sf-scores": case "tv-sf-live": case "host-sf-clock": case "host-sf-first": case "host-sf-unfold": case "host-sf-judge": case "host-sf-judged": case "host-sf-scores": case "host-sf-locked":
       picked(); seedSnowflake(shot, session, tasks, SNOWFLAKE_WORDS); break;
@@ -483,7 +444,7 @@ if (shot.startsWith("host-")) { (session as Record<string, unknown>).controllerU
 if (shot === "start-host-ask" || shot === "start-host-asked") { (session as Record<string, unknown>).controllerUid = "host"; (session as Record<string, unknown>).hostUid = "owner"; }
 if (shot === "start-host-asked" || shot === "host-run-handover") (session as Record<string, unknown>).handovers = { iphone: { pair: "472", from: "host", status: "asked" } };
 // On these host pages everyone has their secret task, and has looked, so the ✉ has no dot.
-if (shot.startsWith("host-parts") || shot.startsWith("host-onepart") || shot.startsWith("host-plan") || shot === "host-crop" || shot === "host-app-game" || shot === "host-adhoc" || shot === "host-reset" || shot === "host-prize" || shot === "host-prize-before" || shot === "host-points" || shot === "host-run" || shot === "host-haul" || shot === "host-zip" || shot.startsWith("host-lock") || ["host-photos", "host-headshot"].includes(shot) || shot.startsWith("host-light")) { Object.assign(secret.assigned as object, SECRETS); secret.seen = Object.fromEntries(Object.keys(people).map((id) => [id, true])); }
+if (shot.startsWith("host-parts") || shot.startsWith("host-onepart") || shot.startsWith("host-plan") || shot === "host-crop" || shot === "host-app-game" || shot === "host-adhoc" || shot === "host-reset" || shot === "host-prize" || shot === "host-prize-before" || shot === "host-points" || shot === "host-run" || shot === "host-haul" || shot === "host-zip" || shot.startsWith("host-lock") || ["host-photos", "host-headshot"].includes(shot)) { Object.assign(secret.assigned as object, SECRETS); secret.seen = Object.fromEntries(Object.keys(people).map((id) => [id, true])); }
 // Loading the pile before the night: nobody has an envelope yet, and the pile holds the six that get picked plus four more.
 if (shot === "host-plan-pile") {
   secret.assigned = {}; secret.seen = {};
@@ -503,7 +464,7 @@ if (joined && shot.startsWith("checkin")) {
   (session.scoreboard as { contestants: Record<string, { uid?: string }> }).contestants[who]!.uid = who;
 }
 if (shot === "checkin-list" || shot === "checkin-confirm") localStorage.setItem("ba.playCode", shot === "checkin-list" ? "" : "");
-if (shot.startsWith("host-")) { localStorage.setItem("ba.remoteCode", CODE); localStorage.setItem("ba.hostTab", JSON.stringify(shot === "host-run" || shot === "host-run-handover" || shot === "host-run-transition" || shot === "host-run-transition-missing" || shot === "host-haul" || shot === "host-arrivals" || shot === "host-reset" || shot === "host-lock-offer" || shot === "host-locked" ? { view: "show" } : shot === "host-locked-points" ? { view: "task", task: "t6" } : shot === "host-locked-plan" ? { view: "plan" } : shot === "host-app-game" ? { view: "task", task: "t2" } : shot === "host-sting" || shot === "host-sting-held" || shot === "host-replay" ? { view: "task", task: "t6" } : shot === "host-edit-transition" || shot === "host-edit-transition-try" ? { view: "edit", task: "t6" } : shot === "host-adhoc" ? { view: "task", task: "adhoc" } : shot === "host-secret" ? { view: "tasks" } : shot === "host-secret-title" ? { view: "task", task: "t4" } : shot === "host-secret-edit" ? { view: "edit", task: "t4" } : shot === "host-parts-edit" ? { view: "edit", task: "t6" } : shot.startsWith("host-parts") ? { view: "task", task: "t6" } : shot.startsWith("host-onepart") ? { view: "task", task: "t7" } : shot === "host-edit-arrival" ? { view: "edit", task: "t0" } : shot === "host-plan-edit" ? { view: "edit", task: "t8" } : shot.startsWith("host-plan") ? { view: "plan" } : shot === "host-crop" ? { view: "crop", contestant: "greg" } : shot === "host-prize" || shot === "host-points" || shot === "host-prize-before" ? { view: "task", task: "t3" } : shot === "host-photos" ? { view: "task", task: "t2" } : shot === "host-headshot" ? { view: "task", task: "t1" } : shot === "host-light-flash" ? { view: "show" } : shot === "host-score-light" ? { view: "task", task: "t8" } : shot.startsWith("host-light") ? { view: "light" } : { view: "task", task: "t5" })); }
+if (shot.startsWith("host-")) { localStorage.setItem("ba.remoteCode", CODE); localStorage.setItem("ba.hostTab", JSON.stringify(shot === "host-run" || shot === "host-run-handover" || shot === "host-run-transition" || shot === "host-run-transition-missing" || shot === "host-haul" || shot === "host-arrivals" || shot === "host-reset" || shot === "host-lock-offer" || shot === "host-locked" ? { view: "show" } : shot === "host-locked-points" ? { view: "task", task: "t6" } : shot === "host-locked-plan" ? { view: "plan" } : shot === "host-app-game" ? { view: "task", task: "t2" } : shot === "host-sting" || shot === "host-sting-held" || shot === "host-replay" ? { view: "task", task: "t6" } : shot === "host-edit-transition" || shot === "host-edit-transition-try" ? { view: "edit", task: "t6" } : shot === "host-adhoc" ? { view: "task", task: "adhoc" } : shot === "host-secret" ? { view: "tasks" } : shot === "host-secret-title" ? { view: "task", task: "t4" } : shot === "host-secret-edit" ? { view: "edit", task: "t4" } : shot === "host-parts-edit" ? { view: "edit", task: "t6" } : shot.startsWith("host-parts") ? { view: "task", task: "t6" } : shot.startsWith("host-onepart") ? { view: "task", task: "t7" } : shot === "host-edit-arrival" ? { view: "edit", task: "t0" } : shot === "host-plan-edit" ? { view: "edit", task: "t8" } : shot.startsWith("host-plan") ? { view: "plan" } : shot === "host-crop" ? { view: "crop", contestant: "greg" } : shot === "host-prize" || shot === "host-points" || shot === "host-prize-before" ? { view: "task", task: "t3" } : shot === "host-photos" ? { view: "task", task: "t2" } : shot === "host-headshot" ? { view: "task", task: "t1" } : { view: "task", task: "t5" })); }
 // Snowflake's host shots open on its task page, everyone with their secret task.
 if (shot.startsWith("host-sf-")) { localStorage.setItem("ba.hostTab", JSON.stringify({ view: "task", task: "t6" })); Object.assign(secret.assigned as object, SECRETS); secret.seen = Object.fromEntries(Object.keys(people).map((id) => [id, true])); }
 // Ring the bells' shots open on its task page, task 6.
@@ -542,11 +503,5 @@ const root = createRoot(document.getElementById("root")!);
   (session.players as Record<string, unknown>)[id] = { name: people[id], joinedAt: 9, contestant: id };
   root.render(<Screen code={CODE} session={structuredClone(session) as unknown as Session} viewOnly />);
 };
-// "All at once": every trigger's bulb in its own colour, two of them just gone on.
-const allBulbs = MODES.find((m) => m.id === "all")!.bulbs;
-// The 💡 pulse: a flash a moment after the page is up (one already there when it opens is old).
-if (shot === "host-light-flash") window.setTimeout(() => void lightNow(CODE), 1200);
-root.render(shot === "tv-light" ? <main className="stage light-stage"><div className="light-show"><Bulb lit /></div></main> :
-  shot === "tv-light-all" ? <main className="stage light-stage"><div className="light-show"><div className="light-bulbs" style={{ gridTemplateColumns: "repeat(3, auto)" }}>
-    {allBulbs.map((b) => <Bulb key={b.trigger.id} lit={b.trigger.id === "stop-smiling" || b.trigger.id === "arm-up"} colour={b.colour} />)}</div></div></main> : shot.startsWith("tv-gate") ? <StageGate code={CODE} session={session as unknown as Session} onRaised={() => {}} onEnd={() => {}} /> : shot.startsWith("tv-") ? <Screen code={CODE} session={session as unknown as Session} viewOnly={!q.get("bar") && shot !== "tv-zip"} footer={shot === "tv-zip" && <button className="link">End session</button>} /> : shot.startsWith("host-") || shot.startsWith("start-host") ? <HostPage /> :
+root.render(shot.startsWith("tv-gate") ? <StageGate code={CODE} session={session as unknown as Session} onRaised={() => {}} onEnd={() => {}} /> : shot.startsWith("tv-") ? <Screen code={CODE} session={session as unknown as Session} viewOnly={!q.get("bar") && shot !== "tv-zip"} footer={shot === "tv-zip" && <button className="link">End session</button>} /> : shot.startsWith("host-") || shot.startsWith("start-host") ? <HostPage /> :
   shot === "alone-convert" ? <ConverterPage /> : <Play />);

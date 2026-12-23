@@ -3,7 +3,7 @@
  * hands the cracker over (see `handOver`), by index, so every screen spills the same ones.
  */
 
-/** The paper hats' colours. Like the light's bulbs, they live here rather than as tokens: they're props, not UI. */
+/** The paper hats' colours. They live here rather than as tokens: they're props, not UI. */
 export const HATS = [
   { name: "red", colour: "#c8302a" },
   { name: "green", colour: "#2f7a3a" },

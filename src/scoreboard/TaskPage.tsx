@@ -13,7 +13,7 @@ import { contestantsOf, pickNext, startFromTask, takeTurns, useClock } from "../
 import { limitsOf, timeLabel } from "../clock/timesIn";
 import { useServerOffset } from "../serverTime";
 import { ReplayStrip } from "./ReplayStrip";
-import type { GameId, Session } from "../types";
+import type { Session } from "../types";
 import { lockedAt, lowerCurtain, setTiebreakerWinner, showOnPhones, showTaskText, startSting, startTask, takeDownPhones } from "./data";
 import { Points } from "./Points";
 import { LockedLine, TaskLockContext, type TaskLock } from "./partyLock";
@@ -30,11 +30,11 @@ export async function beginTask(code: string, session: Session, id: string) {
   const task = session.scoreboard?.tasks?.[id];
   if (!task) return;
   const step = session.display?.step;
-  if (task.game && task.game !== "light") {
+  if (task.game) {
     await startTask(code, session.scoreboard, false, id);
     if (task.game === "photos") await switchPhotosTask(code, session, id);
     if (isDrawGame(task.game)) await ROUNDS[task.game]?.settleOldRound(code, session, !wipeDrawings(session, task.game));
-    await setGame(code, task.game as GameId);
+    await setGame(code, task.game);
   } else {
     if (session.game) await setGame(code, null);
     else if (step === "scoreboard" || step === "haul") await lowerCurtain(code);
@@ -170,10 +170,8 @@ function LowerIfUp({ code, session }: { code: string; session: Session }) {
  * screen, "Show the task" (gold for an app game; a live task has radio rows) when it has words, its song and note and the card to read from; then an app game's
  * own controls; then the points, always open, ending in gold "Done" once everyone has them.
  */
-export function TaskPage({ code, session, id, onBack, onLight }: {
+export function TaskPage({ code, session, id, onBack }: {
   code: string; session: Session; id: string; onBack: () => void;
-  /** Opens 💡 the light, where its order is marked. */
-  onLight: () => void;
 }) {
   const board = session.scoreboard;
   const task = board?.tasks?.[id];
@@ -203,7 +201,7 @@ export function TaskPage({ code, session, id, onBack, onLight }: {
   const inPlay = playing && (task.game === "advent" || task.game === "secretSanta") && session.games?.[task.game]?.startedAt !== undefined
     || playing && task.game === "deckTree" && !!session.games?.deckTree?.round;
   const textFirst = !inPlay && !secret && !!task.text && !rows && !textSeen && !textOn;
-  const startable = task.game && task.game !== "light" && !playing;
+  const startable = task.game && !playing;
   const partyLocked = lockedAt(board) !== undefined;
   const lock: TaskLock = {
     locked: partyLocked && unlocked !== id,
@@ -246,7 +244,7 @@ export function TaskPage({ code, session, id, onBack, onLight }: {
     <TaskLockContext.Provider value={lock}>
       <section className="remote task-page">
         {game ? <GameControls code={code} session={session} quiet={textFirst} head={top} /> : top}
-        <Points code={code} session={session} board={board} onScreen={session.display?.step === "scoreboard"} id={id} onDone={onBack} onLight={onLight} />
+        <Points code={code} session={session} board={board} onScreen={session.display?.step === "scoreboard"} id={id} onDone={onBack} />
       </section>
     </TaskLockContext.Provider>
   );

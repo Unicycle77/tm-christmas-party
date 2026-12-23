@@ -131,6 +131,8 @@ Scenarios, in the agreed order: running the reveals, starting a game and collect
 
 ## The light
 
+**Taken out of this app on 2026-12-22** (Jeffrey: "we can remove all of the light functionality from this app"). Kept here as history.
+
 The light runs quietly all evening on its own computer with a webcam, and drives a Hue lamp. It goes on 2 seconds after anyone does the secret action, and guests try to work out what sets it off. Only the host knows the secret. When someone guesses it, the host marks them on the 💡 page and the light stays on for the next guesser; the order becomes the light's points (see [The light's points](#the-lights-points)). Nothing on the big screen marks a win.
 
 Scenarios, in the agreed order: guests watching the light, the host running it during the evening, and setting up the light computer.
@@ -383,6 +385,8 @@ The "…" chip ("any other number") became a +1 bonus point on top of the points
 | Old typed-in points | Points typed through "…" before the bonus (a 0, a 6, a 2.5) still count, shown as one more pressed chip until tapped away. A plain 0 can't be given any more: no points, or a DQ, gives nothing. The measured override chips are 1 to 5 only. | |
 
 ## The light's points
+
+**Taken out of this app on 2026-12-22** (Jeffrey: "we can remove all of the light functionality from this app"). Kept here as history.
 
 The first guests to work out the light's secret score by the order they got it, through the measured scoring above. Designed one moment at a time on 2026-10-17. Scenarios, in the agreed order: someone whispers the right guess, fixing a mark, giving out the light's points, putting the light on the task list, and a DQ. Two people at once was dropped: Jeffrey makes guessers queue.
 

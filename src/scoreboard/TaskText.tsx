@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { TaskCard } from "../TaskCard";
-import type { Scoreboard, TaskGame } from "../types";
+import type { Scoreboard, GameId } from "../types";
 import { asParts } from "./tasks";
 
 /** The types every party uses; anything else ("Arrival") is typed under Other…. */
 const TYPES = ["Individual", "Team"];
 /** App games already know what kind of task they are. */
-const GAME_TYPES: Partial<Record<TaskGame, string>> = { headshots: "Headshot", prize: "Prize", secretTasks: "Secret" };
+const GAME_TYPES: Partial<Record<GameId, string>> = { headshots: "Headshot", prize: "Prize", secretTasks: "Secret" };
 export const TIEBREAKER_TYPE = "Tiebreaker";
 
 /** "Individual" → "Individual task", as it heads the card (in capitals there). A type that already ends in "task" or "tasks" ("Arrival task", "Secret Tasks") is left as it is. */
@@ -16,13 +16,13 @@ export const headingOf = (type: string | undefined) => {
 };
 
 /** A task's type: the host's, or the one its app game already has. */
-export const typeOf = (task: { type?: string; game?: TaskGame }) => task.type || (task.game && GAME_TYPES[task.game]) || "";
+export const typeOf = (task: { type?: string; game?: GameId }) => task.type || (task.game && GAME_TYPES[task.game]) || "";
 
 /** The text's lines, a paragraph each; blank lines are just space when typing. */
 const linesOf = (text: string) => text.split("\n").map((l) => l.trim()).filter(Boolean);
 
 /** The task's words, a part each: its own type and text, for the parts that have any. A task with no parts has one. */
-export function partsOf(t: { type?: string; game?: TaskGame; text?: string; limit?: number; parts?: unknown } | undefined): { type: string; text: string; limit?: number }[] {
+export function partsOf(t: { type?: string; game?: GameId; text?: string; limit?: number; parts?: unknown } | undefined): { type: string; text: string; limit?: number }[] {
   if (!t) return [];
   return [{ type: typeOf(t), text: t.text ?? "", limit: t.limit }, ...asParts(t.parts).map((p) => ({ type: p.type ?? "", text: p.text, limit: p.limit }))].filter((p) => p.text.trim());
 }

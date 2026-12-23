@@ -2,9 +2,11 @@
 
 **Ported from tm-party-games (2026-12-20).** Every screen that `docs/guest-shots/shoot.mjs` draws was re-shot on 2026-12-20 from the ABCD party, now a Christmas party ("Christmas party · ABCD", Photos: the most festive thing, live task 5 "Wrap a present one-handed"), with the eight tasks that didn't come across taken out. The rest (rows without a shot in `shoot.mjs`) were taken in tm-party-games and still show its Halloween party, and sometimes its old tasks: re-shoot each from the Christmas party when its screen next changes, and add it to `shoot.mjs` then. The dates in the rows are when each was first taken.
 
+**The light was taken out on 2026-12-22**, and with it the 💡 in the host's header. Every host screen that `shoot.mjs` draws was re-shot that day; the older ones it doesn't draw still show 💡 (and `main-hidden-menu*.jpg` and `host-setup-import-check.jpg` a line about the light).
+
 Reference screenshots of the app, taken on 2026-10-02. They show the UI at that date and go stale as it changes. The host remote's pages were redrawn on 2026-10-18 (see "The host remote, less crowded" in [redesign-decisions](../redesign-decisions.md)); the ones dated then are current, and an older host screenshot may still show the previous layout around a part that hasn't changed (the points rows, for instance).
 
-Style sheet (taken on 2026-10-17, from `src/styles.css` and the real `Toggle`, `TaskCard`, `PinField`, `SongStrip`, `GotIt` and `Mosaic` components; re-render it with [docs/style-sheet](../style-sheet/README.md)):
+Style sheet (taken on 2026-10-17, from `src/styles.css` and the real `Toggle`, `TaskCard`, `PinField`, `SongStrip` and `Mosaic` components; re-render it with [docs/style-sheet](../style-sheet/README.md)):
 
 | File | What it shows |
 |---|---|
@@ -48,8 +50,7 @@ Guest phone (`/play`, 390px wide), redrawn on 2026-10-18 in the host remote's la
 | `clock-main-countdown.jpg` | The big screen with the clock shown: the show's clock alone, over whatever was up (2026-10-21) |
 | `clock-main-stopwatch.jpg` | The big screen with a stopwatch: counting up, a small tenths digit (2026-10-21) |
 | `main-sting.jpg` | The big screen just after Start on Dice tower: the task's transition picture edge to edge on black, shown whole, no frame or corner code, while its music plays (2026-10-22) |
-| `main-gate-transitions.jpg` | The gate after a refresh: under "✓ Music: Party (42 songs)", a smaller line for each transition folder, "✓ Transition music: 3", "✓ Transition pictures: 3", and "○ Transition videos: none found (add a folder named "Transition videos")" for a folder that's missing or empty (muted), then "○ The light: not started. Start it from 💡 on the host phone." (2026-10-24; re-shot 2026-12-22 from party ABCD with the neon tree and snowman) |
-| `main-gate-light.jpg` | The same gate with the light started from the host phone: "✓ The light: running here, out of sight · Logitech C920 · Hue lamp: Living room" (2026-10-24; re-shot 2026-12-22 from party ABCD with the neon tree and snowman) |
+| `main-gate-transitions.jpg` | The gate after a refresh: under "✓ Music: Party (42 songs)", a smaller line for each transition folder, "✓ Transition music: 3", "✓ Transition pictures: 3", and "○ Transition videos: none found (add a folder named "Transition videos")" for a folder that's missing or empty (muted) (2026-10-24; re-shot 2026-12-22 from party ABCD, without the light) |
 | `run-of-show-host.jpg` | Host phone: the Run of show, "Show QR" by the code, the Task · Scores · Clock · Curtain stage chips (Curtain pressed in: the curtain is down between tasks) and "Show rules" under the big-screen line, the "Up next" card with the gold Start button and "app task" on the card, and all eight tasks (party ABCD, Christmas party, 2026-12-20) |
 | `points-host-given.jpg` | Host phone on the Prize task: Sam's prize on the big screen and the Points rows, four guests already scored (taken 2026-10-18 from the ABCD party) |
 | `scores-main-before.jpg` | Main screen: the scoreboard before the host updates it, six wax seals showing the totals so far (taken 2026-10-18 from the ABCD party, silhouette headshots) |
@@ -71,8 +72,6 @@ Host phone (`/host`, 390px wide):
 | `host-collecting-entries.jpg` | An app game's task page while entries come in (Photos: most festive thing): "Task 2 of 8 · app game", the status line, gold "First up: Sam →", stamps and 🔒, "◫ Show everyone", and Points open below (2026-10-18; taken before "app game" became "app task", see `task-page-host-app-game.jpg`) |
 | `host-contestant-on-screen.jpg` | A contestant on the big screen, a step inside the task page: "Alex, 3 of 4", their controls, "Lower the curtain", Points still at the bottom (2026-10-18) |
 | `host-running-order.jpg` | Curtain down between contestants: gold "Next: Alex →", the running order (shown ones dimmed), Points below (2026-10-18) |
-| `host-light.jpg` | 💡 The light as a side page: "← Back", the status line, then the light's switch, its secret and the "Got it" list (2026-10-18) |
-| `run-of-show-host-light.jpg` | "7 💡 The light · 3 of 5 got it" on Run of show: tapping the row opens its page, and there is no ▶ Start (2026-10-18) |
 | `host-jukebox.jpg` | 🎵 The jukebox while a song plays: "← Back", the status line, the pressed-in now-playing strip, the jukebox below, and the four header icons with 🎵▶ open (2026-10-18) |
 | `host-now-playing.jpg` | A task page with a song playing: the pressed-in "⏸ Eye of the Tiger · 1:55 left" strip under the status line, and the task's own song strip pressed in too (2026-10-18) |
 | `host-read-it-out.jpg` | "📏 Read it out" open under a measured task's points: contestant chips with Jordan picked (the last number typed), the conversion card, "Surprise me again", paper "Show on the big screen" (2026-10-18) |
@@ -199,7 +198,7 @@ Scoreboard (taken on 2026-10-12, from the real components with made-up sessions;
 | `run-of-show-host-playing.jpg` | The run of show during a game: "Now playing: Photos: best costume · Open →" |
 | `run-of-show-host-play-a-game.jpg` | "Play a task": a task that's not on the list, the same page with no number and no points (2026-10-19, from the ABCD party) |
 | `run-of-show-host-add-game.jpg` | "+ App task" on Plan the party, "Which task?": Secret Tasks, Headshot and Prize task greyed out as "on the list", Photos still offered; the live tasks named Dice tower, Five socks and Hum a theme tune (2026-10-22, from the ABCD party) |
-| `host-setup-file.jpg` | The "Setup file" row at the bottom of Plan the party: Import and Export links on the right and "Tasks, tiebreaker, secret tasks, the light and the Taskmaster rules. Not guests or points." under it (2026-10-24, ABCD party) |
+| `host-setup-file.jpg` | The "Setup file" row at the bottom of Plan the party: Import and Export links on the right and "Tasks, tiebreaker, secret tasks, advent doors and the Taskmaster rules. Not guests or points." under it (2026-10-24, ABCD party) |
 | `plan-host-rules.jpg` | Plan the party's "Taskmaster rules · 5 rules" opened: the Rules box (a rule a line), the Last paragraph ("The standard words.") and the Sign-off (2026-10-24, ABCD party) |
 | `plan-host-print.jpg` | Plan the party's Print group: "Print" with Download PDF, then the Check-in sign, Taskmaster rules ("5 rules"; hanging off it, "The sign and the rules print on" One page / Two pages, Two pages picked), Task pages ("All 5 with task text" · Change) and Secret tasks ("10 in the pile", 8 to cut picked) switches, all on, each switch's options on a gold rule under it (2026-10-24, from the ABCD party) |
 | `plan-host-print-pick.jpg` | The same with Change open under Task pages: a chip per task with task text, Photos and Dice tower unticked, "3 of 5 with task text", Done (2026-10-24, from the ABCD party) |
@@ -296,21 +295,6 @@ The task pages (taken on 2026-10-21 from the ABCD party with `docs/guest-shots`,
 | `headshot-main-photo.jpg` | The Headshot task: Sam's headshot in the gold frame with "Headshot · Sam" |
 | `headshot-main-everyone.jpg` | Everyone's headshots at once |
 | `headshot-host-up.jpg` | The host phone's Headshot page with Sam up: gold "Next: Tom →", the running order with "shown" and "on the big screen" |
-| `light-main-lit.jpg` | The light computer's page with the bulb lit (red, one secret) over the curtain |
-| `light-main-all.jpg` | The light computer's page in "All at once": six bulbs in their own colours, red (stops smiling) and blue (raises an arm) just gone on |
-| `light-host-change.jpg` | The host's 💡 page with Change open: One secret, Smiles or All at once, then the seven secrets with Stops smiling picked |
-| `light-host-start.jpg` | The host's 💡 page before the light is started: "Not started. It runs on the big screen's computer, out of sight…", gold "Start the light", the `/light` line for another computer, the secret and Got it (2026-10-24) |
-| `light-host-camera.jpg` | Just after Start: "✓ Camera: Logitech C920, sees 1 person", the head the camera finds drawn on an empty frame (never the picture), Which camera, "Run it on the processor" and gold "Next: the Hue lamp" (2026-10-24) |
-| `light-host-lamp.jpg` | The lamp step: the bridge at 192.168.1.50, Living room picked of three lamps, gold "Flash the lamp", paper "Done: the light is ready" (2026-10-24) |
-| `light-host-ready.jpg` | Ready: the "Light on" switch (off), "Off. The camera isn't watching.", "Ready on the big screen's computer: Logitech C920 · Hue lamp: Living room · Set up", the secret and Got it (2026-10-24) |
-| `light-host-flash.jpg` | The host's header during a flash: 💡 filled and glowing red for the second the lamp is on (2026-10-24) |
-| `light-host-left-over.jpg` | A /light page ran the light and was closed without Stop: "The /light page that was running the light has closed.", gold "Run it on the big screen instead", "Or open …/light on that computer again.", no switch or test (2026-10-24) |
-| `light-host-trouble.jpg` | The lamp dropped mid-game, light on: 💡 with the alert dot, "The Hue lamp isn't responding: couldn't reach the bridge. Check the lamp is switched on at the wall, then fix it here.", Sam 1st and Priya 2nd still on Got it (2026-10-24) |
-| `light-host-trouble-fix.jpg` | "fix it here" opened: the lamp step with "○ Hue lamp: Living room, not responding", "Switch the light off to test the lamp…" instead of Flash the lamp, and the bridge's error (2026-10-24) |
-| `light-host-got-it.jpg` | The host's 💡 page with the light on: "Camera sees 6 people, 2 smiling.", "Light it in 2 s", the secret, and Guesses: Sam ✓ 1st 5 pts, Priya ✓ 2nd 4 pts, everyone else with Right and Wrong (re-shot 2026-11-01) |
-| `light-host-wrong.jpg` | Guesses after Mei's wrong guess was just tapped: Alex and Mei "✗ wrong · 0 pts", Sam and Priya with their places, Greg and Tom still with Right and Wrong, "✗ Mei guessed wrong · 0 points, locked in." (2026-11-01) |
-| `light-host-wrong-fix.jpg` | Alex's wrong row tapped open: "Marked wrong by mistake? Taking it back gives Alex Right and Wrong again." and "Take Alex's guess back" (2026-11-01) |
-| `light-host-score.jpg` | The light's points page, a read-out: "guessed wrong", "didn't guess" or "got it 2nd" per row, 0 for anyone without a right guess, no DQ or bonus chips, "2 got it · 2 wrong · 2 didn't guess", and Done (2026-11-01) |
 
 The download-all zip (2026-10-25, the ABCD party's last night: Alex and Priya tied on 30 after eight tasks, Priya won the tiebreaker; `node docs/guest-shots/zip.mjs` draws the files with the app's own renderers, `shoot.mjs zip-main-menu zip-main-zipping` the TV):
 

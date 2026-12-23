@@ -56,7 +56,7 @@ function cell(points: number | undefined, bonus: true | number | undefined, dq: 
   return dq ? `DQ${plus}` : `${(points ?? 0) - b}${plus}`;
 }
 
-/** Drops a leading emoji (the light's 💡) that the typewriter face can't draw. */
+/** Drops a leading emoji that the typewriter face can't draw. */
 const plain = (s: string) => s.replace(/^\p{Extended_Pictographic}️?\s*/u, "");
 
 /**

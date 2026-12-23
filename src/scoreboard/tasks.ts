@@ -1,5 +1,5 @@
 import { GAMES } from "../games";
-import type { Scoreboard, ScoreboardTask, Session, TaskGame, TaskPart } from "../types";
+import type { GameId, Scoreboard, ScoreboardTask, Session, TaskPart } from "../types";
 import { currentPoints } from "./scoring";
 
 export const sorted = <T extends { order: number }>(items: Record<string, T> | undefined) =>
@@ -9,8 +9,7 @@ export const sorted = <T extends { order: number }>(items: Record<string, T> | u
 export const asParts = (v: unknown): TaskPart[] => (Array.isArray(v) ? v : Object.values((v ?? {}) as Record<string, TaskPart>)) as TaskPart[];
 
 /** An app game's name on the task list. */
-export const LIGHT = "💡 The light";
-export const gameName = (g: TaskGame) => g === "light" ? LIGHT : GAMES[g]?.name ?? g;
+export const gameName = (g: GameId) => GAMES[g]?.name ?? g;
 
 /** A live task goes by its name; an app game by the game's, plus the host's name for it when there are several. */
 export const titleOf = (t: ScoreboardTask) => {
@@ -59,10 +58,9 @@ export function pendingIds(board: Scoreboard | undefined): string[] {
   return sorted(board?.tasks).map(([id]) => id).filter((id) => !same(now[id], shown[id]));
 }
 
-/** Everyone on the scoreboard has points (or a DQ) for this task. The light always has: no right guess is 0. */
+/** Everyone on the scoreboard has points (or a DQ) for this task. */
 export const allScored = (board: Scoreboard | undefined, t: ScoreboardTask) => {
   const contestants = Object.keys(board?.contestants ?? {});
-  if (t.game === "light") return contestants.length > 0;
   return contestants.length > 0 && contestants.every((c) => t.scores?.[c] !== undefined || t.dq?.[c]);
 };
 

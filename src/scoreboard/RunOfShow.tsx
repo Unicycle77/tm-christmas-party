@@ -124,8 +124,8 @@ function UpNext({ code, session, quiet, onOpen }: { code: string; session: Sessi
   const tasks = sorted(board?.tasks);
   const n = tasks.findIndex(([id]) => id === next.id) + 1;
   const playing = activeTaskId(session) === next.id;
-  // Half-scored, already on, or the light (which runs all evening): just open it.
-  const open = next.unfinished || playing || task.game === "light";
+  // Half-scored, or already on: just open it.
+  const open = next.unfinished || playing;
   const label = open ? `Open task ${n} →` : task.game ? `▶ Start ${titleOf(task)}` : `Start task ${n} →`;
   // Start plays the task's transition on the big screen, so the button says so as its second line: it belongs to that tap.
   // Greyed, with the reason, when the main screen can't play it; Start still works.
@@ -160,7 +160,6 @@ function TaskList({ session, onOpen }: { session: Session; onOpen: (id: string) 
     const t = board!.tasks![id]!;
     if (allScored(board, t)) return "scored";
     if (id === playing) return "playing";
-    if (t.game === "light") return `${Object.keys(t.results ?? {}).length} of ${contestants} got it`;
     if (scored(t)) return `${Object.keys(t.scores ?? {}).length} of ${contestants} scored`;
     if (t.game === "prize" && prizes) return prizes.toLowerCase();
     return id === next ? "next" : "";

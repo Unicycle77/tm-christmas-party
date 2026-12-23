@@ -4,15 +4,15 @@ import { DoorsSetup } from "../games/advent/DoorsSetup";
 import { PileSetup, usePileCount } from "../games/secretTasks/TaskPile";
 import { PartySummary } from "../PartySetup";
 import { removePlayer, useUid } from "../session";
-import type { HeadshotCrop, Scoreboard, ScoreboardContestant, ScoreboardTask, Session, TaskGame } from "../types";
-import { addContestants, addKeptGame, lockedAt, addPlayerToScoreboard, addTask, removeContestant, renameContestant, reorderTasks, setPixelate, uploadHeadshot } from "./data";
+import type { HeadshotCrop, Scoreboard, ScoreboardContestant, ScoreboardTask, Session } from "../types";
+import { addContestants, lockedAt, addPlayerToScoreboard, addTask, removeContestant, renameContestant, reorderTasks, setPixelate, uploadHeadshot } from "./data";
 import { cropFill } from "./crop";
 import { currentTotals } from "./scoring";
 import { SetupFile } from "./SetupFile";
 import { PrintGroup } from "./PrintGroup";
 import { RulesSetup } from "./RulesSetup";
 import { Toggle } from "../Toggle";
-import { LIGHT, plural, scored, sorted, titleOf } from "./tasks";
+import { plural, scored, sorted, titleOf } from "./tasks";
 
 /**
  * Plan the party: everything set up before the night, in the order you'd do it, off Run of show so nothing on it
@@ -127,12 +127,10 @@ function TaskList({ code, session, board, tasks, onEdit, locked, onBack }: {
             <p className="muted small">Which task?</p>
             <div className="choices">
               {/* each game once (Photos as often as needed): a game already on the list is greyed out */}
-              {[...Object.values(GAMES).map((g) => ({ id: g.id as TaskGame, name: g.name, repeatable: g.repeatable })), { id: "light" as const, name: LIGHT, repeatable: false }].map((g) => {
+              {Object.values(GAMES).map((g) => {
                 const listed = !g.repeatable && Object.values(board?.tasks ?? {}).some((t) => t.game === g.id);
-                // The light brings across what was kept while it wasn't on the list.
-                const add = () => g.id === "light" ? addKeptGame(code, session, g.id) : addTask(code, board, { game: g.id });
                 return <button key={g.id} disabled={listed} title={listed ? "Already on the run of show" : undefined}
-                  onClick={() => { void add(); setAdding(undefined); }}>{g.name}{listed && <span className="played">on the list</span>}</button>;
+                  onClick={() => { void addTask(code, board, { game: g.id }); setAdding(undefined); }}>{g.name}{listed && <span className="played">on the list</span>}</button>;
               })}
             </div>
             <button className="link" onClick={() => setAdding(undefined)}>Cancel</button>

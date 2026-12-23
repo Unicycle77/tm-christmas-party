@@ -109,15 +109,6 @@ If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-ju
 - **Why it's Christmas:** Rudolph, and party games of the pin-the-tail kind.
 - **Effort:** S. One tap per guest and a distance.
 
-### 10. Silent night
-**Pitch:** The carol plays. Stay perfectly still until it ends.
-
-- **On the phone:** nothing; that's the point. The phone just says "Shh."
-- **The reveal:** the light's camera watches everyone during a verse of Silent Night. Whoever moves first is out, and a bulb on the TV goes dark for them.
-- **Scoring:** last still wins.
-- **Why it's Christmas:** the carol, and a nativity tableau.
-- **Effort:** M–L. It uses the light's camera and body points (see `docs/light-signals.md`), but needs a new "who moved" score per person and a way to tie a body on camera to a guest, which the light doesn't do today.
-
 ### 11. Sleigh bells
 **Pitch:** Shake your phone in time with the song.
 
@@ -147,4 +138,3 @@ If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-ju
 ## Small extras (not tasks)
 
 - **Christmas units for 📏 useless conversions:** candy canes, Christmas puddings, Santa's sleigh, reindeer (nose to tail), the Rockefeller Center tree. A line each in the units file. Effort: S.
-- **Fairy lights for the light:** in "All at once" mode, draw the six bulbs as a string of fairy lights rather than a row of bulbs. Effort: S.
