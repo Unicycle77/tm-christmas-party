@@ -24,6 +24,7 @@ TVS = {
     "gingerbread": ("gingerbread-main-icing", 90, 30, 1420), "jumper": ("ugly-jumper-main-everyone", 0, 0, 1600), "rudolph": ("rudolph-main-lit", 200, 50, 1280),
     "bells": ("bells-main-done", 70, 40, 1480), "prize": ("haul-main-winner", 0, 0, 1600), "secret": ("main-secret-tasks", 230, 70, 1140),
     "photos": ("photos-main-everyone", 0, 0, 1600), "headshot": ("headshot-main-everyone", 0, 0, 1600),
+    "end": ("ugly-jumper-main-scores", 100, 0, 1390),
 }
 # The two phones, cut to the card: screens, top, bottom
 PHONES = {

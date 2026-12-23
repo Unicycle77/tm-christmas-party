@@ -56,6 +56,11 @@ figure { margin: 0; display: grid; justify-items: center; align-content: start; 
 figure img { border: 5px solid #120806; border-radius: 16px; outline: 1px solid #ffffff22; box-shadow: 0 12px 20px #000a; }
 .wins { margin-top: 14px; font: 17px/1.4 var(--typewriter); }
 .wins b { font-weight: normal; color: var(--gold-bright); margin-right: 6px; }
+/* ---- the ending ---- */
+.bring { margin-top: 26px; width: 17rem; padding: 12px 18px 14px; text-align: left; color: var(--ink); background: var(--paper); border: 2px solid var(--gold-dark); border-radius: 3px; box-shadow: 0 10px 18px #0009; transform: rotate(-1deg); font: 17px/1.55 var(--typewriter); }
+.bring h3 { margin: 0 0 6px; padding-bottom: 4px; border-bottom: 2px solid #580f0d; font: normal 20px/1.3 var(--typewriter); color: #580f0d; }
+.bring ul { margin: 0; padding: 0; list-style: none; }
+.now { margin-top: 34px; font: 38px/1.1 var(--typewriter); color: var(--gold-bright); text-shadow: 0 2px 0 #000a, 0 0 24px #f3d37a33; }
 @media (max-width: 379px) { figure .cap { font-size: 11.5px; padding: 0 4px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -121,7 +126,7 @@ const present = (t, i) => `<a href="#${t.id}"><img src="img/present-${i + 1}.svg
 const screen = (t, i) => {
   const next = TASKS[i + 1];
   return `<section class="task" id="${t.id}">
-    <nav><a href="#tree">← The tree</a>${next ? `<a href="#${next.id}">${next.short ?? next.name} →</a>` : ""}</nav>
+    <nav><a href="#tree">← The tree</a>${next ? `<a href="#${next.id}">${next.short ?? next.name} →</a>` : `<a href="#your-time">The end →</a>`}</nav>
     <h2>${t.name}</h2>
     <p class="line">${t.line}</p>
     <div class="frame"><img src="img/tv-${t.id}.jpg" width="1120" height="630" alt="${t.alt}"></div>
@@ -130,10 +135,19 @@ const screen = (t, i) => {
     <p class="wins"><b>Who wins</b> ${t.wins}</p>
   </section>`;
 };
+const ending = `<section class="task" id="your-time">
+    <nav><a href="#tree">← The tree</a></nav>
+    <h2>By the end, you’ll look like this.</h2>
+    <p class="line">Paper hats and ugly jumpers stay on all night.</p>
+    <div class="frame"><img src="img/tv-end.jpg" width="1120" height="630" alt="The scoreboard: six headshots in jumpers other guests knitted, one in a gold paper hat, with their points on red wax seals."></div>
+    <span class="cap">On the TV: the scoreboard</span>
+    <div class="bring"><h3>Bring</h3><ul><li>Your phone</li><li>A prize you can bear to lose</li><li>A very confident headshot</li></ul></div>
+    <p class="now">Your time starts now.</p>
+  </section>`;
 const rows = [TASKS.slice(0, 1), TASKS.slice(1, 3), TASKS.slice(3, 6), TASKS.slice(6, 10)];
 document.getElementById("tree").insertAdjacentHTML("beforeend",
   rows.map((r) => `<div class="row">${r.map(door).join("")}</div>`).join("") + `<div class="trunk"></div><div class="under">${TASKS.slice(10).map(present).join("")}</div>`);
-document.querySelector("main").insertAdjacentHTML("beforeend", TASKS.map(screen).join(""));
+document.querySelector("main").insertAdjacentHTML("beforeend", TASKS.map(screen).join("") + ending);
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 </script>
 </body>
