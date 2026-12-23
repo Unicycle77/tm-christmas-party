@@ -4,7 +4,7 @@ import { db } from "../../firebase";
 import { GuestCard, Status, afterwards, useGuest } from "../../guest";
 import type { Session } from "../../types";
 import { useSavedStrokes } from "../../drawing/useSaved";
-import { closed, cutsOf, dataOf, paperFor, started, useRemaining } from "./data";
+import { closed, cutsOf, dataOf, paperFor, useGuestRound } from "./data";
 import { paperOf } from "./paper";
 import { CutPad, WedgeSmall } from "./Wedge";
 
@@ -23,11 +23,9 @@ const clockText = (ms: number) => {
  */
 export function PlayerView({ code, uid, session }: { code: string; uid: string; session: Session }) {
   const { task, left } = useGuest();
-  const remaining = useRemaining(session);
+  const { live, over, remaining } = useGuestRound(session);
   const label = task?.label ?? "Paper";
   const title = task?.title ?? "Snowflake";
-  const live = started(session) && !closed(session) && remaining > 0;
-  const over = started(session) && !live;
   const sent = !!dataOf(session).submitted?.[uid];
 
   if (sent || over) return <Receipt code={code} uid={uid} session={session} sent={sent} label={label} title={title} left={left} />;
@@ -35,14 +33,14 @@ export function PlayerView({ code, uid, session }: { code: string; uid: string; 
     <>
       <Status>{live ? `It's task time. ${clockText(remaining)} left.` : "Your time starts when the host says."}</Status>
       <GuestCard label={label} title={title}>
-        <Scissors code={code} uid={uid} session={session} live={live} />
+        <Scissors code={code} uid={uid} session={session} live={live} timeUp={live && remaining <= 0} />
       </GuestCard>
     </>
   );
 }
 
-function Scissors({ code, uid, session, live }: { code: string; uid: string; session: Session; live: boolean }) {
-  const { strokes, latest, change, flush } = useSavedStrokes(code, path(code), `pages/${uid}/p1`, cutsOf(session, uid));
+function Scissors({ code, uid, session, live, timeUp }: { code: string; uid: string; session: Session; live: boolean; timeUp: boolean }) {
+  const { strokes, latest, change, flush } = useSavedStrokes(code, path(code), `pages/${uid}/p1`, cutsOf(session, uid), timeUp);
   const paper = useMemo(() => paperOf(strokes), [strokes]);
   const [confirming, setConfirming] = useState(false);
   const sendIt = () => flush({ [`submitted/${uid}`]: true, [`unlocked/${uid}`]: null });

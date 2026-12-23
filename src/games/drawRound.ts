@@ -31,6 +31,12 @@ export function drawRound(game: DrawGame, limitMs: (task: ScoreboardTask | undef
     dataOf(session).submitted?.[uid] || dataOf(session).closed ? "submitted" : "waiting";
   const sentCount = (session: Session) => Object.keys(session.players ?? {}).filter((uid) => status(session, uid) === "submitted").length;
 
+  /** Everyone playing has sent theirs, so there's nothing left to wait for. */
+  const everyoneIn = (session: Session) => {
+    const playing = Object.entries(session.players ?? {}).filter(([, p]) => !p.notPlaying);
+    return playing.length > 0 && playing.every(([uid]) => dataOf(session).submitted?.[uid]);
+  };
+
   /** How much time is left on every screen's clock, ticking while it runs: the limit before the start, nothing once it's closed. */
   function useRemaining(session: Session): number {
     const data = dataOf(session);
@@ -38,6 +44,16 @@ export function drawRound(game: DrawGame, limitMs: (task: ScoreboardTask | undef
     if (data.closed) return 0;
     if (data.endsAt === undefined) return limitMs(taskOf(session));
     return Math.max(0, data.endsAt - (data.heldAt ?? now));
+  }
+
+  /**
+   * Where a guest's phone is in the round. The round is over when it's closed, never because this phone's own clock says so:
+   * a phone's clock can be minutes out (or jump), and going by it sent that guest's drawing in while the big screen still showed
+   * time. So a phone at 0:00 draws on until the big screen closes the round, a moment later.
+   */
+  function useGuestRound(session: Session) {
+    const remaining = useRemaining(session);
+    return { live: running(session), over: started(session) && closed(session), remaining };
   }
 
   /** Host: starts the clock for everyone ("Your time starts now"), and puts the clock on the big screen. */
@@ -90,21 +106,22 @@ export function drawRound(game: DrawGame, limitMs: (task: ScoreboardTask | undef
   /** Host: stops the clock now: every drawing is final as it is. */
   const endNow = (code: string, offset: number) => update(ref(db(), path(code)), { closed: true, endsAt: Date.now() + offset, heldAt: null });
 
-  /** The main screen closes the round when the clock runs out, so every drawing is final and the running order can start. */
+  /** The main screen closes the round when the clock runs out, or at once when everyone has sent theirs, so every drawing is final and the running order can start. */
   function useCloser(code: string, session: Session, enabled: boolean) {
     const offset = useServerOffset();
     const endsAt = dataOf(session).endsAt;
     // Paused (⏸): nothing closes until it carries on.
     const live = enabled && session.game === game && running(session) && endsAt !== undefined && dataOf(session).heldAt === undefined;
+    const allIn = everyoneIn(session);
     useEffect(() => {
       if (!live) return;
-      const wait = Math.max(0, endsAt! - (Date.now() + offset)) + 300;
+      const wait = allIn ? 0 : Math.max(0, endsAt! - (Date.now() + offset)) + 300;
       const timer = window.setTimeout(() => { void update(ref(db(), path(code)), { closed: true }); }, wait);
       return () => window.clearTimeout(timer);
-    }, [live, endsAt, offset, code]);
+    }, [live, allIn, endsAt, offset, code]);
   }
 
-  return { game, path, taskOf, dataOf, started, closed, running, holdsScreen, status, sentCount, useRemaining, startClock, drewIn, roundOver, settleOldRound, addTime, endNow, hold, useCloser };
+  return { game, path, taskOf, dataOf, started, closed, running, holdsScreen, status, sentCount, everyoneIn, useRemaining, useGuestRound, startClock, drewIn, roundOver, settleOldRound, addTime, endNow, hold, useCloser };
 }
 
 export type DrawRound = ReturnType<typeof drawRound>;

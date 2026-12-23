@@ -6,7 +6,7 @@ import { useSavedStrokes } from "../../drawing/useSaved";
 import { GuestCard, Status, afterwards, useGuest } from "../../guest";
 import { lockedAt } from "../../scoreboard/data";
 import type { Session } from "../../types";
-import { closed, dataOf, lookId, looksOf, nameOf, sendHate, started, stitchesOf, useRemaining, type Look } from "./data";
+import { closed, dataOf, lookId, looksOf, nameOf, sendHate, stitchesOf, useGuestRound, type Look } from "./data";
 import { WOOLS, knit } from "./knit";
 import { Jumper, KnitPad } from "./Jumper";
 
@@ -26,11 +26,9 @@ const clockText = (ms: number) => {
  */
 export function PlayerView({ code, uid, session }: { code: string; uid: string; session: Session }) {
   const { task, left } = useGuest();
-  const remaining = useRemaining(session);
+  const { live, over, remaining } = useGuestRound(session);
   const label = task?.label ?? "Knitting";
   const title = task?.title ?? "Ugly jumper";
-  const live = started(session) && !closed(session) && remaining > 0;
-  const over = started(session) && !live;
   const sent = !!dataOf(session).submitted?.[uid];
   const wearing = looksOf(session).find((l) => l.on && l.wearer === lookId(session, uid));
 
@@ -40,14 +38,14 @@ export function PlayerView({ code, uid, session }: { code: string; uid: string; 
     <>
       <Status>{live ? `It's task time. ${clockText(remaining)} left.` : "Your time starts when the host says."}</Status>
       <GuestCard label={label} title={title}>
-        <Knitting code={code} uid={uid} session={session} live={live} />
+        <Knitting code={code} uid={uid} session={session} live={live} timeUp={live && remaining <= 0} />
       </GuestCard>
     </>
   );
 }
 
-function Knitting({ code, uid, session, live }: { code: string; uid: string; session: Session; live: boolean }) {
-  const { strokes, latest, change, flush } = useSavedStrokes(code, path(code), `pages/${uid}/p1`, stitchesOf(session, uid));
+function Knitting({ code, uid, session, live, timeUp }: { code: string; uid: string; session: Session; live: boolean; timeUp: boolean }) {
+  const { strokes, latest, change, flush } = useSavedStrokes(code, path(code), `pages/${uid}/p1`, stitchesOf(session, uid), timeUp);
   const [wool, setWool] = useState(0);
   const [confirming, setConfirming] = useState(false);
   const sendIt = () => flush({ [`submitted/${uid}`]: true, [`unlocked/${uid}`]: null });

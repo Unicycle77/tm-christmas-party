@@ -1,5 +1,5 @@
 import { ref, update } from "firebase/database";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { db } from "../firebase";
 import type { DrawGame } from "../games/drawGames";
 import { GAMES } from "../games";
@@ -210,6 +210,28 @@ export function ClockSongStarter({ code, session }: { code: string; session: Ses
     void update(at(code), { "clock/songOn": true, "jukebox/state/current": song!.index, "jukebox/state/playing": true, "jukebox/state/repeat": false });
   }, [due]);
   return null;
+}
+
+/**
+ * Main screen: a photo task (Photos, The twelve days) has no clock of its own, so the host times it with ⏱. When the last entry
+ * lands while that countdown runs, it goes to 0:00, and its song stops. Only the last one landing does it: a countdown
+ * started once everything is in is for something else, and runs.
+ */
+export function useClockEndsWhenAllIn(code: string, session: Session) {
+  const view = useClock(session);
+  const state = session.clock;
+  const game = session.game ? GAMES[session.game] : undefined;
+  const timed = !!game?.status && !view.owner && !view.up && view.phase === "running" && !!state?.task && state.task === activeTaskId(session);
+  const unlocked = (session.games?.[game?.id ?? "photos"] as { unlocked?: Record<string, true> } | undefined)?.unlocked;
+  const playing = Object.entries(session.players ?? {}).filter(([, p]) => !p.notPlaying).map(([uid]) => uid);
+  const allIn = timed && playing.length > 0 && playing.every((uid) => game!.status!(session, uid) === "submitted" && !unlocked?.[uid]);
+  const offset = useServerOffset();
+  const waited = useRef(false);
+  useEffect(() => {
+    if (!timed) waited.current = false;
+    else if (!allIn) waited.current = true;
+    else if (waited.current) void update(at(code), { "clock/at": Date.now() + offset, ...pauseSong(state, false) });
+  }, [timed, allIn, code]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /** The scoreboard's contestants in the host's order, for the stopwatch. */

@@ -18,7 +18,7 @@ export const limitOf = (task: ScoreboardTask | undefined) => limitsOf(task)[0]?.
 
 /** The round. `looks` (who wears what) belongs to it, so starting afresh takes the old jumpers off. */
 export const uglyJumperRound = drawRound("uglyJumper", limitOf, ["looks"]);
-export const { dataOf, started, closed, running, holdsScreen, sentCount, useRemaining, endNow } = uglyJumperRound;
+export const { dataOf, started, closed, running, holdsScreen, sentCount, useRemaining, useGuestRound, endNow } = uglyJumperRound;
 /** Host: "Your time starts now". Everything on Points from a round before goes: these are new jumpers. */
 export async function startRound(code: string, session: Session, offset: number) {
   await clearLastRound(code, session, "uglyJumper", ["given", "dq", "bonus"]);

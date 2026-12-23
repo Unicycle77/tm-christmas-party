@@ -27,7 +27,7 @@ export const limitOf = (task: ScoreboardTask | undefined) => limitsOf(task)[0]?.
 const round = drawRound("gingerbread", limitOf);
 export const gingerbreadRound = round;
 export const gingerbreadTask = round.taskOf;
-export const { dataOf, started, closed, running, holdsScreen, sentCount, useRemaining, endNow } = round;
+export const { dataOf, started, closed, running, holdsScreen, sentCount, useRemaining, useGuestRound, endNow } = round;
 
 /** Host: "Your time starts now". Everything on Points from a round before goes, so this round's icing and DQs take its place. */
 export async function startRound(code: string, session: Session, offset: number) {

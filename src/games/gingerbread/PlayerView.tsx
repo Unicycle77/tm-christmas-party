@@ -5,7 +5,7 @@ import { GuestCard, Status, afterwards, useGuest } from "../../guest";
 import type { Session } from "../../types";
 import { useSavedStrokes } from "../../drawing/useSaved";
 import { Biscuit, BiscuitPad } from "./Biscuit";
-import { closed, icingOf, started, useRemaining } from "./data";
+import { closed, icingOf, useGuestRound } from "./data";
 
 const path = (code: string) => `sessions/${code}/games/gingerbread`;
 
@@ -22,11 +22,9 @@ const clockText = (ms: number) => {
  */
 export function PlayerView({ code, uid, session }: { code: string; uid: string; session: Session }) {
   const { task, left } = useGuest();
-  const remaining = useRemaining(session);
+  const { live, over, remaining } = useGuestRound(session);
   const label = task?.label ?? "Biscuit";
   const title = task?.title ?? "Gingerbread";
-  const live = started(session) && !closed(session) && remaining > 0;
-  const over = started(session) && !live;
   const sent = !!session.games?.gingerbread?.submitted?.[uid];
 
   if (sent || over) return <Receipt code={code} uid={uid} session={session} sent={sent} label={label} title={title} left={left} />;
@@ -34,14 +32,14 @@ export function PlayerView({ code, uid, session }: { code: string; uid: string; 
     <>
       <Status>{live ? `It's task time. ${clockText(remaining)} left.` : "Your time starts when the host says."}</Status>
       <GuestCard label={label} title={title}>
-        <Icing code={code} uid={uid} session={session} live={live} />
+        <Icing code={code} uid={uid} session={session} live={live} timeUp={live && remaining <= 0} />
       </GuestCard>
     </>
   );
 }
 
-function Icing({ code, uid, session, live }: { code: string; uid: string; session: Session; live: boolean }) {
-  const { strokes, latest, change, flush } = useSavedStrokes(code, path(code), `pages/${uid}/p1`, icingOf(session, uid));
+function Icing({ code, uid, session, live, timeUp }: { code: string; uid: string; session: Session; live: boolean; timeUp: boolean }) {
+  const { strokes, latest, change, flush } = useSavedStrokes(code, path(code), `pages/${uid}/p1`, icingOf(session, uid), timeUp);
   const [confirming, setConfirming] = useState(false);
   const sendIt = () => flush({ [`submitted/${uid}`]: true, [`unlocked/${uid}`]: null });
 

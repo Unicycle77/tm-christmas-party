@@ -56,6 +56,8 @@ export const sentFor = (session: Session, to: string) => !!presentFor(session, t
 /** Those whose present is wrapped, in the order they landed under the tree. */
 export const wrappedFor = (session: Session) =>
   playersIn(session).filter((to) => presentFor(session, to).wrapped).sort((a, b) => presentFor(session, a).wrapped! - presentFor(session, b).wrapped!);
+/** Every present is wrapped, so there's nothing left to wait for. */
+export const everyoneIn = (session: Session) => playersIn(session).length > 0 && playersIn(session).every((to) => presentFor(session, to).wrapped);
 /** The time is up, but somebody's photo can still land. */
 export const settling = (session: Session, now: number) => {
   const { endsAt = 0, up } = dataOf(session);
