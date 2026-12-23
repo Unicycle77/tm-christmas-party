@@ -423,7 +423,7 @@ function build() {
       });
       break;
     // Snowflake as task 6: see snowflakes.ts.
-    case "sf-cutting": case "sf-sent": case "tv-sf-unfold": case "tv-sf-apart": case "tv-sf-hang": case "host-sf-clock": case "host-sf-unfold": case "host-sf-locked":
+    case "sf-cutting": case "sf-sent": case "tv-sf-unfold": case "tv-sf-apart": case "tv-sf-hang": case "tv-sf-scores": case "tv-sf-live": case "host-sf-clock": case "host-sf-first": case "host-sf-unfold": case "host-sf-judge": case "host-sf-judged": case "host-sf-scores": case "host-sf-locked":
       picked(); seedSnowflake(shot, session, tasks, SNOWFLAKE_WORDS); break;
     // Christmas cracker, task 7: Mei beat Priya earlier (Mei wears the gold hat); now Alex (left end) and Greg (right end) pull.
     // Handed over, Pull! said and waiting, PULL!, and Greg's bigger half; Alex too soon; the phones of Alex, Greg and Sam

@@ -334,18 +334,22 @@ A completed party (2026-10-28, the same last night: Priya won the tiebreaker, he
 | `lock-guest-prize-add.jpg` | Sam adding to his presented prize: "Prize task · presented", "Add to your prize"; the goat and jerky flowers already sent (no ✕, no ≡, the ★ stays), the sock puppet new with ✕; "🔒 The party is completed. New photos join the end of your prize, and can't be taken off once they're sent.", gold "Add 1 photo" |
 | `lock-guest-join.jpg` | A new phone on the party's code: "Christmas party is over, so nobody new can join.", "Here on another phone? Tap your name tag." and only the checked-in guests' faded tags |
 
-Snowflake (task 6 in the ABCD party; drawn with `docs/guest-shots` from `snowflakes.ts`, 2026-12-21). Greg cut down one fold, so his falls into three; Alex cut the most away and wins:
+Snowflake (task 6 in the ABCD party; drawn with `docs/guest-shots` from `snowflakes.ts`, 2026-12-21). Greg cut down one fold, so his falls into three. Judged by letter since 2026-12-22 (A is Mei's, B Alex's, C Greg's, D Sam's, E Tom's, F Priya's), and Mei's is the coolest:
 
 | File | What it shows |
 |---|---|
 | `snowflake-guest-cutting.jpg` | Sam's phone mid-cut: "Task 6 of 8 · Paper", "It's task time. 1:51 left.", the folded wedge in white paper with the folds dashed and the sheet's outline faint where paper was, a triangle just cut out of it, "✂ Drag to cut. Bits you cut off fall away." with ↶ Undo, gold "Send my snowflake" (party ABCD, 2026-12-21) |
 | `snowflake-guest-sent.jpg` | The receipt: the wedge small, "✓ Submitted", "🔒 Your snowflake is locked in. You'll see it unfold on the big screen.", "Snowflake sent. 1 thing left to do." (party ABCD, 2026-12-21) |
-| `snowflake-host-clock.jpg` | The host's task page while the clock runs: the show's clock at 1:52, "End now: send everyone's", Alex "✓ Submitted" and the rest waiting (party ABCD, 2026-12-21) |
-| `snowflake-host-unfold.jpg` | The host's task page during the unfold: gold "▶ Unfold Tom's", the list in the TV's order (Greg "Fell apart: 3 pieces" · DQ first, then most paper to least, Alex "least paper · 5" last), the ones still to unfold dimmed, and Points below with Greg's DQ already ticked and "Least paper wins · measured from the cuts" (party ABCD, 2026-12-21) |
-| `snowflake-host-locked.jpg` | The same page the morning after, the party locked: "❄ Hang them all", and Points greyed with "🔒 locked" (party ABCD, 2026-12-21) |
-| `snowflake-main-unfold.jpg` | The TV, Priya's unfolded: the wedge six times round its point, alternate ones flipped, on the curtain with a soft glow, "Priya" and "44.1 sq in" on paper labels, "SNOWFLAKE · 3 of 6" (party ABCD, 2026-12-21) |
-| `snowflake-main-apart.jpg` | The TV, Greg's first: unfolded, then drifted into its three pieces, "DQ · fell apart" (party ABCD, 2026-12-21) |
-| `snowflake-main-hanging.jpg` | "❄ Hang them all": all six in the unfold order, each with its name and paper, Alex's with the gold 5 and his name ringed in gold, "SNOWFLAKE · least paper wins" (party ABCD, 2026-12-21) |
+| `snowflake-host-clock.jpg` | The host's task page while the clock runs: "The coolest snowflake wins.", the show's clock at 1:52, "End now: send everyone's" (party ABCD, 2026-12-22) |
+| `snowflake-host-unfold.jpg` | The host's task page as C falls apart: gold "▶ Unfold D", and on Points each snowflake beside its 1 to 5, by letter: A, B and C open, C "Fell apart" with its DQ pressed, D to F still folded (party ABCD, 2026-12-22) |
+| `snowflake-host-judge.jpg` | All of them hanging on the TV, "❄ Hang them all" pressed in: A has 5, E has 2, C is a DQ, and under them "Score every snowflake, then show the scores." (party ABCD, 2026-12-22) |
+| `snowflake-host-judged.jpg` | Every one judged, still by letter: gold "Show the scores" (party ABCD, 2026-12-22) |
+| `snowflake-host-scores.jpg` | Once the names are up on the TV: the same rows by name with "now 5", and gold "Done: back to Run of show →" (party ABCD, 2026-12-22) |
+| `snowflake-host-locked.jpg` | The same page the morning after, the party locked: the names, and Points greyed with "🔒 locked" (party ABCD, 2026-12-22) |
+| `snowflake-main-unfold.jpg` | The TV, the last one unfolded: the wedge six times round its point, alternate ones flipped, on the curtain with a soft glow, only "F" on its paper label, "SNOWFLAKE · 6 of 6" (party ABCD, 2026-12-22) |
+| `snowflake-main-apart.jpg` | The TV, the third: unfolded, then drifted into its three pieces, "C" and "DQ · fell apart" (party ABCD, 2026-12-22) |
+| `snowflake-main-hanging.jpg` | "❄ Hang them all": all six on threads, high and low by turns, by letter, C in its three pieces, "SNOWFLAKE · the coolest wins" (party ABCD, 2026-12-22) |
+| `snowflake-main-scores.jpg` | "Show the scores", played through: the letters turned over to names with their points, Greg's 0 to Alex's 4 on paper, Mei's 5 in gold with the name ringed (party ABCD, 2026-12-22) |
 
 Ring the bells (task 6 on the run of show, `docs/guest-shots`: `bells-*`): Sam at the bells, ringing Jingle Bells, after Alex and Greg have had their goes (party ABCD, 2026-12-21):
 

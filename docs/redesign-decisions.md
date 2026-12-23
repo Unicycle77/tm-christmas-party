@@ -542,7 +542,7 @@ At the first party the clock stayed on the TV: whether it's up is saved on the p
 
 ## Snowflake
 
-Backlog task 2, built 2026-12-21. Built on Claude's proposals so the five holiday tasks could go in parallel; nothing here was agreed moment by moment in Pair Design yet, so every row is "proposed, not objected to" until Jeffrey says otherwise on the PR. The working notes are in the project's shared files, `snowflake/decisions.md`.
+Backlog task 2, built 2026-12-21. Built on Claude's proposals so the five holiday tasks could go in parallel; nothing here was agreed moment by moment in Pair Design yet, so every row is "proposed, not objected to" unless it's dated 2026-12-22, when Jeffrey and Claude designed the judging one moment at a time. The working notes are in the project's shared files, `snowflake/decisions.md`.
 
 | Moment | Decision | Rejected, and why |
 |---|---|---|
@@ -551,11 +551,13 @@ Backlog task 2, built 2026-12-21. Built on Claude's proposals so the five holida
 | Falling away | Folded, every piece cut off from the biggest drops off the phone at once; Undo puts it back. | Letting the guest pick which piece to keep: one more control for a rare case. |
 | One piece | Unfolded, the wedges join along the folds, so it's whole only if the kept piece reaches both folds. One fold: 3 pieces. Neither: 6. Either way, a DQ. | Counting a touch at the point as holding: six tips meeting at a point don't hold paper together. |
 | The phone | Never says whether it will hold. | A warning: it takes away the reveal. |
-| Measuring | Paper left = 6 × the kept piece, to 0.1 sq in. Least wins, by place (5, 4, 3…). The host can correct the number or the DQ on Points. | Whole square inches: too many ties on a 50 sq in sheet. |
+| Scoring (2026-12-22) | The coolest wins: the Taskmaster gives each snowflake 1 to 5 (Jeffrey). It still has to stay in one piece, or it's a DQ, entered as it unfolds so the host finds out with the room. | Least paper wins, by place (as first built): the best play was to hack paper away, and nothing rewarded a lovely one. Least paper with a +2 bonus for the coolest (Claude), or a +1 like Gingerbread's: Jeffrey wanted his own scores for the whole of it. |
+| By letter (2026-12-22) | Letters instead of names on the TV and the host's phone until the scores go up (Jeffrey), as the advent calendar's photos. They're worked out from the round's start time, so nothing is stored and a new round deals them again. No running totals on the rows meanwhile. | Names from the start. |
 | Clock | 3 minutes, from the words "You have 3 minutes."; the host's ✎ time wins. | |
-| Unfold order | The ones that fell apart first, then most paper to least, so the winner unfolds last. | Running order: no build-up. |
-| The TV | One at a time, big: folded, then the six fan out; a DQ drifts into its pieces. Name and "x sq in" on paper labels, "DQ · fell apart". Then "❄ Hang them all": every snowflake falling slowly into place and swaying, the gold 5 on the winner. | |
-| The host | One gold button: "Your time starts now", then "▶ Unfold Alex's" for each, then "❄ Hang them all". The first unfold puts every size and the fell-apart DQs on Points; on a locked party it unfolds without touching points. | |
+| Unfold order (2026-12-22) | Letter order, A first. | Most paper to least, so the winner unfolds last: least paper no longer wins. |
+| The TV (2026-12-22) | One at a time, big: folded, then the six fan out; one that fell apart drifts into its pieces. Then "❄ Hang them all": each hangs from its own thread, turning gently back and forth round it (Jeffrey), a fallen-apart one in its pieces. | Falling and swaying, with the sizes on labels and a gold 5 over the winner's middle (as first built). |
+| The scores (2026-12-22) | From one tap the letters turn over to names with their points, fewest first, a slight pause, then the coolest in gold (Jeffrey). The top score gets the gold even if it's a 4; ties for it go up together. In silence. | Two taps, the second for the winner (Claude): Jeffrey wanted it to play through. "Let it snow" on the bells as the winner shows: Jeffrey's idea, dropped on hearing it: "It just feels too cheesy." |
+| The host (2026-12-22) | One gold button: "Your time starts now", then "▶ Unfold A" for each, then "❄ Hang them all". Each snowflake sits on its own points row beside its 1 to 5, folded until the TV unfolds it. Under them, gold "Show the scores" once every one has points or a DQ. On a locked party it all plays without touching points. | A separate list of snowflakes above Points: it says everything twice. |
 
 ## Ring the bells
 

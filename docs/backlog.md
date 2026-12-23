@@ -17,7 +17,7 @@ Status: the first five are decided (2026-12-20) and are the first five we build,
 | # | Task | What it is on the phone | Effort | Why it's in |
 |---|---|---|---|---|
 | 1 | [The twelve days](#1-the-twelve-days) | Take a photo | S–M | The most Christmas reveal possible, and it's built on Photos |
-| 2 | [Snowflake](#2-snowflake) ✓ built (2026-12-21) | Cut a folded sheet with your finger | M | The unfold on the TV is a big moment, and the scoring rule is very Taskmaster |
+| 2 | [Snowflake](#2-snowflake) ✓ built (2026-12-21) | Cut a folded sheet with your finger | M | The unfold on the TV is a big moment, and the Taskmaster judges the coolest |
 | 3 | [Christmas cracker](#3-christmas-cracker) | Pull at the same moment as another guest | M–L | A head-to-head that lasts five seconds, and the hat stays on all night |
 | 4 | [Ring the bells](#4-ring-the-bells) | A board of handbells | S | Noisemaster with bells: proven, cheap, loud |
 | 5 | [Gingerbread](#5-gingerbread) | Ice a biscuit | S–M | Measured scoring on the drawing core, like Median duck |
@@ -38,11 +38,11 @@ If one of those turns out bigger than it looks, swap in [Ugly jumper](#6-ugly-ju
 - **Effort:** S–M. Photos plus Secret Tasks' dealing. The new work is the cumulative stage, timed to the song's verse marks.
 
 ### 2. Snowflake
-**Pitch:** Cut a snowflake. The least paper left wins, but it has to stay in one piece.
+**Pitch:** Cut a snowflake. The coolest wins, but it has to stay in one piece.
 
 - **On the phone:** a folded paper wedge (one sixth of a sheet). Drag a finger to cut; cut-out bits fall away. Undo works. Against the show's clock.
-- **The reveal:** on the TV each wedge unfolds into its full six-fold snowflake, one guest at a time, then all of them hang together falling slowly.
-- **Scoring:** the app measures what's left (in square inches, like Median duck) and checks it's still one piece. Least paper wins; a snowflake that fell apart is a DQ, shown in its pieces. The host can still correct it on the points page.
+- **The reveal:** on the TV each wedge unfolds into its full six-fold snowflake, one at a time, then all of them hang together on threads, turning gently.
+- **Scoring:** the Taskmaster gives each one 1 to 5, by letter, and the names go up with the scores (2026-12-22; it was least paper wins). The app checks it's still one piece: a snowflake that fell apart is a DQ, shown in its pieces.
 - **Why it's Christmas:** paper snowflakes, the most school-holiday craft there is.
 - **Effort:** M. The drawing core has strokes and measuring already; the new parts are cutting (a mask, not ink), mirroring the wedge six ways, and the one-piece check.
 

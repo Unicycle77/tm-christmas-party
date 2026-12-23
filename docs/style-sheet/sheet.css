@@ -79,3 +79,10 @@
 /* the stage's glow is in vh, and the sheet is thousands of pixels tall */
 .ss-sheet .ss-hung.right { filter: drop-shadow(0 0 5px var(--gold-bright)) drop-shadow(0 0 14px var(--gold)); }
 .ss-sheet .ss-hung.wrong { filter: brightness(0.38) saturate(0.55) drop-shadow(0 5px 4px #000c); }
+
+/* Snowflakes on threads, three across a strip of curtain dark: a letter, a DQ's 0 and the coolest. */
+.sf-sheet { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; padding: 0 0 18px; background: #2a0807; --d: 150px; --col: 190px; }
+.sf-sheet .sf-hung { padding-top: 34px; gap: 10px; }
+.sf-stage.sf-sheet figcaption .name { font-size: 1rem; }
+.sf-sheet .sf-points { font-size: 1.2rem; }
+.sf-sheet .top.named .sf-points { font-size: 1.7rem; }

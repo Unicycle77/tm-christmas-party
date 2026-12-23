@@ -7,7 +7,7 @@ import { DEFAULT_WORDS } from "../games/secretTasks/data";
 import { shrinkImage } from "../media";
 import { setDisplay } from "../session";
 import type { HeadshotCrop, Session, Scoreboard, ScoreboardTask, TaskGame, TaskUnit } from "../types";
-import { isMeasured, withBonus, workOut } from "./measured";
+import { handPoints, isMeasured, withBonus, workOut } from "./measured";
 import { rudolphDefaults } from "../games/rudolph/data";
 import { santaDefaults } from "../games/secretSanta/words";
 import { snowflakeDefaults } from "../games/snowflake/data";
@@ -178,7 +178,7 @@ function merged<T>(now: Record<string, T> | undefined, patch: Record<string, T |
 export function enterPoints(code: string, board: Scoreboard | undefined, onScreen: boolean, id: string, entry: TaskEntry) {
   const task = board!.tasks![id]!;
   // A task scored by hand before the host's points were kept apart from the points that count.
-  const next: ScoreboardTask = isMeasured(task) || task.given || !task.scores ? { ...task } : { ...task, given: task.scores };
+  const next: ScoreboardTask = isMeasured(task) || task.given || !task.scores ? { ...task } : { ...task, given: handPoints(task) };
   if (entry.given) next.given = merged(next.given, entry.given);
   if (entry.results) next.results = merged(next.results, entry.results);
   if (entry.dq) next.dq = merged<true>(next.dq, entry.dq);
@@ -201,8 +201,10 @@ export async function clearLastRound(code: string, session: Session, game: TaskG
   const board = session.scoreboard;
   const id = taskFor(board, game);
   const task = id ? board?.tasks?.[id] : undefined;
-  if (!id || !task || !parts.some((k) => task[k])) return;
-  const entry: TaskEntry = Object.fromEntries(parts.map((k) => [k, Object.fromEntries(Object.keys(task[k] ?? {}).map((c) => [c, null]))]));
+  // A task scored by hand before the host's points were kept apart has them in `scores` (see enterPoints).
+  const kept = (k: (typeof parts)[number]) => k === "given" && task && !isMeasured(task) ? handPoints(task) : task?.[k];
+  if (!id || !task || !parts.some((k) => Object.keys(kept(k) ?? {}).length)) return;
+  const entry: TaskEntry = Object.fromEntries(parts.map((k) => [k, Object.fromEntries(Object.keys(kept(k) ?? {}).map((c) => [c, null]))]));
   await enterPoints(code, board, session.display?.step === "scoreboard", id, entry);
 }
 

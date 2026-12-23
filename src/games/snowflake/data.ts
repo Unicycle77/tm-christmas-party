@@ -1,4 +1,5 @@
 import type { ScoreboardTask, Session } from "../../types";
+import { clearLastRound } from "../../scoreboard/data";
 import { limitsOf } from "../../clock/timesIn";
 import { decodePage, type Palette, type Stroke } from "../../drawing/strokes";
 import { drawRound } from "../drawRound";
@@ -8,7 +9,7 @@ import { paperOf, type Paper } from "./paper";
 export const SNOWFLAKE_WORDS = [
   "Cut a snowflake.",
   "-",
-  "The least paper left wins.",
+  "The coolest snowflake wins.",
   "It must stay in one piece.",
   "You have 3 minutes.",
 ].join("\n");
@@ -26,7 +27,13 @@ export const SCISSORS: Palette = [{ name: "Scissors", colour: "#2b1d12" }];
 
 export const snowflakeRound = drawRound("snowflake", limitOf);
 export const snowflakeTask = snowflakeRound.taskOf;
-export const { dataOf, started, closed, running, holdsScreen, sentCount, useRemaining, startClock, endNow } = snowflakeRound;
+export const { dataOf, started, closed, running, holdsScreen, sentCount, useRemaining, endNow } = snowflakeRound;
+
+/** Host: "Your time starts now". Everything on Points from a round before goes: these are new snowflakes. */
+export async function startRound(code: string, session: Session, offset: number) {
+  await clearLastRound(code, session, "snowflake", ["given", "results", "dq", "bonus"]);
+  await snowflakeRound.startClock(code, session, offset);
+}
 /** Sent by the guest, or in at time. */
 export const snowflakeStatus = snowflakeRound.status;
 
