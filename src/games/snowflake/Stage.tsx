@@ -2,7 +2,7 @@ import { type CSSProperties } from "react";
 import { TaskCard } from "../../TaskCard";
 import type { Display, Session } from "../../types";
 import { FlipClock } from "../../clock/FlipClock";
-import { useServerNow } from "../../serverTime";
+import { useServerNow, useServerOffset } from "../../serverTime";
 import { DRIFT_MS, FAN_MS, SIT_MS, SNOWFLAKE_WORDS, closed, cutsOf, paperFor, running, snowflakeTask, useRemaining } from "./data";
 import { Hanging } from "./Hanging";
 import { revealTimes, snowflakeStandings, stageOf, type SnowflakeStanding } from "./standings";
@@ -32,7 +32,9 @@ export function Stage({ session, display }: { code: string; session: Session; di
   const { unfolded, hanging, revealAt } = stageOf({ ...session, display }, n);
   const { at, done } = revealTimes(rows);
   const start = display.revealAt ?? 0;
-  const now = useServerNow(Date.now() < start + (revealAt !== undefined ? done : SIT_MS + FAN_MS + DRIFT_MS) + 500);
+  // Database time on both sides: `start` is, and a TV whose own clock is a few seconds fast would stop here before the snowflake opened.
+  const offset = useServerOffset();
+  const now = useServerNow(Date.now() + offset < start + (revealAt !== undefined ? done : SIT_MS + FAN_MS + DRIFT_MS) + 500);
 
   if (hanging) {
     // Few enough for one line: all at one height, and bigger.
