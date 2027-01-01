@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SafeImg } from "../../SafeImg";
 import { TREE } from "./doors";
+import { Star } from "./Star";
 import "./advent.css";
 
 /** What's in a door: a photo and a name label, or `new`, the one that has just been won. Nothing: a shut door with its number. */
@@ -14,9 +15,7 @@ export interface InDoor { photo?: string; name: string; fresh?: boolean; empty?:
 export function Tree({ inside, lit = false }: { inside: (door: number) => InDoor | undefined; lit?: boolean }) {
   return (
     <div className="tree">
-      <svg className={lit ? "tree-star lit" : "tree-star"} viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 1l3.2 7.3 7.8.7-5.9 5.2 1.8 7.8L12 17.9 5.1 22l1.8-7.8L1 9l7.8-.7z" />
-      </svg>
+      <Star className={lit ? "tree-star lit" : "tree-star"} />
       {TREE.map((row) => (
         <div key={row[0]} className="tree-row">
           {row.map((n) => <Door key={n} n={n} inside={inside(n)} />)}

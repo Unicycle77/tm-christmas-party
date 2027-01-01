@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { SnowflakeArt } from "../../src/games/snowflake/Wedge";
 import { paperOf } from "../../src/games/snowflake/paper";
 import { Biscuit } from "../../src/games/gingerbread/Biscuit";
+import { Star } from "../../src/games/advent/Star";
 import { CUTS } from "./snowflakes";
 import { ICED } from "./gingerbread";
 
@@ -12,11 +13,7 @@ const At = ({ x, y, w, h, r = 0, z, children, glow }: { x: number; y: number; w:
   <div className="flair" style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, rotate: `${r}deg`, zIndex: z, filter: glow ?? "drop-shadow(2px 4px 2px rgba(0,0,0,.45))" }}>{children}</div>
 );
 
-const Star = () => (
-  <At x={107} y={-9} w={54} h={54} z={0} glow="drop-shadow(0 0 7px #ffe27a) drop-shadow(0 0 2px #ffe27a)">
-    <svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M12 1l3.2 7.3 7.8.7-5.9 5.2 1.8 7.8L12 17.9 5.1 22l1.8-7.8L1 9l7.8-.7z" fill="var(--gold-bright)" stroke="var(--gold-edge)" strokeWidth="1.2" strokeLinejoin="round" /></svg>
-  </At>
-);
+const TreeStar = () => <At x={107} y={-9} w={56} h={56} z={0} glow="drop-shadow(0 0 2px #ffe27a) drop-shadow(0 0 7px #ffe27a)"><Star /></At>;
 const Flake = ({ who }: { who: string }) => <>
   <svg className="flair" style={{ position: "absolute", inset: 0, overflow: "visible", zIndex: 1 }} viewBox="0 0 206 250"><path d="M3 34V96" stroke="#f6efdf" strokeWidth="1.3" /><circle cx="3" cy="34" r="3" fill="#f3d37a" stroke="#8a6a1f" strokeWidth="1" /></svg>
   <At x={3} y={118} w={62} h={62} z={1}><SnowflakeArt cuts={CUTS[who]!} paper={paperOf(CUTS[who]!)} /></At>
@@ -155,4 +152,4 @@ const Partridge = () => (
 const Gingerbread = () => <At x={199} y={208} w={54} h={67} r={12} z={1}><Biscuit strokes={ICED.greg!} /></At>;
 
 export const html = (piece: string, who: string) => renderToStaticMarkup(
-  piece === "star" ? <Star /> : piece === "flake" ? <Flake who={who} /> : piece === "bells" ? <Bells /> : piece === "partridge" ? <Partridge /> : <Gingerbread />);
+  piece === "star" ? <TreeStar /> : piece === "flake" ? <Flake who={who} /> : piece === "bells" ? <Bells /> : piece === "partridge" ? <Partridge /> : <Gingerbread />);
