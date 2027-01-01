@@ -135,6 +135,13 @@ function build() {
   }
   // Pin the nose on Rudolph (docs/guest-shots/rudolph.ts): the same, on task 6.
   if (/^(rn-|host-rn-|tv-rn-)/.test(shot)) { picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); for (const [id, src] of Object.entries({ ...PORTRAITS, tom: TOM })) Object.assign(contestants[id]!, { photo: src, crop: { x: 0.22, y: 0.09, w: 0.56, h: 0.589 } }); rudolphShot(shot, tasks, session); }
+  // DRAFT (flair): Priya has won everything that leaves something on her headshot; her photo is cropped neck up.
+  if (shot === "tv-rn-scores" && new URLSearchParams(location.search).has("flair")) {
+    const uj = { players: session.players, scoreboard: { ...(session.scoreboard as object) }, games: {} as Record<string, unknown> };
+    uglyJumperShot("tv-uj-scores", {}, uj as unknown as Record<string, unknown>, ids);
+    Object.assign(session.games as object, { uglyJumper: uj.games.uglyJumper, cracker: { hats: { priya: 2 } }, secretSanta: { hat: "priya" } });
+    Object.assign(contestants.priya!, { crop: { x: 0.27, y: 0.14, w: 0.46, h: 0.484 } });
+  }
   // The advent calendar (docs/guest-shots/advent.ts): the same, on task 8, everyone with their own face.
   if (/^(av-|host-av-|tv-av-)/.test(shot)) {
     picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries([...ids, who].map((id) => [id, true])); q.set("later", "1");
