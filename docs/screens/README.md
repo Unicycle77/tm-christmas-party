@@ -424,10 +424,10 @@ Ugly jumper (backlog task 6), from the ABCD party's Christmas night with Ugly ju
 | `ugly-jumper-guest-wearing.jpg` | Mei's phone once Greg's jumper is on Mei: "You're wearing Greg's jumper.", "Your jumper for tonight", "How much do you hate it?", 1 ("I'd wear it again") to 5 ("Burn it") with 4 pressed in, gold "Hate it 4 out of 5" (party ABCD, 2026-12-22) |
 | `ugly-jumper-guest-hated.jpg` | After sending it: "You hate it 4 out of 5. 1 thing left to do." and the "✓ Hated" stamp (party ABCD, 2026-12-22) |
 | `ugly-jumper-main-walk.jpg` | The TV: Greg's jumper at the front of the runway, one sleeve never knitted, "Knitted by Greg", "UGLY JUMPER · 2 of 6" (party ABCD, 2026-12-22) |
-| `ugly-jumper-main-worn.jpg` | "▶ Put it on Mei": Mei's headshot in the gold frame, the neck of Greg's jumper at the bottom of it, "✓ Hated" stamped under the name once Mei has scored it, never how much. Replaces the one that said "Hated 4 out of 5" (party ABCD, 2026-12-22) |
-| `ugly-jumper-main-everyone.jpg` | "Show everyone": all six in the jumper they were given, "Alex's", "worn by Greg" and so on, no scores yet, "UGLY JUMPER · most hated wins". Replaces the one with the scores on it (party ABCD, 2026-12-22) |
-| `ugly-jumper-main-landed.jpg` | "Show the scores", all landed: a paper tile by each knitter's name, then Tom's gold 5, the jumper and "Tom's" glowing (party ABCD, 2026-12-22) |
-| `ugly-jumper-main-scores.jpg` | The scoreboard afterwards: every headshot still in its jumper, Mei's with Christmas cracker's gold hat on the left corner too, the seals lower to clear the hems (party ABCD, 2026-12-23) |
+| `ugly-jumper-main-worn.jpg` | "▶ Put it on Mei": Mei's headshot in the gold frame, Greg's jumper hanging from Mei's neck, off to one side as the photo is, "✓ Hated" stamped under the name once Mei has scored it, never how much. Replaces the one with the jumper in the middle of the frame (party ABCD, 2026-12-31) |
+| `ugly-jumper-main-everyone.jpg` | "Show everyone": all six in the jumper they were given, each from the neck down however they're cropped (Sam's from further back), "Alex's", "worn by Greg" and so on, no scores yet, "UGLY JUMPER · most hated wins" (party ABCD, 2026-12-31) |
+| `ugly-jumper-main-landed.jpg` | "Show the scores", all landed: a paper tile by each knitter's name, then Tom's gold 5, the jumper and "Tom's" glowing (party ABCD, 2026-12-31) |
+| `ugly-jumper-main-scores.jpg` | The scoreboard afterwards: every headshot still in its jumper, Mei's with Christmas cracker's gold hat on the left corner too, the seals lower to clear the hems (party ABCD, 2026-12-31) |
 | `ugly-jumper-main-before-after.jpg` | Where a worn jumper sits, before (left: over the mouth of a headshot cropped at the neck) and after (right: its neck at the bottom of the portrait), on the runway, everyone and the scoreboard (party ABCD, 2026-12-22) |
 | `ugly-jumper-host-clock.jpg` | The host's task page while they knit: the clock at 1:52, "End now: send everyone's", Alex "✓ Submitted" (party ABCD, 2026-12-22) |
 | `ugly-jumper-host-done.jpg` | Time's up: "the task, 6 of 6 submitted", gold "▶ Start the runway", "Each jumper goes to the next guest on your list." (party ABCD, 2026-12-22) |
@@ -455,6 +455,8 @@ Pin the nose on Rudolph (backlog task 9), from the ABCD party with it as task 6 
 | `rudolph-main-noses.jpg` | "Pin the noses", all on: the nine reindeer, five guests' red noses on strings to their name tags, "Tom never tapped." (party ABCD, 2026-12-22) |
 | `rudolph-main-lit.jpg` | "Light his nose": the real one glowing, "0.3 in off" to "3.9 in off", Priya's tag ringed gold with the 5 (party ABCD, 2026-12-22) |
 | `rudolph-main-winner.jpg` | "Give Priya the red nose": Priya's headshot, big and glowing, Rudolph's lit nose on theirs, "Priya, the red-nosed" on gold (party ABCD, 2026-12-23) |
+| `flair-main-each.jpg` | The scoreboard after a night of the app games, a winner each: Tom's gold star, Sam's handbells, Mei's own snowflake, Greg's gingerbread person, Alex's partridge, Priya's fairy lights (party ABCD, 2026-12-31) |
+| `flair-main-all.jpg` | The same night if Priya had won the lot: all ten pieces on one neck-up headshot, and everyone in their jumpers (party ABCD, 2026-12-31) |
 | `rudolph-main-scores.jpg` | The scoreboard afterwards: Priya in front, the red nose still on (party ABCD, 2026-12-23) |
 | `rudolph-host-winner.jpg` | The host's page with the winner up: "🔴 Give Priya the red nose" pressed in, "Move Priya's nose" under it (party ABCD, 2026-12-23) |
 | `rudolph-host-place.jpg` | The TV found no face: "Couldn't find Priya's nose. Tap it.", the headshot to tap, the gold button waiting (party ABCD, 2026-12-23) |
@@ -475,15 +477,15 @@ Advent calendar (backlog task 8), from the ABCD party with it as task 8 of 8, dr
 | `advent-guest-sent.jpg` | "Photo sent.", Mei's photo under the door, a paper "📷 Take another", "You can change it until the next door opens." (party ABCD, 2026-12-22) |
 | `advent-guest-out.jpg` | A seventh guest, Nina, sitting a round out: "Have a rest", "Your next door in 2:58" (party ABCD, 2026-12-22) |
 | `advent-guest-judging.jpg` | The judging: "Time's up. Watch the big screen.", "You sent 6 of 6 photos", "They're judged without names, so don't give yours away." (party ABCD, 2026-12-22) |
-| `advent-main-before.jpg` | The TV before the bells: the tree with its six card doors shut, the star dull, "Six doors. Three minutes each." (party ABCD, 2026-12-22) |
-| `advent-main-open.jpg` | The doors open: everyone's face at the door they're at, "Your door is open", "Look at your phone.", "Next door in 2:58", never a prompt (party ABCD, 2026-12-22) |
-| `advent-main-out.jpg` | The same with seven playing: "Sitting out: Nina" (party ABCD, 2026-12-22) |
+| `advent-main-before.jpg` | The TV before the bells: the tree with its six card doors shut, the faceted star dull brass, "Six doors. Three minutes each." (party ABCD, 2026-12-31) |
+| `advent-main-open.jpg` | The doors open: everyone's face at the door they're at, "Your door is open", "Look at your phone.", "Next door in 2:58", never a prompt (party ABCD, 2026-12-31) |
+| `advent-main-out.jpg` | The same with seven playing: "Sitting out: Nina" (party ABCD, 2026-12-31) |
 | `advent-main-prompt.jpg` | Door 5 opened for judging: its prompt on paper, big (party ABCD, 2026-12-22) |
 | `advent-main-photo.jpg` | Its photos one at a time in the gold frame, by letter: "C · Something in the fridge wearing a scarf." (party ABCD, 2026-12-22) |
 | `advent-main-judging.jpg` | All five together, A to E, no names (party ABCD, 2026-12-22) |
 | `advent-main-named.jpg` | The host has picked: the names are up, Alex's ringed in gold, and Sam's place says "Nothing." (party ABCD, 2026-12-22) |
-| `advent-main-winner.jpg` | Alex's photo in the tree: "Alex wins door 5", "Doors won" so far (party ABCD, 2026-12-22) |
-| `advent-main-final.jpg` | Door 6 is in and the star is lit: "Priya wins door 6", "Doors won, final count", Alex and Greg in gold (party ABCD, 2026-12-22) |
+| `advent-main-winner.jpg` | Alex's photo in the tree: "Alex wins door 5", "Doors won" so far (party ABCD, 2026-12-31) |
+| `advent-main-final.jpg` | Door 6 is in and the gold star is lit: "Priya wins door 6", "Doors won, final count", Alex and Greg in gold (party ABCD, 2026-12-31) |
 | `advent-host-before.jpg` | The host's page before the doors open: gold "Show the task", the task's words, paper "▶ Open the doors", "6 doors, 3 minutes each: 18 minutes." (party ABCD, 2026-12-22) |
 | `advent-host-open.jpg` | "Round 1 of 6, 2:58 left", "⏸ Pause", who's at which door, Greg's and Tom's "✓ in", "Stop here and judge" (party ABCD, 2026-12-22) |
 | `advent-host-between.jpg` | Between doors: gold "Open door 6", the five already judged with "look again" (party ABCD, 2026-12-22) |

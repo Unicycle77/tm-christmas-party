@@ -130,3 +130,27 @@
 
 /* Rudolph's red nose on the winner's own: the frame's window, under the frame, so its glow stops at the gold */
 .scoreboard-stage .sb-nose { position: absolute; top: 33px; left: 33px; width: 140px; height: 184px; }
+
+/*
+ * The winners' flair (flair.ts, FlairPieces.tsx), on the frame's 206 by 250. A spot each, so nothing moves when something else is
+ * won, and nothing but the red nose goes over a face. Back to front: photo, nose, frame, lights, star, jumper, the pieces at the
+ * sides, the paper crown (left corner), the Santa hat (right corner).
+ */
+.scoreboard-stage .sb-lights, .scoreboard-stage .sb-star, .scoreboard-stage .sb-snowflake, .scoreboard-stage .sb-bells,
+.scoreboard-stage .sb-partridge, .scoreboard-stage .sb-biscuit { position: absolute; overflow: visible; }
+.scoreboard-stage .sb-lights { inset: 0; width: 100%; height: 100%; }
+/* between the hats: a little right of the middle */
+.scoreboard-stage .sb-star { left: 79px; top: -37px; width: 56px; height: 56px; filter: drop-shadow(0 0 2px #ffe27a) drop-shadow(0 0 7px #ffe27a); }
+.scoreboard-stage .sb-snowflake, .scoreboard-stage .sb-bells, .scoreboard-stage .sb-partridge, .scoreboard-stage .sb-biscuit { z-index: 1; filter: drop-shadow(2px 4px 2px rgba(0, 0, 0, 0.45)); }
+/* on a thread from a gold nail, which the crown covers */
+.scoreboard-stage .sb-snowflake { left: -28px; top: 87px; width: 62px; height: 62px; }
+.scoreboard-stage .sb-thread { position: absolute; left: calc(50% - 0.65px); top: -53px; width: 1.3px; height: 62px; background: var(--paper); }
+.scoreboard-stage .sb-thread::before { content: ""; position: absolute; left: -2.35px; top: -3px; width: 6px; height: 6px; box-sizing: border-box; border-radius: 50%; background: var(--gold-bright); border: 1px solid var(--gold-dark); }
+.scoreboard-stage .sb-bells { left: 171px; top: 120.5px; width: 66px; height: 61px; }
+.scoreboard-stage .sb-partridge { left: -24px; top: 173px; width: 64px; height: 64px; }
+.scoreboard-stage .sb-biscuit { left: 172px; top: 174.5px; width: 54px; height: 67px; rotate: 12deg; }
+
+/* the lights twinkle slowly, a few at a time: nothing to pull an eye off the scores */
+.fairy-glow { animation: fairy-dim 14s calc(var(--i) * -0.5s) ease-in-out infinite; }
+@keyframes fairy-dim { 0%, 12%, 100% { opacity: 1; } 6% { opacity: 0.15; } }
+@media (prefers-reduced-motion: reduce) { .fairy-glow { animation: none; } }

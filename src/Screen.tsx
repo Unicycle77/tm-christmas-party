@@ -9,7 +9,9 @@ import { TaskTextStage, textUp } from "./scoreboard/TaskText";
 import { activeGame } from "./games";
 import { useDealer } from "./games/secretTasks/data";
 import { nosesWorn, useNoseFinder } from "./games/rudolph/noses";
+import { flairWorn } from "./scoreboard/flair";
 import { jumpersWorn } from "./games/uglyJumper/data";
+import { necksOf, useNeckFinder } from "./games/uglyJumper/necks";
 import { preloadImages } from "./preload";
 import { PUBLIC_URL, hostUrlFor, joinUrlFor } from "./firebase";
 import { ConversionStage } from "./conversions/ConversionStage";
@@ -104,6 +106,8 @@ function ScreenStage({ code, session, viewOnly, footer }: { code: string; sessio
   useDealer(code, session, !viewOnly);
   // Rudolph's winner gets his red nose on their headshot: this finds where.
   useNoseFinder(code, session, !viewOnly);
+  // Everyone's ugly jumper hangs from their own neck: this finds them.
+  useNeckFinder(code, session, !viewOnly);
 
   // Warm the browser cache with every photo submitted to the active game so reveals appear instantly.
   const photoUrls = game?.photoUrls(session).join("\n") ?? "";
@@ -122,7 +126,7 @@ function ScreenStage({ code, session, viewOnly, footer }: { code: string; sessio
   // So does the ⏱ clock, when the host shows it.
   if (session.clock?.shown) return <ClockStage session={session} />;
   // The scoreboard belongs to no game, so it can go up whatever is on.
-  if (display.step === "scoreboard") return <><ScoreboardStage board={session.scoreboard} players={session.players} hats={session.games?.cracker?.hats} jumpers={jumpersWorn(session)} santa={session.games?.secretSanta?.hat} noses={nosesWorn(session)} /></>;
+  if (display.step === "scoreboard") return <><ScoreboardStage board={session.scoreboard} players={session.players} hats={session.games?.cracker?.hats} jumpers={jumpersWorn(session)} necks={necksOf(session)} santa={session.games?.secretSanta?.hat} noses={nosesWorn(session)} flair={flairWorn(session)} /></>;
   // So is the winner's prize haul, at the end of the party.
   if (display.step === "haul") return <><HaulStage code={code} session={session} /></>;
   // And a task's text, when the host puts it up.

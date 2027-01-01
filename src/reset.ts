@@ -36,6 +36,7 @@ export async function resetScores(code: string, session: Session, guests: boolea
     "games/cracker/round": null,
     // Ugly jumper: every jumper comes off too (the knitting goes with the drawing rounds below).
     "games/uglyJumper/looks": null,
+    "games/uglyJumper/necks": null,
     // The twelve days' song; the days dealt and their photos go below, guest by guest.
     "games/twelveDays/sing": null,
     // Every door of the advent calendar shuts, with its photos (what's behind them is setup, outside the session, and stays).

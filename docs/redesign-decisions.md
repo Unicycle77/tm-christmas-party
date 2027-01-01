@@ -753,3 +753,18 @@ Backlog task 12, built on 2026-12-23 after a pair-design session: Claude propose
 **The bonus, in sums** (Jeffrey asked). 40,000 pretend games of six, average points from the first one out to the winner. One bonus at most: 2.0, 1.8, 2.6, 3.4, 4.2, 5.2, so lasting longer always pays but for the first two out, who are level near enough. Without the limit the first one out averages 3.1, more than the next two, and beats somebody who outlasted them for more points in 45% of games.
 
 **Where the lean comes from.** Weight times how far out the hook is, added up over the tree (`physics.ts`). A swing overshoots before it settles, so a thing hung on the light side can still take the tree over. To change what hangs on the tree, or how heavy it is, edit `things.ts`.
+
+## Flair on the scoreboard
+
+Built on 2026-12-31 after a pair-design session: Claude proposed, Jeffrey shaped. Jeffrey asked for something on the winner's headshot for every game that had nothing, all of it looking good on one person who wins the lot. The style guide's "Flair" has the spots; the screens are `flair-main-*`.
+
+| Moment | Decision | Rejected, and why |
+|---|---|---|
+| The spots | One each, nothing over the photo but the red nose. | The partridge and the biscuit on the shoulders, inside the photo: on a neck-up headshot they cover the cheeks. |
+| The pieces | Deck the tree: fairy lights round the frame. Advent calendar: the tree's star. Snowflake: their own. Ring the bells: two handbells. The twelve days: the partridge. Gingerbread: a gingerbread person. | The biscuit the winner iced: the most icing wins, so it's a plain white shape at that size. |
+| The look | Shaded like the frame, no outlines. | Bells and a partridge with black outlines and flat fills: they "look more like icons" (Jeffrey). |
+| The star | A faceted gold one, on the calendar's tree too (Jeffrey). | The flat star with a thick outline. |
+| Who wears it | The most points for the task on the big screen, before bonuses; everyone who ties. The twelve days is scored by hand, so it's the host's top score. Reset scores takes it off. | Storing who won: points the host changes later would leave it on the wrong person. |
+| The jumper | It hangs from the wearer's own neck, as the red nose goes on their own nose (Jeffrey): on the runway, on everyone and on the scoreboard. | Always the middle of the frame: wrong for anyone off to one side or further back. |
+
+Not done: the download zip's scoreboard picture doesn't draw any of it, as it doesn't draw the hats.

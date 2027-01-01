@@ -1,6 +1,6 @@
 // Ugly jumper in the ABCD party: each guest's knitting, and the party at each moment of the task. Used by shots.tsx.
 import { encodePage, type Stroke } from "../../src/drawing/strokes";
-import { COLS, ROWS, onJumper } from "../../src/games/uglyJumper/knit";
+import { COLS, ROWS, knit, onJumper } from "../../src/games/uglyJumper/knit";
 import { JUMPER_WORDS } from "../../src/games/uglyJumper/words";
 import { dealJumpers } from "../../src/games/uglyJumper/data";
 import type { JumperLook, Session } from "../../src/types";
@@ -128,3 +128,7 @@ export function uglyJumperShot(shot: string, tasks: Record<string, unknown>, ses
   }
   if (shot === "host-uj-locked") (session.scoreboard as Record<string, unknown>).locked = new Date(2026, 11, 19, 23, 40).getTime();
 }
+
+/** Everyone in the next guest's jumper, as the runway leaves them: for a scoreboard from later in the night. */
+export const knittedLooks = (ids: string[]): Record<string, JumperLook> =>
+  Object.fromEntries(ids.map((by, i) => [ids[(i + 1) % ids.length]!, { by, knit: knit(KNITTED[by]!), order: i, on: true }]));
