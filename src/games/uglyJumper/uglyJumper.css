@@ -51,7 +51,7 @@
 @keyframes uj-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 @keyframes uj-in { from { opacity: 0; transform: translateY(2vh); } }
 
-/* Worn, here and on the scoreboard: the neckline just inside the bottom of the frame's opening, as headshots are cropped at the
+/* Worn, here and on the scoreboard, until their neck is found in the photo (necks.ts puts it there): the neckline just inside the bottom of the frame's opening, as headshots are cropped at the
    neck. The hem hangs 0.47 of the frame's width below it. */
 .uj-svg.uj-worn, .scoreboard-stage .sb-jumper { position: absolute; width: 84%; left: 8%; top: 79%; }
 /* a headshot in the scoreboard's frame (205 by 250, 33 of it frame each side), `--uj` wide, in a jumper */

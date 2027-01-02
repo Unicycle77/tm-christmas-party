@@ -374,6 +374,9 @@ const SHOTS = {
   // Priya's headshot with his nose on, then the scoreboard after; the host's page for it, and tapping it on when the TV found no face
   "rudolph-main-winner": ["tv-rn-winner"],
   "rudolph-main-scores": ["tv-rn-scores"],
+  // the scoreboard after a night of the app games: a piece of flair on everyone, then Priya in all ten
+  "flair-main-each": ["tv-flair-each", "", (p) => p.waitForTimeout(2500)],
+  "flair-main-all": ["tv-flair-all", "", (p) => p.waitForTimeout(2500)],
   "rudolph-host-winner": ["host-rn-winner"],
   "rudolph-host-place": ["host-rn-place"],
   "rudolph-host-start": ["host-rn-start"],

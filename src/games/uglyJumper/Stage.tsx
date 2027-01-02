@@ -4,6 +4,7 @@ import { useServerNow } from "../../serverTime";
 import { TaskCard } from "../../TaskCard";
 import type { Display, Session } from "../../types";
 import { beatOf, closed, isMost, looksOf, nameOf, running, scoreTimes, useRemaining, wordsOf, type Look } from "./data";
+import { neckOf } from "./necks";
 import { Dressed, Jumper } from "./Jumper";
 
 /** While they knit: the show's clock. Before and after it, the task's words, with the stamp once every jumper is in. */
@@ -33,7 +34,7 @@ export function Stage({ session, display }: { code: string; session: Session; di
       <Runway />
       {worn ? (
         <figure key={`${look.wearer}-on`} className="uj-model" style={{ "--uj": "min(41vh, 60vw)" } as CSSProperties}>
-          <Dressed contestant={session.scoreboard?.contestants?.[look.wearer]} knitted={look.knit} />
+          <Dressed contestant={session.scoreboard?.contestants?.[look.wearer]} knitted={look.knit} neck={neckOf(session, look.wearer)} />
           <figcaption><span className="name">{nameOf(session, look.wearer)}</span>{hated(look)}</figcaption>
         </figure>
       ) : (
@@ -72,7 +73,7 @@ function Everyone({ session, looks, scoresAt }: { session: Session; looks: Look[
           const landed = scoresAt !== undefined && at[l.wearer] !== undefined && now >= scoresAt + at[l.wearer]!;
           return (
             <figure key={l.wearer} className={landed && isMost(looks, l) ? "uj-model most" : "uj-model"} style={{ "--i": i } as CSSProperties}>
-              <Dressed contestant={session.scoreboard?.contestants?.[l.wearer]} knitted={l.knit} />
+              <Dressed contestant={session.scoreboard?.contestants?.[l.wearer]} knitted={l.knit} neck={neckOf(session, l.wearer)} />
               <figcaption>
                 <div className="uj-tag">
                   <span className="name">{nameOf(session, l.by)}'s</span>

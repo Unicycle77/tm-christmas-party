@@ -434,6 +434,9 @@ export interface HeadshotCrop { x: number; y: number; w: number; h: number }
  */
 export interface WornNose { of: string; x?: number; y?: number; r?: number; ratio?: number }
 
+/** Where a contestant's collar goes in their headshot, for Ugly jumper: the bottom of their neck and their face's width, as shares of the photo; otherwise as `WornNose`. With only `of`, no face was found. */
+export interface WornNeck { of: string; x?: number; y?: number; w?: number; ratio?: number }
+
 /** A contestant on the party's scoreboard. The host adds them before the party, and guests check in by picking theirs. */
 export interface ScoreboardContestant {
   name: string;
@@ -637,8 +640,8 @@ export interface Session {
     secretSanta?: SantaData;
     /** Deck the tree: the game on now (what everything is made of is secret, at deckDeals/{code}). */
     deckTree?: { round?: DeckRound };
-    /** Ugly jumper: one jumper each, its stitches as page "p1", and who wears whose, by the wearer, once the runway starts. */
-    uglyJumper?: DrawingData & { looks?: Record<string, JumperLook> };
+    /** Ugly jumper: one jumper each, its stitches as page "p1", and who wears whose, by the wearer, once the runway starts; `necks` is where each collar goes in the wearer's headshot, by contestant. */
+    uglyJumper?: DrawingData & { looks?: Record<string, JumperLook>; necks?: Record<string, WornNeck> };
     /** Pin the nose on Rudolph: each guest's one tap as page "p1" (a one-point stroke on the poster); `turned` is the harder round, phones upside down in the dark; `herd` is the round's seed for which of the nine reindeer is Rudolph and how they sit (see src/games/rudolph/poster.ts); `noses` is where the winner's own nose is in their headshot, by contestant, and `worn` who has been given the red one, for the rest of the night. */
     rudolph?: DrawingData & { turned?: true; herd?: number; noses?: Record<string, WornNose>; worn?: Record<string, true> };
   };

@@ -193,6 +193,14 @@
                 "$other": { ".validate": false }
               }
             },
+            "necks": {
+              ".write": "auth != null && (root.child('sessions').child($code).child('hostUid').val() === auth.uid || root.child('sessions').child($code).child('controllerUid').val() === auth.uid)",
+              "$id": {
+                ".validate": "newData.child('of').isString()",
+                "of": { ".validate": "newData.isString() && newData.val().length <= 60" },
+                "$k": { ".validate": "($k === 'x' || $k === 'y' || $k === 'w' || $k === 'ratio') && newData.isNumber() && newData.val() >= 0 && newData.val() <= 20" }
+              }
+            },
             "$other": {
               ".validate": false
             }

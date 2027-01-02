@@ -17,6 +17,7 @@ import { gingerbreadShot } from "./gingerbread";
 import { twelveDaysShot } from "./twelve-days";
 import { uglyJumperShot } from "./ugly-jumper";
 import { rudolphShot } from "./rudolph";
+import { flairShot } from "./flair";
 import { SANTA_DRAW, secretSantaShot } from "./secret-santa";
 import { adventShot } from "./advent";
 import { DECK_DEAL, deckTreeShot } from "./deck-tree";
@@ -131,10 +132,23 @@ function build() {
   if (/^(uj-|host-uj-|tv-uj-)/.test(shot)) {
     picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true]));
     for (const [id, src] of Object.entries({ ...PORTRAITS, tom: TOM })) Object.assign(contestants[id]!, { photo: src, crop: { x: 0.22, y: 0.09, w: 0.56, h: 0.589 } });
+    // Nobody crops the same: Mei's off to one side, Sam's from further back, Greg's is neck up.
+    Object.assign(contestants.mei!, { crop: { x: 0.33, y: 0.09, w: 0.56, h: 0.589 } });
+    Object.assign(contestants.sam!, { crop: { x: 0.05, y: 0.03, w: 0.9, h: 0.946 } });
+    Object.assign(contestants.greg!, { crop: { x: 0.27, y: 0.14, w: 0.46, h: 0.484 } });
     uglyJumperShot(shot, tasks, session, ids);
+    // What the TV's face finder (rudolph/findNose.ts) reads off these drawn headshots.
+    const uj = (session.games as { uglyJumper?: { looks?: object; necks?: object } }).uglyJumper;
+    if (uj?.looks) uj.necks = Object.fromEntries(ids.map((id) => [id, { of: contestants[id]!.photo!.slice(-60), x: 0.506, y: 0.735, w: 0.41, ratio: 0.8 }]));
   }
   // Pin the nose on Rudolph (docs/guest-shots/rudolph.ts): the same, on task 6.
   if (/^(rn-|host-rn-|tv-rn-)/.test(shot)) { picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries(ids.map((id) => [id, true])); for (const [id, src] of Object.entries({ ...PORTRAITS, tom: TOM })) Object.assign(contestants[id]!, { photo: src, crop: { x: 0.22, y: 0.09, w: 0.56, h: 0.589 } }); rudolphShot(shot, tasks, session); }
+  // The end of a night of every app game (docs/guest-shots/flair.ts): what its winners wear on the scoreboard.
+  if (shot.startsWith("tv-flair-")) {
+    picked();
+    for (const [id, src] of Object.entries({ ...PORTRAITS, tom: TOM })) Object.assign(contestants[id]!, { photo: src, crop: { x: 0.22, y: 0.09, w: 0.56, h: 0.589 } });
+    flairShot(shot, tasks, session, contestants);
+  }
   // The advent calendar (docs/guest-shots/advent.ts): the same, on task 8, everyone with their own face.
   if (/^(av-|host-av-|tv-av-)/.test(shot)) {
     picked(); Object.assign(assigned, SECRETS); secret.seen = Object.fromEntries([...ids, who].map((id) => [id, true])); q.set("later", "1");

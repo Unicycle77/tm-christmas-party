@@ -29,7 +29,11 @@ import { WOOLS, knit } from "../../src/games/uglyJumper/knit";
 import { Pens } from "../../src/drawing/Pens";
 import { KNITTED } from "../guest-shots/ugly-jumper";
 import { RedNose, RudolphPoster } from "../../src/games/rudolph/Rudolph";
+import { Star } from "../../src/games/advent/Star";
 import { Tree } from "../../src/games/advent/Tree";
+import { HangingBells } from "../../src/games/bells/HangingBells";
+import { FairyLights } from "../../src/games/deckTree/FairyLights";
+import { Partridge } from "../../src/games/twelveDays/Partridge";
 import { ThingPicture } from "../../src/games/deckTree/Art";
 import { KINDS } from "../../src/games/deckTree/things";
 import { Tree as LeaningTree } from "../../src/games/deckTree/Tree";
@@ -131,7 +135,7 @@ function Sheet() {
               </div>
             </Item>
             <Item cap={<>The big screen's backup bar (<code>.stage-controls</code>, shown while the mouse moves): the stage chips first, at the bar's size, then a game's own controls after a rule (<code>.game-bar</code>). Esc lowers the curtain from anywhere</>}>
-              <div className="stage-controls show" style={{ position: "static", transform: "none", width: "max-content" }}>
+              <div className="stage-controls show" style={{ position: "static", transform: "none", width: "auto", flexWrap: "wrap", height: "auto" }}>
                 <div className="stage-chips"><button className="line-chip-button">Task</button><button className="line-chip-button">Scores</button><button className="line-chip-button">Clock</button><button className="line-chip-button">Curtain</button></div>
                 <span className="game-bar"><button>Before</button><button>After</button><button className="active">◫ Side by side</button></span>
               </div>
@@ -438,7 +442,7 @@ function Sheet() {
               </div>
               <div style={{ "--uj": "150px", background: "#2a0807", padding: "16px 24px 86px" } as React.CSSProperties}><Dressed knitted={knit(KNITTED.alex!)} /></div>
             </div>
-            <Cap>The jumper (<code>Jumper</code>): a V a stitch on a fixed outline, in five wools; a stitch nobody knitted is a loose net you can see through. Worn (<code>Dressed</code>): its neckline at the bottom of the headshot, its body hanging below the frame, on the runway and on the scoreboard all night. How much the wearer hates it (<code>.uj-hates</code>) is the designer's points</Cap>
+            <Cap>The jumper (<code>Jumper</code>): a V a stitch on a fixed outline, in five wools; a stitch nobody knitted is a loose net you can see through. Worn (<code>Dressed</code>): hanging from the wearer's own neck, found in their photo (with no face found, at the bottom of the headshot), on the runway and on the scoreboard all night. How much the wearer hates it (<code>.uj-hates</code>) is the designer's points</Cap>
             <div className="uj-stage" style={{ display: "flex", justifyContent: "start", gap: 44, alignItems: "end", background: "#2a0807", padding: "30px 24px 20px" }}>
               <figure><figcaption style={{ gap: 6 }}><span className="name" style={{ fontSize: 22 }}>Mei</span><div className="uj-sealed"><b className="stamp" style={{ fontSize: 20 }}>✓ Hated</b></div></figcaption></figure>
               <figure><figcaption style={{ gap: 6 }}><div className="uj-tag"><span className="name" style={{ fontSize: 22 }}>Greg's</span><b className="uj-points" style={{ fontSize: 30 }}>4</b></div><span className="by" style={{ fontSize: 17 }}>worn by Mei</span></figcaption></figure>
@@ -467,7 +471,14 @@ function Sheet() {
               </div>
             </div>
             <p className="door-prompt" style={{ fontSize: "1.1rem", gap: 14, padding: "8px 16px 8px 8px", boxShadow: "none" }}><b className="card-1" style={{ padding: "8px 12px" }}>5</b><span>Something in the fridge wearing a scarf.</span></p>
-            <Cap>The tree (<code>Tree</code>): shut card doors, open ones with a photo and a paper name, the one just won in gold, and the star, lit with the last door. On the phone the door swings open on its prompt (<code>.open-door</code>) over the countdown. A door's prompt on the stage (<code>.door-prompt</code>) sits above its photos, which carry letters until the host picks</Cap>
+            <Cap>The tree (<code>Tree</code>): shut card doors, open ones with a photo and a paper name, the one just won in gold, and the star (<code>Star</code>), dull brass until it's lit with the last door. On the phone the door swings open on its prompt (<code>.open-door</code>) over the countdown. A door's prompt on the stage (<code>.door-prompt</code>) sits above its photos, which carry letters until the host picks</Cap>
+          </Sec>
+          <Sec title="Flair" note="scoreboard">
+            <div className="flair-sheet">
+              <div className="flair-lights"><img src={frame} alt="" /><FairyLights /></div>
+              <Star /><HangingBells /><Partridge />
+            </div>
+            <Cap>What a game's winner wears on the scoreboard for the rest of the night, a spot each: <code>FairyLights</code> round the frame (Deck the tree), the <code>Star</code> at the top (Advent calendar), <code>HangingBells</code> on the right (Ring the bells), the <code>Partridge</code> in the bottom left corner (The twelve days). Also their own snowflake, an iced gingerbread person, the jumper, the red nose and the two hats. Shaded like the frame, never outlined</Cap>
           </Sec>
           <Sec title="Secret Santa" note="phone · stage · scoreboard">
             <div className="ss-sheet">
